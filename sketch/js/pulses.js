@@ -1,0 +1,514 @@
+// SPDX-FileCopyrightText: 2026 Luca Genchi and contributors
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Pure helpers for pulse timing and canvas-only packet visualization.
+// Optical path lengths are expressed in millimetres and time in nanoseconds.
+
+import { pulseDurationAfterDispersion } from './glass.js';
+import { fieldMetrics } from './pulse-field.js';
+
+export const C_MM_PER_NS = 299.792458;
+
+const positiveMod = (value, modulus) => ((value % modulus) + modulus) % modulus;
+
+// Instantaneous transmission of one temporal gate. `emissionTimeNs` is the
+// source emission time when `gate.opl` is an optical path from the source, or
+// the local gate time when `gate.opl` is zero (used by the live CW preview).
+export function gateTransmissionAt(gate, emissionTimeNs) {
+  if (!Number.isFinite(gate?.opl) || !Number.isFinite(emissionTimeNs)) return 1;
+  const frequencyMHz = Math.min(1e6, Math.max(0.000001, gate.frequencyMHz || 1));
+  const periodNs = 1000 / frequencyMHz;
+  const duty = Math.min(1, Math.max(0, gate.duty ?? 0.5));
+  const arrivalNs = emissionTimeNs + gate.opl / C_MM_PER_NS;
+  const phase = positiveMod(arrivalNs - (gate.phaseNs || 0), periodNs) / periodNs;
+  let transmission;
+  if (gate.shape === 'sawtooth') {
+    // A ramp across the period, with `symmetry` giving the fraction of it
+    // spent rising -- the symmetry knob a function generator puts on its ramp
+    // output. 1 is the rising sawtooth, 0 the falling one, and 0.5 a
+    // triangle; everything between is an asymmetric triangle. The mean is
+    // (low + high) / 2 whatever the symmetry, so the average transmission
+    // does not move as the shape is swept.
+    const depth = Math.min(1, Math.max(0, gate.depth ?? 1));
+    const high = Number.isFinite(gate.high) ? gate.high : 1;
+    const low = Number.isFinite(gate.low) ? gate.low : 1 - depth;
+    const rise = Math.min(1, Math.max(0, gate.symmetry ?? 1));
+    const wave = rise <= 0 ? 1 - phase
+      : rise >= 1 ? phase
+        : (phase < rise ? phase / rise : (1 - phase) / (1 - rise));
+    transmission = low + (high - low) * wave;
+  } else if (gate.shape === 'sine') {
+    const depth = Math.min(1, Math.max(0, gate.depth ?? 1));
+    // A sine gate swings between two levels the same way a square one does;
+    // when both are given explicitly it can also express gain (high > 1),
+    // which stimulated Raman needs. The default pair reproduces the original
+    // 1 .. 1-depth swing exactly.
+    const wave = (1 + Math.cos(2 * Math.PI * phase)) / 2;
+    const high = Number.isFinite(gate.high) ? gate.high : 1;
+    const low = Number.isFinite(gate.low) ? gate.low : 1 - depth;
+    transmission = low + (high - low) * wave;
+  } else {
+    // A square gate alternates between two transmission levels. A chopper or
+    // an RF-gated AOM uses the default full-on/full-off pair, but a
+    // polarization modulator read through an analyzer swings between two
+    // partial Malus-law levels instead (see the 'polarizer'/'pbs' cases in
+    // raytrace.js), so both levels are explicit and optional.
+    const high = Number.isFinite(gate.high) ? gate.high : 1;
+    const low = Number.isFinite(gate.low) ? gate.low : 0;
+    transmission = phase < duty ? high : low;
+  }
+  return gate.invert ? 1 - transmission : transmission;
+}
+
+// Fraction of one finite-duration pulse that survives all gates encountered so
+// far. Ultrashort pulses use the exact centre-time decision. Broader pulses are
+// integrated with deterministic midpoint samples so a chopper can clip a pulse
+// instead of treating it as an infinitely narrow timestamp.
+export function pulseTransmissionAt(pulse, emissionTimeNs) {
+  const gates = Array.isArray(pulse?.gates) ? pulse.gates.filter(g => Number.isFinite(g?.opl)) : [];
+  if (!gates.length) return 1;
+  const transmissionAt = timeNs => gates.reduce((value, gate) => value * gateTransmissionAt(gate, timeNs), 1);
+  const durationNs = Math.min(1000, Math.max(1e-6, pulse.pulseWidthFs || 100) * 1e-6);
+  const gateFeatures = gates.map(gate => {
+    const frequencyMHz = Math.min(1e6, Math.max(0.000001, gate.frequencyMHz || 1));
+    const periodNs = 1000 / frequencyMHz;
+    const duty = Math.min(1, Math.max(0, gate.duty ?? 0.5));
+    // A continuously varying gate has no narrow feature to resolve, so a
+    // quarter period is the scale that matters; a square one is only as fine
+    // as its shorter phase.
+    return gate.shape === 'sine' || gate.shape === 'sawtooth'
+      ? periodNs / 4
+      : periodNs * Math.max(1e-6, Math.min(duty, 1 - duty));
+  });
+  if (durationNs < Math.min(...gateFeatures) * 0.001) {
+    return transmissionAt(emissionTimeNs);
+  }
+  const shortestPeriodNs = Math.min(...gates.map(g => 1000 / Math.min(1e6, Math.max(0.000001, g.frequencyMHz || 1))));
+  const samples = Math.min(256, Math.max(32, Math.ceil(durationNs / shortestPeriodNs * 128)));
+  let passed = 0;
+  for (let i = 0; i < samples; i++) {
+    const offsetNs = ((i + 0.5) / samples - 0.5) * durationNs;
+    passed += transmissionAt(emissionTimeNs + offsetNs);
+  }
+  return passed / samples;
+}
+
+// Average passage of light whose pulse timing is not known -- the output of a
+// broadband interferometer, whose combined temporal field is not modelled --
+// through the gates on its path: each gate's own waveform averaged over one
+// period, and the gates multiplied. This is exact for a gate unrelated to the
+// pulse train (a chopper), and an approximation for one synchronised to it
+// or to another gate; the caller labels the reading accordingly.
+export function meanGateTransmission(pulse, samples = 1024) {
+  const gates = Array.isArray(pulse?.gates) ? pulse.gates.filter(g => Number.isFinite(g?.opl)) : [];
+  let product = 1;
+  for (const gate of gates) {
+    const periodNs = 1000 / Math.min(1e6, Math.max(0.000001, gate.frequencyMHz || 1));
+    let passed = 0;
+    for (let i = 0; i < samples; i++) passed += gateTransmissionAt(gate, (i + 0.5) / samples * periodNs);
+    product *= passed / samples;
+  }
+  return product;
+}
+
+// Average passage of a discrete pulse train through every temporal gate on its
+// path. Sampling emitted pulses (rather than multiplying gate duties) preserves
+// phase relationships: aligned gates pass together and opposed gates extinguish.
+export function pulseGateTransmission(pulse, sampleCount = 4096) {
+  const gates = Array.isArray(pulse?.gates) ? pulse.gates.filter(g => Number.isFinite(g?.opl)) : [];
+  if (!gates.length) return 1;
+  const repRateMHz = Math.min(1e6, Math.max(0.001, pulse.repRateMHz || 80));
+  const periodNs = 1000 / repRateMHz;
+  const phaseNs = Number.isFinite(pulse.phaseNs) ? pulse.phaseNs : 0;
+  const slowestGatePeriodNs = Math.max(...gates.map(g => 1000 / Math.min(1e6, Math.max(0.000001, g.frequencyMHz || 1))));
+  const pulsesPerSlowCycle = Math.max(1, Math.ceil(slowestGatePeriodNs / periodNs));
+  const slowCycleSamples = pulsesPerSlowCycle * 64;
+  const count = Math.min(16384, Math.max(64, Math.round(sampleCount) || 4096, slowCycleSamples));
+  // A nearly synchronous pulse train and gate drift through one another over a
+  // long beat period. Include that full beat in the bounded sample span; only
+  // sampling the first few thousand pulses otherwise reports a false 100% pass.
+  const beatPulseSpan = Math.max(1, ...gates.map(gate => {
+    const gatePeriodNs = 1000 / Math.min(1e6, Math.max(0.000001, gate.frequencyMHz || 1));
+    const step = positiveMod(periodNs / gatePeriodNs, 1);
+    const drift = Math.min(step, 1 - step);
+    return drift < 1e-12 ? 1 : Math.ceil(1 / drift);
+  }));
+  const sampledPulseSpan = Math.max(count, slowCycleSamples, beatPulseSpan);
+  // Every gate locked to the train repeats after a whole number of pulses,
+  // and the pattern of all of them after the least common multiple of those.
+  // Spread samples can miss a feature one pulse wide in a long cycle -- a
+  // 1 kHz train picking one pulse in 80 000 of an 80 MHz one -- so when the
+  // samples have to be spread over a train that a slower one picks
+  // (coincidenceGate), the average is taken over every pulse of one whole
+  // pattern instead. Shorter patterns keep the consecutive samples below,
+  // whole cycles or within 1/4096 of them.
+  const picked = gates.some(g => g.pulsePicking);
+  const cycle = picked && sampledPulseSpan !== count ? lockedPulseCycle(gates, periodNs) : null;
+  if (cycle) {
+    let exact = 0;
+    for (let k = 0; k < cycle; k++) exact += pulseTransmissionAt(pulse, phaseNs + k * periodNs);
+    return exact / cycle;
+  }
+  let passed = 0;
+  for (let i = 0; i < count; i++) {
+    // When a gate cycle contains more pulses than the bounded sample count,
+    // distribute integer pulse indices across 64 slow cycles instead of only
+    // examining the tiny initial fraction of the waveform.
+    const k = sampledPulseSpan === count ? i : Math.floor(i * sampledPulseSpan / count);
+    const emissionTimeNs = phaseNs + k * periodNs;
+    passed += pulseTransmissionAt(pulse, emissionTimeNs);
+  }
+  return passed / count;
+}
+
+// The number of pulses after which every gate's pattern on a train of period
+// `periodNs` repeats, when it does within MAX_LOCKED_CYCLE pulses; null
+// otherwise. A gate whose rate is p/q of the train's (in lowest terms) comes
+// back to the same pulse after q pulses -- a 1 kHz picking gate on an 80 MHz
+// train after 80 000, a 3 kHz chopper after 80 000 too, though its own period
+// is 80 000/3 pulses -- and all of them after the least common multiple of
+// their q. The ratio is read as the fraction a continued expansion finds.
+const MAX_LOCKED_CYCLE = 1e6;
+function lockedPulseCycle(gates, periodNs) {
+  const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+  let cycle = 1;
+  for (const gate of gates) {
+    const gatePeriodNs = 1000 / Math.min(1e6, Math.max(0.000001, gate.frequencyMHz || 1));
+    const pulsesPerTurn = lockedDenominator(periodNs / gatePeriodNs, MAX_LOCKED_CYCLE);
+    if (!pulsesPerTurn) return null;
+    cycle = cycle / gcd(cycle, pulsesPerTurn) * pulsesPerTurn;
+    if (cycle > MAX_LOCKED_CYCLE) return null;
+  }
+  return cycle;
+}
+
+// The denominator q of the fraction p/q that a positive ratio is, within a
+// part in 10^9, with q at most maxDenominator; null when there is none.
+function lockedDenominator(ratio, maxDenominator) {
+  if (!(ratio > 0) || !Number.isFinite(ratio)) return null;
+  let [h0, h1, k0, k1] = [0, 1, 1, 0];
+  let rest = ratio;
+  for (let step = 0; step < 64; step++) {
+    const whole = Math.floor(rest);
+    [h0, h1] = [h1, whole * h1 + h0];
+    [k0, k1] = [k1, whole * k1 + k0];
+    if (k1 > maxDenominator) return null;
+    if (Math.abs(ratio - h1 / k1) <= 1e-9 * ratio) return k1;
+    const fraction = rest - whole;
+    if (!(fraction > 0)) return null;
+    rest = 1 / fraction;
+  }
+  return null;
+}
+
+// Time-domain trace a photodetector would show on an oscilloscope: where each
+// pulse of the train lands in time, how much of it survived every temporal
+// gate on its path (chopper, gated AOM, or a polarization modulator read
+// through an analyzer), and the continuous gate envelope behind them.
+//
+// The window defaults to two periods of whichever is slower — the pulse train
+// or the slowest modulation — so an alternating pattern (e.g. a 20 MHz train
+// switched at 10 MHz) always shows at least one full repeat of its structure.
+// `delayNs` shifts what is DRAWN without touching what is evaluated: gates are
+// defined against emission time and carry their own optical path, so a pulse
+// that arrives late must still be gated by where it was when it passed the
+// chopper. Only its position on the screen moves.
+export function scopeTrace(pulse, { samples = 200, spanNs: forcedSpanNs, startNs = 0, delayNs = 0 } = {}) {
+  if (pulse?.interferenceUnknown) return null;
+  const repRateMHz = Number.isFinite(pulse?.repRateMHz) && pulse.repRateMHz > 0
+    ? Math.min(1e6, Math.max(0.001, pulse.repRateMHz)) : null;
+  if (!repRateMHz) return null;
+  const pulsePeriodNs = 1000 / repRateMHz;
+  // What the detector sums. Each branch is one distinctly gated share of the
+  // arriving light, weighted on the scale where a whole source beam is 1, so
+  // an element that only passes half the light draws a trace that only
+  // reaches half height -- and a beam whose gates never fully close (an AOM's
+  // zeroth order below perfect efficiency) sits on the floor its residual
+  // leaves rather than dropping to zero.
+  //
+  // Falling back to one unit-weight branch keeps every reading built before
+  // branches existed, and every caller that hands in a bare pulse, working.
+  const branches = (Array.isArray(pulse?.branches) && pulse.branches.length
+    ? pulse.branches
+    : [{ weight: 1, gates: (Array.isArray(pulse?.trains) ? pulse.trains : [pulse])
+      .flatMap(train => (Array.isArray(train?.gates) ? train.gates : [])) }])
+    .map(b => ({
+      weight: Number.isFinite(b.weight) ? Math.max(0, b.weight) : 1,
+      gates: (Array.isArray(b.gates) ? b.gates : []).filter(g => Number.isFinite(g?.opl)),
+    }))
+    .filter(b => b.weight > 0);
+  const gates = branches.flatMap(b => b.gates);
+  const gatePeriodsNs = gates.map(g => 1000 / Math.min(1e6, Math.max(0.000001, g.frequencyMHz || 1)));
+  const slowestGateNs = gatePeriodsNs.length ? Math.max(...gatePeriodsNs) : 0;
+  const spanNs = Number.isFinite(forcedSpanNs) && forcedSpanNs > 0
+    ? forcedSpanNs
+    : 2 * Math.max(pulsePeriodNs, slowestGateNs);
+  const phaseNs = Number.isFinite(pulse.phaseNs) ? pulse.phaseNs : 0;
+  // Level of the summed beam at one emission time, gates and weights applied.
+  const levelAt = emittedNs => branches.reduce((sum, b) => sum
+    + b.weight * (b.gates.length ? pulseTransmissionAt({ ...pulse, gates: b.gates }, emittedNs) : 1), 0);
+
+  // Pulse arrivals inside the window, each scaled by what survived the gates.
+  // Very dense trains are bounded so one window can't emit thousands of spikes.
+  const maxPulses = 240;
+  const from = Number.isFinite(startNs) ? startNs : 0;
+  const to = from + spanNs;
+  const lag = Number.isFinite(delayNs) ? delayNs : 0;
+  const first = Math.ceil((from - lag - phaseNs) / pulsePeriodNs);
+  const pulses = [];
+  for (let k = first; pulses.length < maxPulses; k++) {
+    const emittedNs = phaseNs + k * pulsePeriodNs;
+    const tNs = emittedNs + lag;
+    if (tNs > to + 1e-9) break;
+    if (tNs < from - 1e-9) continue;
+    pulses.push({ tNs, amplitude: levelAt(emittedNs) });
+  }
+
+  const count = Math.max(2, Math.min(600, Math.round(samples)));
+  const envelope = [];
+  for (let i = 0; i < count; i++) {
+    const tNs = from + spanNs * i / (count - 1);
+    envelope.push({
+      tNs,
+      value: branches.reduce((sum, b) => sum
+        + b.weight * b.gates.reduce((acc, gate) => acc * gateTransmissionAt(gate, tNs - lag), 1), 0),
+    });
+  }
+
+  return {
+    spanNs,
+    startNs: from,
+    delayNs: lag,
+    repRateMHz,
+    modulationMHz: slowestGateNs > 0 ? 1000 / slowestGateNs : null,
+    truncated: pulses.length >= maxPulses,
+    pulses,
+    envelope,
+  };
+}
+
+function finiteTrack(track) {
+  return track && Array.isArray(track.pts) && Array.isArray(track.opls)
+    && track.pts.length >= 2 && track.pts.length === track.opls.length
+    && track.pts.every(p => Number.isFinite(p.x) && Number.isFinite(p.y))
+    && track.opls.every(Number.isFinite);
+}
+
+// Interpolate a world-space point and retain the segment coordinate for any
+// local quantities (currently GDD) that evolve along the same traced segment.
+function trackSampleAtOpticalPath(track, target) {
+  if (!finiteTrack(track) || !Number.isFinite(target)) return null;
+  const opls = track.opls;
+  if (target < opls[0] - 1e-9 || target > opls.at(-1) + 1e-9) return null;
+  for (let i = 0; i < opls.length - 1; i++) {
+    const a = opls[i], b = opls[i + 1];
+    if (target > b + 1e-9) continue;
+    const span = b - a;
+    const t = span > 1e-12 ? Math.min(1, Math.max(0, (target - a) / span)) : 0;
+    const p = track.pts[i], q = track.pts[i + 1];
+    const dx = q.x - p.x, dy = q.y - p.y;
+    return {
+      x: p.x + dx * t,
+      y: p.y + dy * t,
+      angle: Math.atan2(dy, dx) * 180 / Math.PI,
+      segmentIndex: i,
+      segmentT: t,
+    };
+  }
+  return null;
+}
+
+// Interpolate a world-space point at an absolute optical path length.
+export function pointAtOpticalPath(track, target) {
+  const sample = trackSampleAtOpticalPath(track, target);
+  return sample ? { x: sample.x, y: sample.y, angle: sample.angle } : null;
+}
+
+export function traceValueAt(events, target, key) {
+  let value = 0, previous = null;
+  for (const event of (Array.isArray(events) ? events : [])) {
+    if (!Number.isFinite(event?.opl) || !Number.isFinite(event?.[key])) continue;
+    if (target < event.opl - 1e-9) {
+      if (previous && event.linear === true && event.opl > previous.opl) {
+        const t = Math.min(1, Math.max(0, (target - previous.opl) / (event.opl - previous.opl)));
+        value = previous[key] + (event[key] - previous[key]) * t;
+      } else if (previous) value = previous[key];
+      break;
+    }
+    previous = event;
+    value = event[key];
+  }
+  return value;
+}
+
+// A filtered pulse is timed by a numerical transform, and inside glass the
+// GDD changes every frame; the packet takes it to a step whose quadratic phase
+// at the edge of the filtered band stays under 0.05 rad -- δ·Δω²/16 -- so the
+// answers can be reused without the step mattering. The bound is on the
+// phase, not on the GDD's own digits: a path that nearly cancels a large
+// source chirp keeps its small residual.
+function packetGdd(pulse, gddFs2) {
+  const pieces = pulse?.spectrumReshaped ? pulse.filteredPieces : null;
+  if (!gddFs2 || !Array.isArray(pieces) || !pieces.length) return gddFs2;
+  const lo = Math.min(...pieces.map(p => p.lo)), hi = Math.max(...pieces.map(p => p.hi));
+  const bandwidth = 2 * Math.PI * 299.792458 * (1 / lo - 1 / hi);
+  if (!(bandwidth > 0)) return gddFs2;
+  const step = 0.8 / (bandwidth * bandwidth);
+  return Math.round(gddFs2 / step) * step;
+}
+
+// The local temporal envelope represented at one position on a traced path.
+// The same source metadata and accumulated dispersion feed detector readouts,
+// probes, scopes and these travelling packets, so their durations cannot drift.
+function pulseEnvelopeAtSample(track, sample, target) {
+  if (!sample || !track.pulse) return null;
+  const inputPulseWidthFs = Math.min(1e9, Math.max(1, track.pulse.pulseWidthFs || 100));
+  const gddFs2 = traceValueAt(track.gddTrace, target, 'gdd');
+  const groupDelayDifferenceFs = traceValueAt(
+    track.groupDelayDifferenceTrace, target, 'value',
+  );
+  // A sampled field answers for itself; one that failed leaves the glyph at
+  // its configured length rather than handing the pulse to the analytic
+  // model, which declines sampled pulses anyway.
+  const sampled = track.pulse.field ? fieldMetrics(track.pulse.field, gddFs2)?.fwhmFs : null;
+  const derived = track.pulse.field
+    ? { durationFs: Number.isFinite(sampled) ? sampled : null, model: 'Sampled envelope · argon capillary' }
+    : pulseDurationAfterDispersion(track.pulse, packetGdd(track.pulse, gddFs2), groupDelayDifferenceFs);
+  const pulseWidthFs = Number.isFinite(derived?.durationFs)
+    ? derived.durationFs : inputPulseWidthFs;
+  const stretchFactor = pulseWidthFs / inputPulseWidthFs;
+  return {
+    gddFs2,
+    groupDelayDifferenceFs,
+    dispersionModel: derived?.model ?? null,
+    inputPulseWidthFs,
+    pulseWidthFs,
+    stretchFactor,
+    // The schematic packet is a symbol, not a scale drawing: 12 mm already
+    // stands in for 150 fs, which is physically 0.045 mm. Scaling that symbol
+    // in direct proportion made a real case (100 mm of N-SF11 at 532 nm,
+    // a true 4.9x stretch) draw a 59 mm packet — more than half the length of
+    // the rod producing it — and the old 8x ceiling allowed a packet as long
+    // as the whole component. A square-root mapping keeps the ordering and
+    // stays clearly visible while the extremes stop swamping the bench.
+    // The real duration and factor remain un-clamped on the marker for
+    // readback and detector reporting.
+    visualStretch: Math.min(3, Math.max(track.pulse.field ? 0.12 : 0.4, Math.sqrt(stretchFactor))),
+  };
+}
+
+export function pulseEnvelopeAtOpticalPath(track, target) {
+  return pulseEnvelopeAtSample(track, trackSampleAtOpticalPath(track, target), target);
+}
+
+// Packet centres visible on one traced path at the requested simulation time.
+// In physical mode, spacing and packet length use cT and c*tau. Schematic mode
+// intentionally uses a fixed workbench-scale spacing while detector timing
+// remains physical; the UI labels that distinction explicitly.
+// How far apart packets are drawn along the path, in millimetres of optical
+// path. The schematic spacing is an integer sub-multiple of the true one
+// rather than a flat ~140 mm: packets stay visible on a bench-sized sketch,
+// but a path difference of one whole repetition period still lands packets
+// back on top of each other. That keeps the animation honest about
+// synchronization — two beams that genuinely coincide in time always *look*
+// coincident where they meet, which is how a delay line actually gets
+// aligned. (Alignment is necessary rather than sufficient: every
+// sub-multiple looks aligned too, and only the inspector's picosecond
+// readout tells those apart.)
+function packetSpacing(periodNs, physical, schematicSpacingMm) {
+  const trueSpacing = C_MM_PER_NS * periodNs;
+  if (physical) return trueSpacing;
+  const divisions = Math.max(1, Math.round(trueSpacing / Math.max(20, schematicSpacingMm)));
+  return trueSpacing / divisions;
+}
+
+export function pulseMarkers(track, timeNs, {
+  mode = 'schematic',
+  schematicSpacingMm = 140,
+  schematicWidthMm = 12,
+  maxMarkers = 80,
+} = {}) {
+  if (!finiteTrack(track) || !track.pulse || !Number.isFinite(timeNs)) return [];
+  const repRateMHz = Math.min(1e6, Math.max(0.001, track.pulse.repRateMHz || 80));
+  const periodNs = 1000 / repRateMHz;
+  const physical = mode === 'physical';
+  const spacing = packetSpacing(periodNs, physical, schematicSpacingMm);
+  const speed = physical ? C_MM_PER_NS : spacing / periodNs;
+  const phaseNs = Number.isFinite(track.pulse.phaseNs) ? track.pulse.phaseNs : 0;
+  // A train emitted later (its pulse phase) is drawn as if it had that much
+  // more path, c times the delay, in either mode: in schematic mode too, a
+  // beam timed onto another by its emission phase and one timed by its path
+  // then look coincident where they meet (an OPA's seed, set by path, and the
+  // amplified light, timed by the pump's phase, were drawn 22 mm apart).
+  const leadMm = phaseNs * C_MM_PER_NS;
+  const phase = positiveMod(timeNs * speed - leadMm, spacing);
+  const lo = track.opls[0], hi = track.opls.at(-1);
+  const k0 = Math.ceil((lo - phase) / spacing);
+  const k1 = Math.floor((hi - phase) / spacing);
+  const count = Math.max(0, k1 - k0 + 1);
+  // Extremely dense physical trains are sampled across the whole path. Keeping
+  // only the last packets makes the visible workbench look empty near the source.
+  const stride = count > maxMarkers ? Math.ceil(count / maxMarkers) : 1;
+  const markers = [];
+  for (let k = k0; k <= k1 && markers.length < maxMarkers; k += stride) {
+    const opl = phase + k * spacing;
+    // When this packet left the source, on the source's own clock.
+    const emissionTimeNs = timeNs - (opl + leadMm) / speed + phaseNs;
+    const activeGates = (track.pulse.gates || []).filter(gate => opl >= gate.opl);
+    const transmission = pulseTransmissionAt({ ...track.pulse, gates: activeGates }, emissionTimeNs);
+    if (transmission <= 0) continue;
+    const point = trackSampleAtOpticalPath(track, opl);
+    const envelope = pulseEnvelopeAtSample(track, point, opl);
+    if (point && envelope) {
+      const physicalWidthMm = C_MM_PER_NS * envelope.pulseWidthFs * 1e-6;
+      const widthMm = physical
+        ? physicalWidthMm
+        : Math.max(2, schematicWidthMm * envelope.visualStretch);
+      markers.push({
+        x: point.x, y: point.y, angle: point.angle,
+        opl, widthMm, physicalWidthMm, transmission,
+        ...envelope,
+      });
+    }
+  }
+  return markers;
+}
+
+// Arrival events at one optical-path position between two display-clock times.
+// This uses the same physical/schematic packet speed as `pulseMarkers`, so a
+// deposited preview marker coincides with the animated packet reaching a
+// surface. Dense trains are bounded rather than trying to represent every
+// physical pulse in a single animation frame.
+export function pulseArrivalsAtPath(track, fromTimeNs, toTimeNs, targetOpl, {
+  mode = 'schematic',
+  schematicSpacingMm = 140,
+  maxEvents = 96,
+} = {}) {
+  if (!finiteTrack(track) || !track.pulse || !Number.isFinite(fromTimeNs)
+      || !Number.isFinite(toTimeNs) || !Number.isFinite(targetOpl)
+      || toTimeNs <= fromTimeNs || targetOpl < track.opls[0] - 1e-9
+      || targetOpl > track.opls.at(-1) + 1e-9) return [];
+  const repRateMHz = Math.min(1e6, Math.max(0.001, track.pulse.repRateMHz || 80));
+  const periodNs = 1000 / repRateMHz;
+  const physical = mode === 'physical';
+  const spacing = packetSpacing(periodNs, physical, schematicSpacingMm);
+  const speed = physical ? C_MM_PER_NS : spacing / periodNs;
+  const phaseNs = Number.isFinite(track.pulse.phaseNs) ? track.pulse.phaseNs : 0;
+  // As pulseMarkers draws them: the emission phase counts as c times its
+  // delay of extra path.
+  const leadMm = phaseNs * C_MM_PER_NS;
+  const firstArrival = (targetOpl + leadMm) / speed;
+  const firstIndex = Math.floor((fromTimeNs - firstArrival) / periodNs) + 1;
+  const lastIndex = Math.floor((toTimeNs - firstArrival + 1e-9) / periodNs);
+  if (lastIndex < firstIndex) return [];
+  const total = lastIndex - firstIndex + 1;
+  const stride = total > maxEvents ? Math.ceil(total / maxEvents) : 1;
+  const activeGates = (track.pulse.gates || []).filter(gate => targetOpl + 1e-9 >= gate.opl);
+  const arrivals = [];
+  for (let i = firstIndex; i <= lastIndex && arrivals.length < maxEvents; i += stride) {
+    const timeNs = firstArrival + i * periodNs;
+    const emissionTimeNs = timeNs - (targetOpl + leadMm) / speed + phaseNs;
+    const transmission = pulseTransmissionAt({ ...track.pulse, gates: activeGates }, emissionTimeNs);
+    if (transmission > 1e-9) arrivals.push({ timeNs, transmission });
+  }
+  return arrivals;
+}

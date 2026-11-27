@@ -1,0 +1,406 @@
+// SPDX-FileCopyrightText: 2026 Luca Genchi and contributors
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Static wiki generator: `node tools/build-wiki.mjs`.
+//
+// Reads content from wiki-content.mjs, pulls live icons/labels/descriptions
+// straight from the component registry, pre-renders every formula to
+// static HTML via KaTeX (server-side, no client-side KaTeX JS ships), and
+// writes plain static pages under wiki/. Re-run this whenever wiki-content
+// changes or the registry's labels/descriptions change — the output is
+// committed like any other static asset; there is no request-time build
+// step for the deployed site. `--check` writes nothing and fails when a
+// committed file differs from what this would build.
+
+import { mkdir, writeFile, readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+import katex from 'katex';
+import {
+  registry, categories, createElement, getSize, boxAnchor, paletteOrderedTypes, DRAWING_TOOL_ALIASES,
+} from '../sketch/js/elements.js';
+import { componentSearchDocument } from '../sketch/js/search.js';
+// Some registry entries (etalon, vipa, and the detector-instruments variants)
+// register themselves as a side effect of import rather than living in
+// elements.js's static object literal — mirror main.js's imports so every
+// registry type is present before validating/building wiki-content.mjs.
+import '../sketch/js/etalon.js';
+import '../sketch/js/vipa.js';
+import '../sketch/js/detector-instruments.js';
+import { wikiEntries, wikiToolSubjects } from './wiki-content.mjs';
+import { calculators } from './calculators-content.mjs';
+import { siteHeader, themeBootScript } from './site-header.mjs';
+import { hubSearchBox } from './hub-search.mjs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const SITE_URL = 'https://opticalsetup.com';
+
+function renderFormula(tex) {
+  return katex.renderToString(tex, { throwOnError: true, displayMode: true, output: 'htmlAndMathml' });
+}
+
+// Some wiki subjects are drawing tools rather than registry components — a
+// fiber is a path in state.beams, not an element — so they supply their own
+// icon and tagline instead of having them read off the registry.
+const toolEntries = new Map(wikiToolSubjects.map(t => [t.type, t]));
+
+function iconSVG(type) {
+  const tool = toolEntries.get(type);
+  if (tool) return `<svg viewBox="-24 -24 48 48" aria-hidden="true">${tool.icon}</svg>`;
+  const def = registry[type];
+  const el = createElement(type);
+  const sz = getSize(el);
+  const vb = Math.max(sz.w, sz.h) + 12;
+  // Centred on the drawing's box, which need not be centred on the
+  // element's origin (a goniometer's vertex, a text label's left edge).
+  const at = boxAnchor(el);
+  return `<svg viewBox="${at.x - vb / 2} ${at.y - vb / 2} ${vb} ${vb}" aria-hidden="true">${def.svg(el)}</svg>`;
+}
+
+// Wiki summaries are editorial introductions, deliberately shorter than the
+// inspector's detailed capability help. Keep the same complete sentence on
+// cards, article headers, and social metadata; never clip it with an ellipsis.
+function taglineOf(entry) {
+  return entry.summary;
+}
+
+function esc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function header(base) {
+  return siteHeader(base);
+}
+
+// The index lists a category in the same sequence the component library does,
+// so someone reading the wiki beside the app finds things in the same place.
+// Subjects the palette does not carry -- the fiber drawing tools -- keep their
+// authored order and follow the registry components in their category.
+function inPaletteOrder(entries, category) {
+  const rank = new Map(paletteOrderedTypes(category).map((type, index) => [type, index]));
+  return [...entries].sort((a, b) =>
+    (rank.has(a.type) ? rank.get(a.type) : Infinity) - (rank.has(b.type) ? rank.get(b.type) : Infinity));
+}
+
+// A category whose palette entries carry paletteGroup is listed here under the
+// same subheadings, so the wiki index and the component library read alike.
+// Subjects the palette does not carry stay unlabelled and lead the category.
+// Split a category into consecutive runs sharing a paletteGroup. Entries the
+// palette does not carry -- the fiber drawing tools -- have no group and lead
+// the category in one unlabelled run. Both the sidebar and the hub render from
+// this, so the two views cannot disagree about the shape of a category.
+function subgroupedRuns(entries) {
+  const groupOf = e => registry[e.type]?.paletteGroup || '';
+  const runs = [];
+  for (const e of entries) {
+    const group = groupOf(e);
+    const last = runs[runs.length - 1];
+    if (last && last.group === group) last.entries.push(e);
+    else runs.push({ group, entries: [e] });
+  }
+  return runs;
+}
+
+function subgroupedList(entries, currentType, base) {
+  const link = e => `<li><a href="${base}/wiki/${e.type}/" class="${e.type === currentType ? 'current' : ''}">${esc(e.title)}</a></li>`;
+  return subgroupedRuns(entries).map(run =>
+    (run.group ? `<div class="cat-sub">${esc(run.group)}</div>` : '')
+    + `<ul>${run.entries.map(link).join('')}</ul>`).join('');
+}
+
+function sidebar(entries, currentType, base) {
+  const byCategory = new Map();
+  for (const e of entries) {
+    if (!byCategory.has(e.category)) byCategory.set(e.category, []);
+    byCategory.get(e.category).push(e);
+  }
+  const cats = categories.filter(c => byCategory.has(c));
+  return `
+    <nav class="wiki-nav" aria-label="Component wiki index">
+      <h2>Components</h2>
+      ${cats.map(cat => `
+        <div class="cat">
+          <div class="cat-name">${esc(cat)}</div>
+          ${subgroupedList(inPaletteOrder(byCategory.get(cat), cat), currentType, base)}
+        </div>`).join('')}
+    </nav>`;
+}
+
+function referencesBlock(citations) {
+  if (!citations || !citations.length) return '';
+  return `
+      <h2 class="section-head real"><span class="sw"></span>References</h2>
+      <ol class="reference-list">
+        ${citations.map((c, i) => `<li id="ref-${i + 1}"><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.label)}</a></li>`).join('')}
+      </ol>`;
+}
+
+function formulaBlock(f) {
+  return `<div class="formula">
+      <div class="katex-render">${renderFormula(f.tex)}</div>
+      ${f.caption ? `<div class="caption">${f.caption}</div>` : ''}
+    </div>`;
+}
+
+// Both prose sections read top to bottom as an alternating sequence:
+// html, formulas, html2, formulas2, html3, formulas3, ... so a formula can
+// sit in the paragraph that explains it rather than clustering every formula
+// immediately after the opening paragraph. Most entries use only
+// html/formulas; longer ones (the polarimeter walks through two published
+// measurement methods) run several blocks deep.
+const PROSE_DEPTH = 8;
+
+function proseKeysUpTo(depth) {
+  const keys = [];
+  for (let index = 1; index <= depth; index += 1) {
+    keys.push(index === 1 ? 'html' : `html${index}`);
+    keys.push(index === 1 ? 'formulas' : `formulas${index}`);
+  }
+  return keys;
+}
+
+function proseSectionHTML(section, label) {
+  // A key that does not fit the sequence would otherwise be dropped in
+  // silence -- an entry sets html4, the prose never appears on the page, and
+  // nothing says so. That has happened twice; fail the build instead.
+  const known = new Set([...proseKeysUpTo(PROSE_DEPTH), 'limitations']);
+  const stray = Object.keys(section).filter(key => !known.has(key));
+  if (stray.length) {
+    throw new Error(`${label}: unrecognized content key(s) ${stray.join(', ')} would not be rendered. `
+      + `Use the html/formulas/html2/formulas2/... sequence (up to ${PROSE_DEPTH} blocks).`);
+  }
+  const parts = [];
+  for (let index = 1; index <= PROSE_DEPTH; index += 1) {
+    const html = section[index === 1 ? 'html' : `html${index}`];
+    if (html) parts.push(html);
+    const formulas = section[index === 1 ? 'formulas' : `formulas${index}`];
+    if (formulas && formulas.length) parts.push(formulas.map(formulaBlock).join(''));
+  }
+  return parts.join('\n');
+}
+
+function pageHTML(entry, entries) {
+  const base = '../..';
+  const tagline = taglineOf(entry);
+  const related = (entry.related || [])
+    .filter(t => entries.some(e => e.type === t));
+
+  return `<!DOCTYPE html>
+<!-- SPDX-FileCopyrightText: 2026 Luca Genchi and contributors
+     SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${esc(entry.title)} — Optics Encyclopedia | OpticalSetup</title>
+<meta name="description" content="${esc(tagline)} Real-world physics and formulas, plus exactly how OpticalSetup models it.">
+<link rel="canonical" href="${SITE_URL}/wiki/${entry.type}/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="${esc(entry.title)} — OpticalSetup Encyclopedia">
+<meta property="og:description" content="${esc(tagline)}">
+<meta property="og:url" content="${SITE_URL}/wiki/${entry.type}/">
+<meta property="og:image" content="${SITE_URL}/assets/og-image.jpg">
+<link rel="icon" href="${base}/sketch/icons/icon.svg">
+${themeBootScript}
+<link rel="stylesheet" href="${base}/wiki/assets/katex.min.css">
+<link rel="stylesheet" href="${base}/wiki/assets/wiki.css">
+</head>
+<body>
+${header(base)}
+  <div class="wiki-shell">
+    ${sidebar(entries, entry.type, base)}
+    <main class="wiki-article">
+      <div class="crumb"><a href="${base}/wiki/">Wiki</a> / <a href="${base}/wiki/#${entry.category.toLowerCase().replace(/[^a-z0-9]+/g, '-')}">${esc(entry.category)}</a> / ${esc(entry.title)}</div>
+      <div class="article-head">
+        <div class="article-icon">${iconSVG(entry.type)}</div>
+        <div>
+          <h1>${esc(entry.title)}</h1>
+        </div>
+      </div>
+      <p class="tagline">${esc(tagline)}</p>
+      <a class="place-cta" href="${base}/sketch/?demo=${entry.type}">Open in the canvas →</a>${entry.calculator ? `
+      <a class="place-cta calc-cta" href="${base}/calculators/${entry.calculator}/">Open the ${esc(entry.title)} calculator →</a>` : ''}
+
+      <div class="embed-wrap">
+        <iframe class="embed-frame" src="${base}/sketch/?demo=${entry.type}&amp;embed=1"
+          title="${esc(entry.title)} — a live trace of the scene described below"
+          loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+      </div>
+      <p class="embed-caption">A live trace, not a picture of one — but this preview is not interactive. Open it in the canvas to move things, change parameters, and save or export your own version.</p>
+${(entry.extraDemos || []).map(extra => `
+      <h3 class="extra-demo-head">${esc(extra.heading)}</h3>
+      <div class="embed-wrap">
+        <iframe class="embed-frame" src="${base}/sketch/?demo=${esc(extra.demo)}&amp;embed=1"
+          title="${esc(extra.heading)}"
+          loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+      </div>
+      <p class="embed-caption">${extra.caption}</p>`).join('')}
+
+      <h2 class="section-head real"><span class="sw"></span>In the real world</h2>
+      ${proseSectionHTML(entry.realWorld, `${entry.type} realWorld`)}
+
+      <h2 class="section-head sim"><span class="sw"></span>In OpticalSetup</h2>
+      <div class="sim-block">
+        ${proseSectionHTML(entry.inOpticalSetup, `${entry.type} inOpticalSetup`)}
+        ${entry.inOpticalSetup.limitations ? `<div class="limitations"><span class="lbl">Simplified vs. reality</span>${entry.inOpticalSetup.limitations}</div>` : ''}
+      </div>
+
+      ${related.length ? `
+      <h2 class="section-head real"><span class="sw"></span>Related components</h2>
+      <div class="related-list">
+        ${related.map(t => `<a href="${base}/wiki/${t}/">${iconSVG(t)}${esc(toolEntries.get(t)?.label ?? registry[t].label)}</a>`).join('')}
+      </div>` : ''}
+
+      ${referencesBlock(entry.citations)}
+
+      ${(entry.resources || []).length ? `
+      <h2 class="section-head real"><span class="sw"></span>Further reading</h2>
+      <ul class="resource-list">
+        ${entry.resources.map(r => `<li><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.label)}</a></li>`).join('')}
+      </ul>` : ''}
+    </main>
+  </div>
+  <footer class="wiki-footer">Every "In OpticalSetup" section above says exactly what the model computes and where it stops. Selected quantitative models are checked against independent reference implementations; see <a href="https://github.com/LucaGenchi/opticalsetup/blob/main/docs/validation.md" target="_blank" rel="noopener">the validation table</a>.</footer>
+</body>
+</html>
+`;
+}
+
+// The hub's search document for a page: the component's own search names, as
+// the palette ranks them, with the page title and summary in front.
+function hubSearchDocument(entry) {
+  const def = registry[entry.type];
+  if (!def) {
+    return { id: entry.type, label: entry.title, aliases: DRAWING_TOOL_ALIASES[entry.type] || [], group: entry.category, description: entry.summary };
+  }
+  return { ...componentSearchDocument(entry.type, def, { description: entry.summary }), label: entry.title };
+}
+
+function hubHTML(entries) {
+  const base = '..';
+  const search = hubSearchBox({
+    base, placeholder: 'Search components, acronyms, effects…', label: 'Search the encyclopedia',
+    groupsId: 'hubGroups', resultsClass: 'hub-grid', docs: entries.map(hubSearchDocument),
+  });
+  const byCategory = new Map();
+  for (const e of entries) {
+    if (!byCategory.has(e.category)) byCategory.set(e.category, []);
+    byCategory.get(e.category).push(e);
+  }
+  const cats = categories.filter(c => byCategory.has(c));
+
+  return `<!DOCTYPE html>
+<!-- SPDX-FileCopyrightText: 2026 Luca Genchi and contributors
+     SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Optics Encyclopedia — OpticalSetup</title>
+<meta name="description" content="Real-world physics, formulas, and exactly how each optical component is modeled in OpticalSetup's live ray-tracing canvas.">
+<link rel="canonical" href="${SITE_URL}/wiki/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Optics Encyclopedia — OpticalSetup">
+<meta property="og:description" content="Real-world physics, formulas, and exactly how each optical component is modeled in OpticalSetup's live ray-tracing canvas.">
+<meta property="og:url" content="${SITE_URL}/wiki/">
+<meta property="og:image" content="${SITE_URL}/assets/og-image.jpg">
+<link rel="icon" href="${base}/sketch/icons/icon.svg">
+${themeBootScript}
+<link rel="stylesheet" href="${base}/wiki/assets/wiki.css">
+</head>
+<body>
+${header(base)}
+  <div class="wiki-shell" style="grid-template-columns: 1fr;">
+    <div>
+      <div class="hub-hero">
+        <h1>The optics encyclopedia behind the canvas</h1>
+        <p>Real-world physics and formulas for each component, paired with exactly how OpticalSetup models it — including where the simulation simplifies reality. Open any page straight into the live canvas.</p>
+      </div>
+      ${search.box}
+      ${search.results}
+      <div class="hub-groups" id="hubGroups">
+        ${cats.map(cat => `
+        <div class="hub-group" id="${cat.toLowerCase().replace(/[^a-z0-9]+/g, '-')}">
+          <h2>${esc(cat)}</h2>
+          ${subgroupedRuns(inPaletteOrder(byCategory.get(cat), cat)).map(run => `
+            ${run.group ? `<h3 class="hub-sub">${esc(run.group)}</h3>` : ''}
+            <div class="hub-grid">
+              ${run.entries.map(e => `<a class="hub-card" href="${base}/wiki/${e.type}/" data-search-key="${e.type}">
+                <span class="ic">${iconSVG(e.type)}</span>
+                <span class="info"><span class="name">${esc(e.title)}</span><span class="desc">${esc(taglineOf(e))}</span></span>
+              </a>`).join('')}
+            </div>`).join('')}
+        </div>`).join('')}
+      </div>
+    </div>
+  </div>
+  <footer class="wiki-footer">Explore every component in the encyclopedia, or <a href="${base}/sketch/">open the full component library in the canvas</a> to see everything available today.</footer>
+${search.scripts}
+</body>
+</html>
+`;
+}
+
+function wikiTypesManifest() {
+  const types = wikiEntries.map(e => e.type).sort();
+  return `// SPDX-FileCopyrightText: 2026 Luca Genchi and contributors\n` +
+    `// SPDX-License-Identifier: GPL-3.0-or-later\n` +
+    `// Auto-generated by tools/build-wiki.mjs from wiki-content.mjs — do not edit by hand.\n` +
+    `// Lists every component type that has a built page under wiki/, so the inspector\n` +
+    `// can avoid linking to a page that doesn't exist yet.\n` +
+    `export const WIKI_TYPES = new Set(${JSON.stringify(types)});\n`;
+}
+
+async function main() {
+  const types = new Set(wikiEntries.map(e => e.type));
+  if (types.size !== wikiEntries.length) throw new Error('Duplicate wiki component type');
+  const missing = [...Object.keys(registry).filter(t => !registry[t].hidden), ...toolEntries.keys()]
+    .filter(t => !types.has(t));
+  if (missing.length) throw new Error(`Missing wiki entries: ${missing.join(', ')}`);
+  for (const entry of wikiEntries) {
+    const words = entry.summary?.trim().split(/\s+/).length || 0;
+    if (words < 10 || words > 28 || entry.summary.length > 190) {
+      throw new Error(`${entry.type}: write a complete 10–28 word summary, at most 190 characters`);
+    }
+    if (registry[entry.type] && entry.category !== registry[entry.type].category) {
+      throw new Error(`${entry.type}: wiki category differs from the component registry`);
+    }
+    if (entry.calculator && !calculators.some(c => c.slug === entry.calculator)) {
+      throw new Error(`${entry.type}: calculator "${entry.calculator}" does not exist in calculators-content.mjs`);
+    }
+    for (const related of entry.related || []) {
+      if (!types.has(related)) throw new Error(`${entry.type}: related wiki page ${related} is missing`);
+    }
+  }
+  for (const entry of wikiEntries) {
+    if (!registry[entry.type] && !toolEntries.has(entry.type)) {
+      throw new Error(`wiki-content references unknown type "${entry.type}"`);
+    }
+  }
+  const dir = join(ROOT, 'wiki');
+  const files = [
+    ...wikiEntries.map(entry => [join(dir, entry.type, 'index.html'), pageHTML(entry, wikiEntries).replace(/[ \t]+\n/g, '\n')]),
+    [join(dir, 'index.html'), hubHTML(wikiEntries).replace(/[ \t]+\n/g, '\n')],
+    [join(ROOT, 'sketch', 'js', 'wiki-types.js'), wikiTypesManifest()],
+  ];
+  // A page edited by hand is overwritten by the next build, so the suite
+  // checks that every committed file is what wiki-content.mjs builds.
+  if (process.argv.includes('--check')) {
+    const stale = [];
+    for (const [file, text] of files) {
+      const current = await readFile(file, 'utf-8').catch(() => null);
+      if (current !== text) stale.push(file.slice(ROOT.length + 1));
+    }
+    if (stale.length) {
+      console.error(`Out of date (edit tools/wiki-content.mjs, then run node tools/build-wiki.mjs): ${stale.join(', ')}`);
+      process.exitCode = 1;
+    }
+    return;
+  }
+  for (const [file, text] of files) {
+    await mkdir(dirname(file), { recursive: true });
+    await writeFile(file, text, 'utf-8');
+  }
+  console.log(`Built ${wikiEntries.length} wiki pages + index + wiki-types.js. Run tools/build-sitemap.mjs next to update sitemap.xml.`);
+}
+
+main().catch(err => { console.error(err); process.exitCode = 1; });

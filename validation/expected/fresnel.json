@@ -1,0 +1,875 @@
+{
+ "app": "sketch/js/fresnel.js: fresnelTransmittances, throughFace; traced scenes through free-form glass set to bare glass (Fresnel)",
+ "cases": [
+  {
+   "absolute": true,
+   "expected": {
+    "power": 0.9501392263,
+    "s1": 1.0,
+    "s2": 0.0,
+    "s3": 0.0
+   },
+   "inputs": {
+    "detector": {
+     "rot": 0,
+     "x": 320,
+     "y": 0
+    },
+    "elements": [
+     {
+      "params": {
+       "ior": 1.5,
+       "material": "constant",
+       "surfaceModel": "fresnel",
+       "vertices": [
+        {
+         "x": -5.0,
+         "y": -30.0
+        },
+        {
+         "x": 5.0,
+         "y": -30.0
+        },
+        {
+         "x": 5.0,
+         "y": 30.0
+        },
+        {
+         "x": -5.0,
+         "y": 30.0
+        }
+       ]
+      },
+      "rot": 30.0,
+      "type": "freeglass",
+      "x": 150.0,
+      "y": 0.0
+     }
+    ],
+    "kind": "scene",
+    "laser": {
+     "beamWidth": 1
+    },
+    "pol": 0
+   },
+   "name": "plate of n 1.5 at 30 deg, linear 0 deg in",
+   "tolerance": {
+    "power": 1e-09,
+    "s1": 1e-09,
+    "s2": 1e-09,
+    "s3": 1e-09
+   }
+  },
+  {
+   "absolute": true,
+   "expected": {
+    "power": 0.887748179,
+    "s1": -1.0,
+    "s2": 0.0,
+    "s3": 0.0
+   },
+   "inputs": {
+    "detector": {
+     "rot": 0,
+     "x": 320,
+     "y": 0
+    },
+    "elements": [
+     {
+      "params": {
+       "ior": 1.5,
+       "material": "constant",
+       "surfaceModel": "fresnel",
+       "vertices": [
+        {
+         "x": -5.0,
+         "y": -30.0
+        },
+        {
+         "x": 5.0,
+         "y": -30.0
+        },
+        {
+         "x": 5.0,
+         "y": 30.0
+        },
+        {
+         "x": -5.0,
+         "y": 30.0
+        }
+       ]
+      },
+      "rot": 30.0,
+      "type": "freeglass",
+      "x": 150.0,
+      "y": 0.0
+     }
+    ],
+    "kind": "scene",
+    "laser": {
+     "beamWidth": 1
+    },
+    "pol": 90
+   },
+   "name": "plate of n 1.5 at 30 deg, linear 90 deg in",
+   "tolerance": {
+    "power": 1e-09,
+    "s1": 1e-09,
+    "s2": 1e-09,
+    "s3": 1e-09
+   }
+  },
+  {
+   "absolute": true,
+   "expected": {
+    "power": 0.9189437026,
+    "s1": 0.03394715429,
+    "s2": 0.9994236293,
+    "s3": 0.0
+   },
+   "inputs": {
+    "detector": {
+     "rot": 0,
+     "x": 320,
+     "y": 0
+    },
+    "elements": [
+     {
+      "params": {
+       "ior": 1.5,
+       "material": "constant",
+       "surfaceModel": "fresnel",
+       "vertices": [
+        {
+         "x": -5.0,
+         "y": -30.0
+        },
+        {
+         "x": 5.0,
+         "y": -30.0
+        },
+        {
+         "x": 5.0,
+         "y": 30.0
+        },
+        {
+         "x": -5.0,
+         "y": 30.0
+        }
+       ]
+      },
+      "rot": 30.0,
+      "type": "freeglass",
+      "x": 150.0,
+      "y": 0.0
+     }
+    ],
+    "kind": "scene",
+    "laser": {
+     "beamWidth": 1
+    },
+    "pol": 45
+   },
+   "name": "plate of n 1.5 at 30 deg, linear 45 deg in",
+   "tolerance": {
+    "power": 1e-09,
+    "s1": 1e-09,
+    "s2": 1e-09,
+    "s3": 1e-09
+   }
+  },
+  {
+   "absolute": true,
+   "expected": {
+    "power": 1.0,
+    "s1": 1.0,
+    "s2": 0.0,
+    "s3": 0.0
+   },
+   "inputs": {
+    "detector": {
+     "rot": 0,
+     "x": 320,
+     "y": 0
+    },
+    "elements": [
+     {
+      "params": {
+       "ior": 1.5,
+       "material": "constant",
+       "surfaceModel": "fresnel",
+       "vertices": [
+        {
+         "x": -5.0,
+         "y": -30.0
+        },
+        {
+         "x": 5.0,
+         "y": -30.0
+        },
+        {
+         "x": 5.0,
+         "y": 30.0
+        },
+        {
+         "x": -5.0,
+         "y": 30.0
+        }
+       ]
+      },
+      "rot": 56.309932,
+      "type": "freeglass",
+      "x": 150.0,
+      "y": 0.0
+     }
+    ],
+    "kind": "scene",
+    "laser": {
+     "beamWidth": 1
+    },
+    "pol": 0
+   },
+   "name": "plate of n 1.5 at Brewster, linear 0 deg in",
+   "tolerance": {
+    "power": 1e-09,
+    "s1": 1e-09,
+    "s2": 1e-09,
+    "s3": 1e-09
+   }
+  },
+  {
+   "absolute": true,
+   "expected": {
+    "power": 0.7260250047,
+    "s1": -1.0,
+    "s2": 0.0,
+    "s3": 0.0
+   },
+   "inputs": {
+    "detector": {
+     "rot": 0,
+     "x": 320,
+     "y": 0
+    },
+    "elements": [
+     {
+      "params": {
+       "ior": 1.5,
+       "material": "constant",
+       "surfaceModel": "fresnel",
+       "vertices": [
+        {
+         "x": -5.0,
+         "y": -30.0
+        },
+        {
+         "x": 5.0,
+         "y": -30.0
+        },
+        {
+         "x": 5.0,
+         "y": 30.0
+        },
+        {
+         "x": -5.0,
+         "y": 30.0
+        }
+       ]
+      },
+      "rot": 56.309932,
+      "type": "freeglass",
+      "x": 150.0,
+      "y": 0.0
+     }
+    ],
+    "kind": "scene",
+    "laser": {
+     "beamWidth": 1
+    },
+    "pol": 90
+   },
+   "name": "plate of n 1.5 at Brewster, linear 90 deg in",
+   "tolerance": {
+    "power": 1e-09,
+    "s1": 1e-09,
+    "s2": 1e-09,
+    "s3": 1e-09
+   }
+  },
+  {
+   "absolute": true,
+   "expected": {
+    "power": 0.8630125023,
+    "s1": 0.1587317649,
+    "s2": 0.9873217443,
+    "s3": 0.0
+   },
+   "inputs": {
+    "detector": {
+     "rot": 0,
+     "x": 320,
+     "y": 0
+    },
+    "elements": [
+     {
+      "params": {
+       "ior": 1.5,
+       "material": "constant",
+       "surfaceModel": "fresnel",
+       "vertices": [
+        {
+         "x": -5.0,
+         "y": -30.0
+        },
+        {
+         "x": 5.0,
+         "y": -30.0
+        },
+        {
+         "x": 5.0,
+         "y": 30.0
+        },
+        {
+         "x": -5.0,
+         "y": 30.0
+        }
+       ]
+      },
+      "rot": 56.309932,
+      "type": "freeglass",
+      "x": 150.0,
+      "y": 0.0
+     }
+    ],
+    "kind": "scene",
+    "laser": {
+     "beamWidth": 1
+    },
+    "pol": 45
+   },
+   "name": "plate of n 1.5 at Brewster, linear 45 deg in",
+   "tolerance": {
+    "power": 1e-09,
+    "s1": 1e-09,
+    "s2": 1e-09,
+    "s3": 1e-09
+   }
+  },
+  {
+   "absolute": true,
+   "expected": {
+    "power": 0.9191343382,
+    "s1": 0.0,
+    "s2": -0.0004219756929,
+    "s3": -0.999999911
+   },
+   "inputs": {
+    "detector": {
+     "rot": 0,
+     "x": 237.52791,
+     "y": 19.563067
+    },
+    "elements": [
+     {
+      "params": {
+       "ior": 1.51,
+       "material": "constant",
+       "surfaceModel": "fresnel",
+       "vertices": [
+        {
+         "x": -13.763955,
+         "y": -17.1423425
+        },
+        {
+         "x": 13.763955,
+         "y": 2.4207245
+        },
+        {
+         "x": 13.763955,
+         "y": 17.1423425
+        },
+        {
+         "x": -13.763955,
+         "y": -2.4207245
+        }
+       ]
+      },
+      "rot": 0,
+      "type": "freeglass",
+      "x": 163.763955,
+      "y": 9.781533499999998
+     }
+    ],
+    "kind": "scene",
+    "laser": {
+     "beamWidth": 1
+    },
+    "pol": 45
+   },
+   "name": "Fresnel rhomb, n 1.51 at 54.6 deg, bare glass, linear 45 deg in",
+   "tolerance": {
+    "power": 1e-09,
+    "s1": 1e-09,
+    "s2": 1e-09,
+    "s3": 1e-09
+   }
+  },
+  {
+   "absolute": true,
+   "expected": {
+    "power": 0.9604,
+    "s1": 0.0,
+    "s2": 1.0,
+    "s3": 0.0
+   },
+   "inputs": {
+    "detector": {
+     "rot": 0,
+     "x": 237.52791,
+     "y": 19.563067
+    },
+    "elements": [
+     {
+      "params": {
+       "ior": 1.51,
+       "material": "constant",
+       "surfaceModel": "transmission",
+       "vertices": [
+        {
+         "x": -13.763955,
+         "y": -17.1423425
+        },
+        {
+         "x": 13.763955,
+         "y": 2.4207245
+        },
+        {
+         "x": 13.763955,
+         "y": 17.1423425
+        },
+        {
+         "x": -13.763955,
+         "y": -2.4207245
+        }
+       ]
+      },
+      "rot": 0,
+      "type": "freeglass",
+      "x": 163.763955,
+      "y": 9.781533499999998
+     }
+    ],
+    "kind": "scene",
+    "laser": {
+     "beamWidth": 1
+    },
+    "pol": 45
+   },
+   "name": "Fresnel rhomb, n 1.51 at 54.6 deg, per-surface transmission, linear 45 deg in",
+   "tolerance": {
+    "power": 1e-09,
+    "s1": 1e-09,
+    "s2": 1e-09,
+    "s3": 1e-09
+   }
+  },
+  {
+   "expected": {
+    "Tp": 0.96,
+    "Ts": 0.96
+   },
+   "inputs": {
+    "incidenceDeg": 0.0,
+    "kind": "transmittance",
+    "n1": 1.0,
+    "n2": 1.5
+   },
+   "name": "n 1.0 to 1.5 at 0.0 deg",
+   "tolerance": {
+    "Tp": 1e-12,
+    "Ts": 1e-12
+   }
+  },
+  {
+   "expected": {
+    "Tp": 0.97475085345157,
+    "Ts": 0.94220389459679
+   },
+   "inputs": {
+    "incidenceDeg": 30.0,
+    "kind": "transmittance",
+    "n1": 1.0,
+    "n2": 1.5
+   },
+   "name": "n 1.0 to 1.5 at 30.0 deg",
+   "tolerance": {
+    "Tp": 1e-12,
+    "Ts": 1e-12
+   }
+  },
+  {
+   "expected": {
+    "Tp": 1.0,
+    "Ts": 0.85207100591716
+   },
+   "inputs": {
+    "incidenceDeg": 56.30993247402,
+    "kind": "transmittance",
+    "n1": 1.0,
+    "n2": 1.5
+   },
+   "name": "n 1.0 to 1.5 at 56.30993247402 deg",
+   "tolerance": {
+    "Tp": 1e-12,
+    "Ts": 1e-12
+   }
+  },
+  {
+   "expected": {
+    "Tp": 0.76318619636664,
+    "Ts": 0.46140509425042
+   },
+   "inputs": {
+    "incidenceDeg": 80.0,
+    "kind": "transmittance",
+    "n1": 1.0,
+    "n2": 1.5
+   },
+   "name": "n 1.0 to 1.5 at 80.0 deg",
+   "tolerance": {
+    "Tp": 1e-12,
+    "Ts": 1e-12
+   }
+  },
+  {
+   "expected": {
+    "Tp": 0.99999999914569,
+    "Ts": 0.75907661197251
+   },
+   "inputs": {
+    "incidenceDeg": 59.6964,
+    "kind": "transmittance",
+    "n1": 1.0,
+    "n2": 1.7112
+   },
+   "name": "n 1.0 to 1.7112 at 59.6964 deg",
+   "tolerance": {
+    "Tp": 1e-12,
+    "Ts": 1e-12
+   }
+  },
+  {
+   "expected": {
+    "Tp": 0.99999999267054,
+    "Ts": 0.7589910332808
+   },
+   "inputs": {
+    "incidenceDeg": 30.3036,
+    "kind": "transmittance",
+    "n1": 1.7112,
+    "n2": 1.0
+   },
+   "name": "n 1.7112 to 1.0 at 30.3036 deg",
+   "tolerance": {
+    "Tp": 1e-12,
+    "Ts": 1e-12
+   }
+  },
+  {
+   "expected": {
+    "Tp": 0.96290019076075,
+    "Ts": 0.73524760007871
+   },
+   "inputs": {
+    "incidenceDeg": 40.0,
+    "kind": "transmittance",
+    "n1": 1.4533,
+    "n2": 1.0
+   },
+   "name": "n 1.4533 to 1.0 at 40.0 deg",
+   "tolerance": {
+    "Tp": 1e-12,
+    "Ts": 1e-12
+   }
+  },
+  {
+   "expected": {
+    "Tp": 0.99999999998131,
+    "Ts": 0.87230315426146
+   },
+   "inputs": {
+    "incidenceDeg": 55.469,
+    "kind": "transmittance",
+    "n1": 1.0,
+    "n2": 1.4533
+   },
+   "name": "n 1.0 to 1.4533 at 55.469 deg",
+   "tolerance": {
+    "Tp": 1e-12,
+    "Ts": 1e-12
+   }
+  },
+  {
+   "expected": {
+    "Tp": 0.66067800330984,
+    "Ts": 0.39483142869088
+   },
+   "inputs": {
+    "incidenceDeg": 43.0,
+    "kind": "transmittance",
+    "n1": 1.4533,
+    "n2": 1.0
+   },
+   "name": "n 1.4533 to 1.0 at 43.0 deg",
+   "tolerance": {
+    "Tp": 1e-12,
+    "Ts": 1e-12
+   }
+  },
+  {
+   "absolute": true,
+   "expected": {
+    "T": 0.99999999914569,
+    "s1": 1.0,
+    "s2": 0.0,
+    "s3": -0.0
+   },
+   "inputs": {
+    "Tp": 0.9999999991456878,
+    "Ts": 0.7590766119725083,
+    "azimuthDeg": 0,
+    "ellipticityDeg": 0,
+    "kind": "stokes"
+   },
+   "name": "state az 0 chi 0 through n 1.0 to 1.7112 at 59.6964 deg",
+   "tolerance": {
+    "T": 1e-12,
+    "s1": 1e-12,
+    "s2": 1e-12,
+    "s3": 1e-12
+   }
+  },
+  {
+   "absolute": true,
+   "expected": {
+    "T": 0.75907661197251,
+    "s1": -1.0,
+    "s2": 0.0,
+    "s3": 0.0
+   },
+   "inputs": {
+    "Tp": 0.9999999991456878,
+    "Ts": 0.7590766119725083,
+    "azimuthDeg": 90,
+    "ellipticityDeg": 0,
+    "kind": "stokes"
+   },
+   "name": "state az 90 chi 0 through n 1.0 to 1.7112 at 59.6964 deg",
+   "tolerance": {
+    "T": 1e-12,
+    "s1": 1e-12,
+    "s2": 1e-12,
+    "s3": 1e-12
+   }
+  },
+  {
+   "absolute": true,
+   "expected": {
+    "T": 0.8795383055591,
+    "s1": 0.13696014468638,
+    "s2": 0.99057655876135,
+    "s3": 0.0
+   },
+   "inputs": {
+    "Tp": 0.9999999991456878,
+    "Ts": 0.7590766119725083,
+    "azimuthDeg": 45,
+    "ellipticityDeg": 0,
+    "kind": "stokes"
+   },
+   "name": "state az 45 chi 0 through n 1.0 to 1.7112 at 59.6964 deg",
+   "tolerance": {
+    "T": 1e-12,
+    "s1": 1e-12,
+    "s2": 1e-12,
+    "s3": 1e-12
+   }
+  },
+  {
+   "absolute": true,
+   "expected": {
+    "T": 0.8795383055591,
+    "s1": 0.13696014468638,
+    "s2": 0.0,
+    "s3": 0.99057655876135
+   },
+   "inputs": {
+    "Tp": 0.9999999991456878,
+    "Ts": 0.7590766119725083,
+    "azimuthDeg": 0,
+    "ellipticityDeg": 45,
+    "kind": "stokes"
+   },
+   "name": "state az 0 chi 45 through n 1.0 to 1.7112 at 59.6964 deg",
+   "tolerance": {
+    "T": 1e-12,
+    "s1": 1e-12,
+    "s2": 1e-12,
+    "s3": 1e-12
+   }
+  },
+  {
+   "absolute": true,
+   "expected": {
+    "T": 0.93613678783444,
+    "s1": 0.57011916232608,
+    "s2": 0.75739065261823,
+    "s3": 0.31831358763825
+   },
+   "inputs": {
+    "Tp": 0.9999999991456878,
+    "Ts": 0.7590766119725083,
+    "azimuthDeg": 30,
+    "ellipticityDeg": 10,
+    "kind": "stokes"
+   },
+   "name": "state az 30 chi 10 through n 1.0 to 1.7112 at 59.6964 deg",
+   "tolerance": {
+    "T": 1e-12,
+    "s1": 1e-12,
+    "s2": 1e-12,
+    "s3": 1e-12
+   }
+  },
+  {
+   "absolute": true,
+   "expected": {
+    "T": 0.97475085345157,
+    "s1": 1.0,
+    "s2": 0.0,
+    "s3": -0.0
+   },
+   "inputs": {
+    "Tp": 0.97475085345157,
+    "Ts": 0.9422038945967869,
+    "azimuthDeg": 0,
+    "ellipticityDeg": 0,
+    "kind": "stokes"
+   },
+   "name": "state az 0 chi 0 through n 1.0 to 1.5 at 30.0 deg",
+   "tolerance": {
+    "T": 1e-12,
+    "s1": 1e-12,
+    "s2": 1e-12,
+    "s3": 1e-12
+   }
+  },
+  {
+   "absolute": true,
+   "expected": {
+    "T": 0.94220389459679,
+    "s1": -1.0,
+    "s2": 0.0,
+    "s3": 0.0
+   },
+   "inputs": {
+    "Tp": 0.97475085345157,
+    "Ts": 0.9422038945967869,
+    "azimuthDeg": 90,
+    "ellipticityDeg": 0,
+    "kind": "stokes"
+   },
+   "name": "state az 90 chi 0 through n 1.0 to 1.5 at 30.0 deg",
+   "tolerance": {
+    "T": 1e-12,
+    "s1": 1e-12,
+    "s2": 1e-12,
+    "s3": 1e-12
+   }
+  },
+  {
+   "absolute": true,
+   "expected": {
+    "T": 0.95847737402418,
+    "s1": 0.01697847009061,
+    "s2": 0.99985585538786,
+    "s3": 0.0
+   },
+   "inputs": {
+    "Tp": 0.97475085345157,
+    "Ts": 0.9422038945967869,
+    "azimuthDeg": 45,
+    "ellipticityDeg": 0,
+    "kind": "stokes"
+   },
+   "name": "state az 45 chi 0 through n 1.0 to 1.5 at 30.0 deg",
+   "tolerance": {
+    "T": 1e-12,
+    "s1": 1e-12,
+    "s2": 1e-12,
+    "s3": 1e-12
+   }
+  },
+  {
+   "absolute": true,
+   "expected": {
+    "T": 0.95847737402418,
+    "s1": 0.01697847009061,
+    "s2": 0.0,
+    "s3": 0.99985585538786
+   },
+   "inputs": {
+    "Tp": 0.97475085345157,
+    "Ts": 0.9422038945967869,
+    "azimuthDeg": 0,
+    "ellipticityDeg": 45,
+    "kind": "stokes"
+   },
+   "name": "state az 0 chi 45 through n 1.0 to 1.5 at 30.0 deg",
+   "tolerance": {
+    "T": 1e-12,
+    "s1": 1e-12,
+    "s2": 1e-12,
+    "s3": 1e-12
+   }
+  },
+  {
+   "absolute": true,
+   "expected": {
+    "T": 0.96612340829039,
+    "s1": 0.48297198184388,
+    "s2": 0.80724079776582,
+    "s3": 0.33926443841963
+   },
+   "inputs": {
+    "Tp": 0.97475085345157,
+    "Ts": 0.9422038945967869,
+    "azimuthDeg": 30,
+    "ellipticityDeg": 10,
+    "kind": "stokes"
+   },
+   "name": "state az 30 chi 10 through n 1.0 to 1.5 at 30.0 deg",
+   "tolerance": {
+    "T": 1e-12,
+    "s1": 1e-12,
+    "s2": 1e-12,
+    "s3": 1e-12
+   }
+  }
+ ],
+ "citations": [
+  "M. Born and E. Wolf, Principles of Optics, 7th ed., Cambridge University Press (1999), section 1.5.2",
+  "E. Hecht, Optics, 5th ed., Pearson (2017), section 4.6.2"
+ ],
+ "convergence": "Closed form; no discretisation.",
+ "domain": "Air to glass and glass to air for n = 1.45-1.71 at 0-80 degrees; s, p, 45-degree linear, circular and elliptical inputs; traced plates at 30 degrees and Brewster's angle, and a Fresnel rhomb (n = 1.51, 54.6 degrees).",
+ "fidelity": "computed",
+ "id": "fresnel",
+ "outside_scope": "Absorption, coatings, multiple reflections inside a plate (ghosts) and interference between them are not modelled; total internal reflection carries the Fresnel retardance only where a face follows Fresnel (prisms, glass set to bare glass)",
+ "provenance": "Closed-form Fresnel coefficients; analytic limits (normal incidence, Brewster from either side) asserted in the module.",
+ "reference": "Textbook amplitude transmission coefficients with the obliquity factor (n2 cos t / n1 cos i)|t|^2 in 40-digit decimals; output state from Jones vectors",
+ "reference_file": "validation/reference/fresnel.py",
+ "scope": "Lossless, uncoated, non-magnetic interfaces between real indices, below the critical angle",
+ "title": "Fresnel transmission and polarization at prism faces and bare glass",
+ "tolerance_rationale": "1e-12: double-precision agreement with closed-form expressions (absolute for the Stokes components)."
+}

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<!-- SPDX-FileCopyrightText: 2026 Luca Genchi and contributors
+     SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coherent Raman microscope — Examples | OpticalSetup</title>
+<meta name="description" content="Two synchronised picosecond beams beating at a molecular vibration, read out three ways: stimulated Raman loss, forward CARS, and epi-CARS.">
+<link rel="canonical" href="https://opticalsetup.com/example-setups/coherent-raman-microscope-srs-and-cars/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Coherent Raman microscope — OpticalSetup Examples">
+<meta property="og:description" content="Two synchronised picosecond beams beating at a molecular vibration, read out three ways: stimulated Raman loss, forward CARS, and epi-CARS.">
+<meta property="og:url" content="https://opticalsetup.com/example-setups/coherent-raman-microscope-srs-and-cars/">
+<meta property="og:image" content="https://opticalsetup.com/assets/og-image.jpg">
+<link rel="icon" href="../../sketch/icons/icon.svg">
+<script>
+  (() => {
+    let savedTheme = null;
+    try { savedTheme = localStorage.getItem('opticalsetup-theme'); } catch (_) { /* storage may be unavailable */ }
+    const systemTheme = window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = savedTheme === 'dark' || savedTheme === 'light'
+      ? savedTheme
+      : systemTheme;
+  })();
+</script>
+<link rel="stylesheet" href="../../wiki/assets/wiki.css">
+<link rel="stylesheet" href="../../example-setups/assets/examples.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="brand" href="../../">
+  <svg class="brand-mark" viewBox="0 0 130 85" aria-hidden="true">
+    <g class="mark-accent" stroke-width="4" stroke-linecap="round">
+      <line x1="22" y1="45" x2="29" y2="45"/>
+      <line x1="20.8" y1="47.8" x2="25.8" y2="52.8"/>
+      <line x1="18" y1="49" x2="18" y2="56"/>
+      <line x1="15.2" y1="47.8" x2="10.2" y2="52.8"/>
+      <line x1="14" y1="45" x2="7" y2="45"/>
+      <line x1="15.2" y1="42.2" x2="10.2" y2="37.2"/>
+      <line x1="18" y1="41" x2="18" y2="34"/>
+      <line x1="20.8" y1="42.2" x2="25.8" y2="37.2"/>
+    </g>
+    <line class="mark-accent" x1="29" y1="45" x2="77" y2="45" stroke-width="4" stroke-linecap="round"/>
+    <polygon class="mark-ink" points="64,12 42,68 86,68" fill="none" stroke-width="4.5" stroke-linejoin="round"/>
+    <g class="mark-accent" stroke-width="2.4" stroke-linecap="round">
+      <line x1="77" y1="45" x2="108" y2="22"/>
+      <line x1="77" y1="45" x2="108" y2="34"/>
+      <line x1="77" y1="45" x2="108" y2="45"/>
+      <line x1="77" y1="45" x2="108" y2="56"/>
+      <line x1="77" y1="45" x2="108" y2="68"/>
+    </g>
+    <line class="mark-ink" x1="108" y1="14" x2="108" y2="76" stroke-width="4" stroke-linecap="round"/>
+    <g class="mark-ink" stroke-width="3" stroke-linecap="round">
+      <line x1="108" y1="22" x2="115" y2="22"/>
+      <line x1="108" y1="34" x2="115" y2="34"/>
+      <line x1="108" y1="45" x2="115" y2="45"/>
+      <line x1="108" y1="56" x2="115" y2="56"/>
+      <line x1="108" y1="68" x2="115" y2="68"/>
+    </g>
+  </svg><span class="brand-ink">Optical</span><span class="brand-accent">Setup</span></a>
+    <div class="header-actions">
+      <a class="plain" href="../../wiki/">Wiki</a>
+      <a class="plain" href="../../example-setups/">Examples</a>
+      <a class="plain" href="../../calculators/">Calculators</a>
+      <a class="plain" href="../../community/">Community</a>
+      <button type="button" id="btnAbout" class="plain" aria-haspopup="dialog" title="License, copyright and citation">About</button>
+      <button type="button" id="btnTheme" class="theme-toggle" aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="theme-icon theme-icon-moon" viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M15.7 12.7A6.5 6.5 0 0 1 7.3 4.3a6.5 6.5 0 1 0 8.4 8.4Z"/>
+        </svg>
+        <svg class="theme-icon theme-icon-sun" viewBox="0 0 20 20" aria-hidden="true">
+          <circle cx="10" cy="10" r="3.2"/>
+          <path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6 16 16M16 4l-1.4 1.4M5.4 14.6 4 16"/>
+        </svg>
+      </button>
+      <a class="btn" href="../../sketch/">Open the canvas</a>
+    </div>
+  </header>
+  <dialog id="aboutDialog" class="site-dialog" aria-labelledby="aboutTitle">
+    <div class="site-dialog-head">
+      <div><span class="eyebrow">Free software</span><h2 id="aboutTitle">About OpticalSetup</h2></div>
+      <button type="button" id="aboutClose" class="site-dialog-close" aria-label="Close about dialog">×</button>
+    </div>
+    <p class="about-text" id="aboutVersion" hidden></p>
+    <p class="about-text">Copyright © 2026 Luca Genchi and contributors.</p>
+    <p class="about-text">OpticalSetup is free software: you can redistribute it and/or modify it
+      under the terms of the GNU General Public License as published by the Free Software
+      Foundation, either version 3 of the License, or (at your option) any later version.</p>
+    <p class="about-text">It is distributed in the hope that it will be useful, but
+      <strong>without any warranty</strong>; without even the implied warranty of merchantability
+      or fitness for a particular purpose. See the GNU General Public License for more details.</p>
+    <p class="about-text">The numbers OpticalSetup reports come from models with stated limits; read
+      each component's page in the <a href="../../wiki/">wiki</a> before relying on one.</p>
+    <p class="about-text">If you use OpticalSetup in your research, teaching or publications,
+      please cite the software:</p>
+    <p class="about-text about-citation">Bertoncini, A., &amp; Genchi, L. (2026).
+      <cite>OpticalSetup - the optical workbench software</cite> [Computer software]. Zenodo.
+      <a href="https://doi.org/10.5281/zenodo.23191537" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.23191537</a></p>
+    <p class="about-links">
+      <a href="../../#cite">BibTeX and version DOIs</a>
+      <a href="../../license.html">License and notices</a>
+      <a href="https://github.com/LucaGenchi/opticalsetup" target="_blank" rel="noopener">Source code</a>
+    </p>
+  </dialog>
+  <script type="module" src="../../wiki/assets/site-header.js"></script>
+  <div class="wiki-shell" style="grid-template-columns: 1fr;">
+    <main class="wiki-article" style="max-width: 760px;">
+      <div class="crumb"><a href="../../example-setups/">Examples</a> / Microscopy Implementations / Coherent Raman microscope</div>
+      <h1>Coherent Raman microscope</h1>
+      <p class="tagline" style="margin-top: 10px;">Two synchronised picosecond beams beating at a molecular vibration, read out three ways: stimulated Raman loss, forward CARS, and epi-CARS.</p>
+
+      <a class="place-cta" href="../../sketch/?example=coherent-raman-microscope-srs-and-cars">Open in the canvas →</a>
+
+      <div class="embed-wrap">
+        <iframe class="embed-frame" src="../../sketch/?example=coherent-raman-microscope-srs-and-cars&amp;embed=1"
+          title="Coherent Raman microscope — a live trace of this setup"
+          loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+      </div>
+      <p class="embed-caption">A live trace of the setup above, shown as a picture. Open it in the canvas to take it apart, retune it, and save or export it as your own.</p>
+
+
+      <h2 class="section-head real"><span class="sw"></span>Background</h2>
+
+      <p>Spontaneous Raman scattering identifies molecules by their vibrational
+      frequencies without any label at all, but it is desperately weak — perhaps one photon
+      in ten million — which makes it far too slow for imaging. Coherent Raman techniques
+      fix that by driving the vibration rather than waiting for it. Two beams, a
+      <strong>pump</strong> and a <strong>Stokes</strong>, are overlapped in space and
+      time; when their frequency difference matches a Raman-active vibration, they beat at
+      exactly that frequency and drive the whole ensemble of molecules in phase. The signal
+      that follows is coherent and can be orders of magnitude stronger than the
+      spontaneous one.</p>
+      <p>Which vibration is addressed is set entirely by the difference between the two
+      wavelengths, so tuning one beam sweeps the spectrum. Written as wavenumbers, the
+      vibration addressed is simply the difference of the two beams' reciprocal
+      wavelengths, and the anti-Stokes light that CARS produces appears at
+      2/λ<sub>pump</sub> − 1/λ<sub>Stokes</sub> — shorter than either input, which is what
+      makes it separable by a filter rather than by lock-in detection.</p>
+
+      <h2 class="section-head sim"><span class="sw"></span>What this setup demonstrates</h2>
+      <div class="sim-block">
+
+      <p>Two synchronised picosecond sources: a tunable pump, drawn at 780&nbsp;nm and
+      tunable across 750–950&nbsp;nm, and a fixed 1030&nbsp;nm Stokes. Picosecond rather
+      than femtosecond pulses are the deliberate choice here — their narrower bandwidth
+      matches the width of a Raman line, giving chemical selectivity that a femtosecond
+      pulse would wash out by driving many vibrations at once.</p>
+      <p>At 780 and 1030&nbsp;nm the pair addresses a vibration near
+      3100&nbsp;cm⁻¹; retuning the pump moves that anywhere across the fingerprint and
+      CH-stretch regions. A retroreflector delay line on the pump arm sets the temporal
+      overlap the whole technique depends on — without it the two pulses simply miss each
+      other — and a short-pass dichroic recombines the beams before the scanner.</p>
+      <p>The setup reads the interaction out in three independent ways:</p>
+      <ul>
+        <li><strong>Stimulated Raman loss.</strong> An electro-optic modulator and polarizer
+        impose a 20&nbsp;MHz intensity modulation on the <em>Stokes</em> beam. Where the
+        vibration is driven, energy transfers from pump to Stokes, so the <em>pump</em>
+        comes out slightly depleted and carries that 20&nbsp;MHz modulation in antiphase:
+        it dips while the Stokes is on and recovers while it is off. That dip is the loss
+        that names the scheme; with the modulation on the pump instead, the Stokes would
+        rise in step with it — stimulated Raman gain. The SRS channel therefore sits at 780&nbsp;nm — the pump — and a beamsplitter
+        picks off part of the modulated 1030&nbsp;nm Stokes onto a second detector as the
+        reference. Moving the modulation onto one beam and detecting it on the other is what
+        lifts a signal of one part in ten thousand out of the laser noise.</li>
+        <li><strong>Forward CARS.</strong> The same driven vibration also radiates a new
+        anti-Stokes beam. Selecting the CARS channel shows 628&nbsp;nm, which is exactly
+        where 2/λ<sub>pump</sub> − 1/λ<sub>Stokes</sub> puts it — blue-shifted of both
+        inputs, which is why it can be separated from them by filtering alone.</li>
+        <li><strong>Epi-CARS.</strong> A second PMT collects the backward-radiated fraction
+        through the excitation objective. It reads the same 628&nbsp;nm at a much smaller
+        amplitude, because CARS is a coherent process that phase-matches strongly in the
+        forward direction; what returns backwards comes from small or interface-like
+        structures, which is exactly what makes the epi channel informative rather than
+        redundant.</li>
+      </ul>
+      <p><strong>The delay line earns its place.</strong> Both coherent signals need the
+      two pulses inside the focus together, so the stage is not decoration: slide it and the
+      CARS line goes out while the SRS trace flattens to its unmodulated level, with the
+      workbench saying how far apart the pulses now arrive. Scanning it back through zero is
+      how the two arms are matched on a bench in the first place. Moving other components
+      matters only where it changes that path difference.</p>
+      <p>Comparing the two mechanisms in one setup is the real lesson. SRS is a change in a
+      beam you already have, so it scales linearly with concentration and carries no
+      non-resonant background; CARS is a new colour you can filter for cleanly, but sits on
+      a non-resonant background that distorts its lineshape.</p>
+        <div class="limitations"><span class="lbl">What you won't see</span><p>The Raman interaction is not computed. The sample generates its CARS
+      and SRS channels as configured signals with set efficiencies, so nothing here derives
+      a lineshape from a susceptibility, and the non-resonant background that complicates
+      real CARS is absent. Retuning the pump changes the anti-Stokes wavelength through the
+      energy relation, but no vibrational resonance is modelled, so the signal does not
+      rise and fall as you tune across a line. Temporal overlap, by contrast, <em>is</em>
+      enforced, and the delay line is the knob for it: the two arms are matched to under a
+      micron of path here, and sliding the retroreflector 1&nbsp;mm along its axis puts the
+      pulses 6.7&nbsp;ps apart — twice the distance, since the beam crosses the stage and
+      comes back. The anti-Stokes line then disappears, and the SRS channel loses its
+      transferred modulation and returns to its unmodulated level, which is what a bench
+      sees. CARS is gated as the instantaneous, non-resonant signal, which goes as
+      I<sub>p</sub>²I<sub>s</sub>: the pump counts twice, so its timing window is narrower
+      than the stimulated Raman one. No resonant dynamics are modelled, the spread of arrival
+      times across a focused cone is not treated as a timing spread, and only trains at the
+      same repetition rate are judged at all. The 20&nbsp;MHz
+      modulation is applied to the beam and detected, but no lock-in demodulation happens,
+      and the shot-noise-limited sensitivity that makes SRS work in practice is outside
+      what a ray tracer can express.</p></div>
+      </div>
+
+
+      <h2 class="section-head real"><span class="sw"></span>Related components</h2>
+      <div class="related-list">
+        <a href="../../wiki/pulsedlaser/"><svg viewBox="-58 -58 116 116" aria-hidden="true"><rect x="-46" y="-17" width="92" height="34" rx="4" fill="#3a3f46" stroke="#22252a" stroke-width="1.5"/><text x="0" y="-3"  text-anchor="middle" dominant-baseline="central" font-size="10" font-weight="700" letter-spacing="1.5" fill="#fff">LASER</text><g stroke="#8fd3ff" stroke-width="1.2" opacity="0.95"><path d="M -17,8 L -12,8 L -10,3 L -8,11 L -6,8 L -1,8"/><path d="M 3,8 L 8,8 L 10,3 L 12,11 L 14,8 L 19,8"/></g><rect x="46" y="-4.5" width="5" height="9" fill="#666" stroke="#444" stroke-width="1"/></svg>Pulsed Laser</a><a href="../../wiki/eom/"><svg viewBox="-30 -30 60 60" aria-hidden="true"><rect x="-22" y="-12" width="44" height="24" rx="3" fill="#b8c9a3" stroke="#66794a" stroke-width="1.5"/><text x="0" y="0"  text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="600" fill="#2f3a20">EOM</text></svg>EOM</a><a href="../../wiki/retroreflector/"><svg viewBox="-23.7 -23.7 47.4 47.4" aria-hidden="true"><path d="M -12.7,12.7 L 0,0 L -12.7,-12.7" fill="#e8eaee" fill-opacity="0.3" stroke="#444" stroke-width="3.5"/></svg>Retroreflector</a><a href="../../wiki/objective/"><svg viewBox="-26.5 -26.5 53 53" aria-hidden="true"><path d="M 16,-5.5 L 7,-12.5 L -21,-12.5 L -21,12.5 L 7,12.5 L 16,5.5 Z" fill="#8d98a5" stroke="none"/><path d="M 7,-12.5 L -21,-12.5 L -21,12.5 L 7,12.5" fill="none" stroke="#4d565f" stroke-width="1.5" stroke-linejoin="round"/><line x1="7" y1="-12.5" x2="7" y2="12.5" stroke="#4d565f" stroke-width="1"/><rect x="-21" y="-12.5" width="2.4" height="8.50" fill="#2f3e4d"/><rect x="-21" y="4.00" width="2.4" height="8.50" fill="#2f3e4d"/></svg>Objective</a><a href="../../wiki/sample/"><svg viewBox="-34 -34 68 68" aria-hidden="true"><rect x="-25.00" y="-2.50" width="50.00" height="1.50" fill="#c9e4f5" fill-opacity="0.45" stroke="none"/><rect x="-25.00" y="1.00" width="50.00" height="1.50" fill="#c9e4f5" fill-opacity="0.45" stroke="none"/><rect x="-25.00" y="-1.00" width="50.00" height="2.00" fill="#69737e" fill-opacity="0.3" stroke="none"/></svg>Sample</a><a href="../../wiki/pmt/"><svg viewBox="-33 -33 66 66" aria-hidden="true"><rect x="-25" y="-13" width="50" height="26" rx="13" fill="#4b5563" stroke="#2b333d" stroke-width="1.5"/><rect x="-27" y="-9" width="4" height="18" fill="#93c5fd" stroke="#2b333d" stroke-width="1"/><text x="2" y="0"  text-anchor="middle" dominant-baseline="central" font-size="10" font-weight="600" fill="#fff">PMT</text><circle cx="16" cy="-7" r="3.1" fill="#88919b" opacity="0.45" stroke="#fff" stroke-width="0.8"/></svg>Photomultiplier (PMT)</a>
+      </div>
+
+
+
+
+      <h2 class="section-head real"><span class="sw"></span>Further reading</h2>
+      <ul class="resource-list">
+        <li><a href="https://www.rp-photonics.com/raman_scattering.html" target="_blank" rel="noopener">RP Photonics Encyclopedia — Raman Scattering</a></li><li><a href="https://www.rp-photonics.com/coherent_anti_stokes_raman_scattering.html" target="_blank" rel="noopener">RP Photonics Encyclopedia — Coherent Anti-Stokes Raman Scattering</a></li>
+      </ul>
+    </main>
+  </div>
+  <footer class="wiki-footer">Examples are written and maintained with the project. For setups shared by users, see the <a href="../../community/">community section</a>; for how each component works, see the <a href="../../wiki/">wiki</a>.</footer>
+</body>
+</html>

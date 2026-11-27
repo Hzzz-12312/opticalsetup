@@ -1,0 +1,2095 @@
+{
+ "elements": 27,
+ "beams": 3,
+ "drawables": {
+  "count": 680,
+  "byType": {
+   "poly": 344,
+   "path": 336
+  },
+  "colors": {
+   "#00ff38": 350,
+   "#8b1a1a": 330
+  },
+  "points": 2070,
+  "sum": [
+   376073.335,
+   305973.533
+  ],
+  "bbox": [
+   25,
+   20,
+   500.8058,
+   274
+  ],
+  "digest": "73a0fb3b"
+ },
+ "drawnElements": {
+  "pulsedlaser:ejwmt7kk": "9417886c",
+  "mirror:e7a79epl": "81e74feb",
+  "slm:e24g2jsy": "9635a368",
+  "lens:e5pzbx29": "f2f7b085",
+  "sample:em9z1cz9": "bac0040b",
+  "slit:esiu0jpx": "2f909247",
+  "lens:e5fazxar": "21f36c16",
+  "mirror:eedouter": "81e74feb",
+  "mirror:ekmrxorj": "81e74feb",
+  "lens:epl1k0ju": "21f36c16",
+  "objective:ewb2qebb": "301712f6",
+  "dichroic:e9dwzpvs": "bdb68914",
+  "pmt:ea0hm50i": "5a74a417",
+  "textlabel:evryj9to": "f5134d65",
+  "objective:eb2kxurv": "301712f6",
+  "lens:eqgxjxhf": "21f36c16",
+  "dichroic:emeqkcmq": "bdb68914",
+  "pmt:ezubuxpt": "5a74a417",
+  "textlabel:es9yqvi2": "9ec68aeb",
+  "camera:eo4f3avh": "4f8e3887",
+  "textlabel:e866tyn2": "48fe32d3",
+  "textlabel:ezyswexp": "bff32774",
+  "textlabel:e2ddzdiz": "263341fd",
+  "textlabel:e4jju73w": "0e35a1b0",
+  "textlabel:e08b10s3": "02648f4b",
+  "textlabel:e82sn6ed": "c25b4bb4",
+  "textlabel:emjkymkv": "a7780afd"
+ },
+ "pulseTracks": [
+  {
+   "intensity": 1,
+   "color": "#8b1a1a",
+   "points": 3,
+   "opl": [
+    0,
+    127.069631
+   ],
+   "pulse": {
+    "sourceId": "ejwmt7kk",
+    "repRateMHz": 80,
+    "pulseWidthFs": 180,
+    "phaseNs": 0,
+    "spectrumReshaped": false,
+    "gates": 0
+   },
+   "digest": "57ca9c03"
+  },
+  {
+   "intensity": 0.2,
+   "color": "#8b1a1a",
+   "points": 3,
+   "opl": [
+    127.069631,
+    441.505646
+   ],
+   "pulse": {
+    "sourceId": "ejwmt7kk",
+    "repRateMHz": 80,
+    "pulseWidthFs": 180,
+    "phaseNs": 0,
+    "spectrumReshaped": false,
+    "gates": 0
+   },
+   "digest": "36d5d1a5"
+  },
+  {
+   "intensity": 0.8,
+   "color": "#8b1a1a",
+   "points": 7,
+   "opl": [
+    127.069631,
+    934.317928
+   ],
+   "pulse": {
+    "sourceId": "ejwmt7kk",
+    "repRateMHz": 80,
+    "pulseWidthFs": 180,
+    "phaseNs": 0,
+    "spectrumReshaped": false,
+    "gates": 0
+   },
+   "digest": "da37b315"
+  },
+  {
+   "intensity": 0.8,
+   "color": "#8b1a1a",
+   "points": 3,
+   "opl": [
+    934.317928,
+    1050.86559
+   ],
+   "pulse": {
+    "sourceId": "ejwmt7kk",
+    "repRateMHz": 80,
+    "pulseWidthFs": 180,
+    "phaseNs": 0,
+    "spectrumReshaped": false,
+    "gates": 0
+   },
+   "digest": "c3a6b64b"
+  },
+  {
+   "intensity": 0.784011109,
+   "color": "#8b1a1a",
+   "points": 2,
+   "opl": [
+    1696.45564,
+    1706.10564
+   ],
+   "pulse": {
+    "sourceId": "ejwmt7kk",
+    "repRateMHz": 80,
+    "pulseWidthFs": 180,
+    "phaseNs": 0,
+    "spectrumReshaped": false,
+    "gates": 0
+   },
+   "digest": "36bf3915"
+  },
+  {
+   "intensity": 0.627208887,
+   "color": "#8b1a1a",
+   "points": 3,
+   "opl": [
+    1706.10564,
+    1834.10564
+   ],
+   "pulse": {
+    "sourceId": "ejwmt7kk",
+    "repRateMHz": 80,
+    "pulseWidthFs": 180,
+    "phaseNs": 0,
+    "spectrumReshaped": false,
+    "gates": 0
+   },
+   "digest": "aee542f6"
+  },
+  {
+   "intensity": 0.627208887,
+   "color": "#8b1a1a",
+   "points": 3,
+   "opl": [
+    1834.10564,
+    2127.10564
+   ],
+   "pulse": {
+    "sourceId": "ejwmt7kk",
+    "repRateMHz": 80,
+    "pulseWidthFs": 180,
+    "phaseNs": 0,
+    "spectrumReshaped": false,
+    "gates": 0
+   },
+   "digest": "e35934d2"
+  }
+ ],
+ "writeHits": {
+  "count": 0,
+  "digest": "811c9dc5"
+ },
+ "signalHits": {
+  "count": 0,
+  "digest": "811c9dc5"
+ },
+ "readouts": {
+  "sample:em9z1cz9": {
+   "specimenIncident": [
+    {
+     "branch": null,
+     "bw": 6.91909615,
+     "focus": {
+      "axis": {
+       "x": 1,
+       "y": 3.94172442e-18
+      },
+      "depthMm": 1.35,
+      "inside": true,
+      "na": 0.099503719,
+      "ok": true,
+      "point": {
+       "x": 72.35,
+       "y": 250
+      },
+      "w0Mm": 0.00294305678,
+      "zMm": 0.35,
+      "zRMm": 0.0295773546
+     },
+     "gates": [],
+     "gddRange": [
+      1586.85192,
+      1586.85192
+     ],
+     "gddSum": 11196.9858,
+     "intensity": 7.05609998,
+     "key": "920.000000000/ejwmt7kk/80/0/180/",
+     "opl": 1706.12571,
+     "oplMin": 1706.10564,
+     "oplSum": 12038.5936,
+     "oplWeight": 7.05609998,
+     "originId": "ejwmt7kk",
+     "power": 0.784011109,
+     "pulse": {
+      "avgPowerW": 0.06,
+      "bandwidthNm": 6.91705193,
+      "centerWavelengthNm": 920,
+      "phaseNs": 0,
+      "pulseShape": "gauss",
+      "pulseWidthFs": 180,
+      "repRateMHz": 80,
+      "sourceId": "ejwmt7kk",
+      "spectrumHiNm": 928.812204,
+      "spectrumKind": "gauss",
+      "spectrumLoNm": 911.187796,
+      "transformLimitFs": 180,
+      "transformLimited": true
+     },
+     "spec": {
+      "hi": 928.812204,
+      "kind": "sampled",
+      "lo": 911.187796,
+      "w": {
+       "length": 65,
+       "sum": 26.6757715,
+       "min": 0.0111089965,
+       "max": 1,
+       "every16th": [
+        0.0111089965,
+        0.324652467,
+        1,
+        0.324652467,
+        0.0111089965
+       ],
+       "samples": [
+        0.0111089965,
+        0.0146524968,
+        0.0191571718,
+        0.0248275643,
+        0.0318947934,
+        0.0406151844,
+        0.0512672504,
+        0.0641467385,
+        0.0795595087,
+        0.0978120957,
+        0.119199928,
+        0.143993333,
+        0.172421624,
+        0.204655791,
+        0.240790474,
+        0.280826137,
+        0.324652467,
+        0.372034186,
+        0.422600443,
+        0.47583897,
+        0.531095991,
+        0.587582697,
+        0.644388725,
+        0.700502719,
+        0.754839602,
+        0.806273688,
+        0.853676361,
+        0.895956621,
+        0.932102492,
+        0.961221141,
+        0.982575469,
+        0.995615111,
+        1,
+        0.995615111,
+        0.982575469,
+        0.961221141,
+        0.932102492,
+        0.895956621,
+        0.853676361,
+        0.806273688,
+        0.754839602,
+        0.700502719,
+        0.644388725,
+        0.587582697,
+        0.531095991,
+        0.47583897,
+        0.422600443,
+        0.372034186,
+        0.324652467,
+        0.280826137,
+        0.240790474,
+        0.204655791,
+        0.172421624,
+        0.143993333,
+        0.119199928,
+        0.0978120957,
+        0.0795595087,
+        0.0641467385,
+        0.0512672504,
+        0.0406151844,
+        0.0318947934,
+        0.0248275643,
+        0.0191571718,
+        0.0146524968,
+        0.0111089965
+       ]
+      }
+     },
+     "spreadSum": -439.287189,
+     "wl": 920
+    }
+   ]
+  },
+  "objective:ewb2qebb": {
+   "objectivePupil": {
+    "beamDiameter": 3.55082803,
+    "fill": 0.273140618,
+    "pupilDiameter": 13,
+    "transmitted": 1
+   }
+  },
+  "pmt:ea0hm50i": {
+   "detector": {
+    "approximations": [],
+    "bandMax": 529.506649,
+    "bandMin": 484.493351,
+    "centroid": null,
+    "coherentPaths": 0,
+    "color": "#00ff38",
+    "convergence": {
+     "diverging": true,
+     "fullAngleDeg": 5.6182018,
+     "slopePerMm": 0.00695764011
+    },
+    "dark": false,
+    "darkOutput": 0.0001,
+    "depositedProfile": null,
+    "depositedSignal": 0.00294896321,
+    "detectorType": "PMT",
+    "gain": 10,
+    "interference": null,
+    "normalizedStokes": {
+     "s1": 0,
+     "s2": 0,
+     "s3": 0
+    },
+    "outputSignal": 0.0294896321,
+    "polarization": "Unpolarized",
+    "profile": null,
+    "profileColors": null,
+    "profileMode": null,
+    "profileScale": "absolute",
+    "pulse": {
+     "arrivalSpreadPs": 4.03752954,
+     "branches": [
+      {
+       "gates": [],
+       "weight": 0.00294896321
+      }
+     ],
+     "dispersionModel": "Gaussian GDD · transform-limited",
+     "earliestPathDelayNs": 8.32848521,
+     "envelope": null,
+     "fieldIssue": null,
+     "gddFs2": 4172.84675,
+     "gddRangeFs2": [
+      4172.84675,
+      4172.84675
+     ],
+     "groupDelayDifferenceFs": -102.386702,
+     "inputGddFs2": 0,
+     "mixed": false,
+     "phaseNs": 0,
+     "pulseShape": "gauss",
+     "pulseWidthFs": 180,
+     "repRateMHz": 80,
+     "sources": 1,
+     "stretchedPulseWidthFs": 191.13173,
+     "totalGddFs2": 4172.84675,
+     "trains": [
+      {
+       "centerWavelengthNm": 507,
+       "dispersionModel": "Gaussian GDD · transform-limited",
+       "envelope": null,
+       "fieldIssue": null,
+       "gates": [],
+       "gddFs2": 4172.84675,
+       "groupDelayDifferenceFs": -102.386702,
+       "inputGddFs2": 0,
+       "pathDelayNs": 8.32848521,
+       "phaseNs": 0,
+       "pulseShape": "gauss",
+       "pulseWidthFs": 180,
+       "repRateMHz": 80,
+       "stretchedPulseWidthFs": 191.13173,
+       "totalGddFs2": 4172.84675,
+       "transformLimitFs": 180
+      }
+     ],
+     "transformLimitFs": 180,
+     "transformLimited": true
+    },
+    "readoutKind": "pmt",
+    "samples": 18,
+    "saturated": false,
+    "scope": {
+     "bandMax": "plane",
+     "bandMin": "plane",
+     "centroid": "plane",
+     "convergence": "plane",
+     "darkOutput": "plane",
+     "depositedProfile": "plane",
+     "depositedSignal": "plane",
+     "gain": "plane",
+     "interference": "plane",
+     "normalizedStokes": "plane",
+     "outputSignal": "plane",
+     "polarization": "plane",
+     "profile": "plane",
+     "pulse": "plane",
+     "saturated": "plane",
+     "signal": "plane",
+     "snr": "plane",
+     "sourceFractions": "plane",
+     "spectrum": "plane",
+     "spotSpan": "plane",
+     "wavelength": "plane"
+    },
+    "signal": 0.00294896321,
+    "snr": 294.896321,
+    "sourceFractions": [
+     {
+      "fraction": 0.00294896321,
+      "sourceId": "ejwmt7kk"
+     }
+    ],
+    "spectrum": [
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#0045ff",
+      "continuum": true,
+      "power": 8.36519855e-7,
+      "sourceId": "em9z1cz9",
+      "wavelength": 449.7,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#0052ff",
+      "continuum": true,
+      "power": 0.0000024520826,
+      "sourceId": "em9z1cz9",
+      "wavelength": 452.1,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#005fff",
+      "continuum": true,
+      "power": 0.00000350288116,
+      "sourceId": "em9z1cz9",
+      "wavelength": 454.5,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#006cff",
+      "continuum": true,
+      "power": 0.00000491519827,
+      "sourceId": "em9z1cz9",
+      "wavelength": 457,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#0078ff",
+      "continuum": true,
+      "power": 0.00000683351892,
+      "sourceId": "em9z1cz9",
+      "wavelength": 459.4,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#0084ff",
+      "continuum": true,
+      "power": 0.00000928921418,
+      "sourceId": "em9z1cz9",
+      "wavelength": 461.9,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#008fff",
+      "continuum": true,
+      "power": 0.0000124497344,
+      "sourceId": "em9z1cz9",
+      "wavelength": 464.3,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#009aff",
+      "continuum": true,
+      "power": 0.0000164440476,
+      "sourceId": "em9z1cz9",
+      "wavelength": 466.7,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#00a6ff",
+      "continuum": true,
+      "power": 0.0000212884899,
+      "sourceId": "em9z1cz9",
+      "wavelength": 469.2,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#00b1ff",
+      "continuum": true,
+      "power": 0.0000272065384,
+      "sourceId": "em9z1cz9",
+      "wavelength": 471.6,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#00bcff",
+      "continuum": true,
+      "power": 0.0000341794272,
+      "sourceId": "em9z1cz9",
+      "wavelength": 474.1,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#00c6ff",
+      "continuum": true,
+      "power": 0.0000421647576,
+      "sourceId": "em9z1cz9",
+      "wavelength": 476.5,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#00d1ff",
+      "continuum": true,
+      "power": 0.0000513225933,
+      "sourceId": "em9z1cz9",
+      "wavelength": 478.9,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#00dbff",
+      "continuum": true,
+      "power": 0.0000613761569,
+      "sourceId": "em9z1cz9",
+      "wavelength": 481.4,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#00e5ff",
+      "continuum": true,
+      "power": 0.0000721935932,
+      "sourceId": "em9z1cz9",
+      "wavelength": 483.8,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#00f0ff",
+      "continuum": true,
+      "power": 0.0000836042537,
+      "sourceId": "em9z1cz9",
+      "wavelength": 486.3,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#00faff",
+      "continuum": true,
+      "power": 0.0000952261452,
+      "sourceId": "em9z1cz9",
+      "wavelength": 488.7,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#00fff4",
+      "continuum": true,
+      "power": 0.000106716058,
+      "sourceId": "em9z1cz9",
+      "wavelength": 491.1,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#00ffda",
+      "continuum": true,
+      "power": 0.000117635981,
+      "sourceId": "em9z1cz9",
+      "wavelength": 493.6,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#00ffc0",
+      "continuum": true,
+      "power": 0.000127654213,
+      "sourceId": "em9z1cz9",
+      "wavelength": 496,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#00ffa4",
+      "continuum": true,
+      "power": 0.000136207115,
+      "sourceId": "em9z1cz9",
+      "wavelength": 498.5,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#00ff88",
+      "continuum": true,
+      "power": 0.000142989258,
+      "sourceId": "em9z1cz9",
+      "wavelength": 500.9,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#00ff6a",
+      "continuum": true,
+      "power": 0.000147841211,
+      "sourceId": "em9z1cz9",
+      "wavelength": 503.3,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#00ff49",
+      "continuum": true,
+      "power": 0.000150152619,
+      "sourceId": "em9z1cz9",
+      "wavelength": 505.8,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#00ff25",
+      "continuum": true,
+      "power": 0.000150152619,
+      "sourceId": "em9z1cz9",
+      "wavelength": 508.2,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#06ff00",
+      "continuum": true,
+      "power": 0.000147841211,
+      "sourceId": "em9z1cz9",
+      "wavelength": 510.7,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#15ff00",
+      "continuum": true,
+      "power": 0.000142989258,
+      "sourceId": "em9z1cz9",
+      "wavelength": 513.1,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#21ff00",
+      "continuum": true,
+      "power": 0.000136207115,
+      "sourceId": "em9z1cz9",
+      "wavelength": 515.5,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#2dff00",
+      "continuum": true,
+      "power": 0.000127654213,
+      "sourceId": "em9z1cz9",
+      "wavelength": 518,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#37ff00",
+      "continuum": true,
+      "power": 0.000117635981,
+      "sourceId": "em9z1cz9",
+      "wavelength": 520.4,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#42ff00",
+      "continuum": true,
+      "power": 0.000106716058,
+      "sourceId": "em9z1cz9",
+      "wavelength": 522.9,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#4cff00",
+      "continuum": true,
+      "power": 0.0000952261452,
+      "sourceId": "em9z1cz9",
+      "wavelength": 525.3,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#55ff00",
+      "continuum": true,
+      "power": 0.0000836042537,
+      "sourceId": "em9z1cz9",
+      "wavelength": 527.7,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#5eff00",
+      "continuum": true,
+      "power": 0.0000721935932,
+      "sourceId": "em9z1cz9",
+      "wavelength": 530.2,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#67ff00",
+      "continuum": true,
+      "power": 0.0000613761569,
+      "sourceId": "em9z1cz9",
+      "wavelength": 532.6,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#70ff00",
+      "continuum": true,
+      "power": 0.0000513225933,
+      "sourceId": "em9z1cz9",
+      "wavelength": 535.1,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#79ff00",
+      "continuum": true,
+      "power": 0.0000421647576,
+      "sourceId": "em9z1cz9",
+      "wavelength": 537.5,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#81ff00",
+      "continuum": true,
+      "power": 0.0000341794272,
+      "sourceId": "em9z1cz9",
+      "wavelength": 539.9,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#8aff00",
+      "continuum": true,
+      "power": 0.0000272065384,
+      "sourceId": "em9z1cz9",
+      "wavelength": 542.4,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#92ff00",
+      "continuum": true,
+      "power": 0.0000212884899,
+      "sourceId": "em9z1cz9",
+      "wavelength": 544.8,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#9aff00",
+      "continuum": true,
+      "power": 0.0000164440476,
+      "sourceId": "em9z1cz9",
+      "wavelength": 547.3,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#a2ff00",
+      "continuum": true,
+      "power": 0.0000124497344,
+      "sourceId": "em9z1cz9",
+      "wavelength": 549.7,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#aaff00",
+      "continuum": true,
+      "power": 0.00000928921418,
+      "sourceId": "em9z1cz9",
+      "wavelength": 552.1,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#b2ff00",
+      "continuum": true,
+      "power": 0.00000683351892,
+      "sourceId": "em9z1cz9",
+      "wavelength": 554.6,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#b9ff00",
+      "continuum": true,
+      "power": 0.00000491519827,
+      "sourceId": "em9z1cz9",
+      "wavelength": 557,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#c1ff00",
+      "continuum": true,
+      "power": 0.00000350288116,
+      "sourceId": "em9z1cz9",
+      "wavelength": 559.5,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#c9ff00",
+      "continuum": true,
+      "power": 0.0000024520826,
+      "sourceId": "em9z1cz9",
+      "wavelength": 561.9,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#d0ff00",
+      "continuum": true,
+      "power": 8.36519855e-7,
+      "sourceId": "em9z1cz9",
+      "wavelength": 564.3,
+      "widthNm": 2.43954134
+     }
+    ],
+    "spotSpan": 14.0933015,
+    "wavelength": 507
+   }
+  },
+  "objective:eb2kxurv": {
+   "objectivePupil": {
+    "beamDiameter": 13.3565194,
+    "fill": 1.02742457,
+    "pupilDiameter": 13,
+    "transmitted": 0.94732741
+   }
+  },
+  "pmt:ezubuxpt": {
+   "detector": {
+    "approximations": [],
+    "bandMax": 529.506649,
+    "bandMin": 484.493351,
+    "centroid": null,
+    "coherentPaths": 0,
+    "color": "#00ff38",
+    "convergence": {
+     "diverging": true,
+     "fullAngleDeg": 1.64848932,
+     "slopePerMm": 0.00239157677
+    },
+    "dark": false,
+    "darkOutput": 0.0001,
+    "depositedProfile": null,
+    "depositedSignal": 0.0050151725,
+    "detectorType": "PMT",
+    "gain": 10,
+    "interference": null,
+    "normalizedStokes": {
+     "s1": 0,
+     "s2": 0,
+     "s3": 0
+    },
+    "outputSignal": 0.050151725,
+    "polarization": "Unpolarized",
+    "profile": null,
+    "profileColors": null,
+    "profileMode": null,
+    "profileScale": "absolute",
+    "pulse": {
+     "arrivalSpreadPs": 2.78444713,
+     "branches": [
+      {
+       "gates": [],
+       "weight": 0.0050151725
+      }
+     ],
+     "dispersionModel": "Gaussian GDD · transform-limited",
+     "earliestPathDelayNs": 6.19813821,
+     "envelope": null,
+     "fieldIssue": null,
+     "gddFs2": 4172.84675,
+     "gddRangeFs2": [
+      4172.84675,
+      4172.84675
+     ],
+     "groupDelayDifferenceFs": -102.386702,
+     "inputGddFs2": 0,
+     "mixed": false,
+     "phaseNs": 0,
+     "pulseShape": "gauss",
+     "pulseWidthFs": 180,
+     "repRateMHz": 80,
+     "sources": 1,
+     "stretchedPulseWidthFs": 191.13173,
+     "totalGddFs2": 4172.84675,
+     "trains": [
+      {
+       "centerWavelengthNm": 507,
+       "dispersionModel": "Gaussian GDD · transform-limited",
+       "envelope": null,
+       "fieldIssue": null,
+       "gates": [],
+       "gddFs2": 4172.84675,
+       "groupDelayDifferenceFs": -102.386702,
+       "inputGddFs2": 0,
+       "pathDelayNs": 6.19813821,
+       "phaseNs": 0,
+       "pulseShape": "gauss",
+       "pulseWidthFs": 180,
+       "repRateMHz": 80,
+       "stretchedPulseWidthFs": 191.13173,
+       "totalGddFs2": 4172.84675,
+       "transformLimitFs": 180
+      }
+     ],
+     "transformLimitFs": 180,
+     "transformLimited": true
+    },
+    "readoutKind": "pmt",
+    "samples": 20,
+    "saturated": false,
+    "scope": {
+     "bandMax": "plane",
+     "bandMin": "plane",
+     "centroid": "plane",
+     "convergence": "plane",
+     "darkOutput": "plane",
+     "depositedProfile": "plane",
+     "depositedSignal": "plane",
+     "gain": "plane",
+     "interference": "plane",
+     "normalizedStokes": "plane",
+     "outputSignal": "plane",
+     "polarization": "plane",
+     "profile": "plane",
+     "pulse": "plane",
+     "saturated": "plane",
+     "signal": "plane",
+     "snr": "plane",
+     "sourceFractions": "plane",
+     "spectrum": "plane",
+     "spotSpan": "plane",
+     "wavelength": "plane"
+    },
+    "signal": 0.0050151725,
+    "snr": 501.51725,
+    "sourceFractions": [
+     {
+      "fraction": 0.0050151725,
+      "sourceId": "ejwmt7kk"
+     }
+    ],
+    "spectrum": [
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#0045ff",
+      "continuum": true,
+      "power": 0.00000142263266,
+      "sourceId": "em9z1cz9",
+      "wavelength": 449.7,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#0052ff",
+      "continuum": true,
+      "power": 0.00000417014942,
+      "sourceId": "em9z1cz9",
+      "wavelength": 452.1,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#005fff",
+      "continuum": true,
+      "power": 0.00000595719648,
+      "sourceId": "em9z1cz9",
+      "wavelength": 454.5,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#006cff",
+      "continuum": true,
+      "power": 0.00000835906229,
+      "sourceId": "em9z1cz9",
+      "wavelength": 457,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#0078ff",
+      "continuum": true,
+      "power": 0.0000116214661,
+      "sourceId": "em9z1cz9",
+      "wavelength": 459.4,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#0084ff",
+      "continuum": true,
+      "power": 0.0000157977594,
+      "sourceId": "em9z1cz9",
+      "wavelength": 461.9,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#008fff",
+      "continuum": true,
+      "power": 0.0000211727177,
+      "sourceId": "em9z1cz9",
+      "wavelength": 464.3,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#009aff",
+      "continuum": true,
+      "power": 0.0000279656711,
+      "sourceId": "em9z1cz9",
+      "wavelength": 466.7,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#00a6ff",
+      "continuum": true,
+      "power": 0.0000362044018,
+      "sourceId": "em9z1cz9",
+      "wavelength": 469.2,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#00b1ff",
+      "continuum": true,
+      "power": 0.0000462689675,
+      "sourceId": "em9z1cz9",
+      "wavelength": 471.6,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#00bcff",
+      "continuum": true,
+      "power": 0.0000581274539,
+      "sourceId": "em9z1cz9",
+      "wavelength": 474.1,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#00c6ff",
+      "continuum": true,
+      "power": 0.0000717077553,
+      "sourceId": "em9z1cz9",
+      "wavelength": 476.5,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#00d1ff",
+      "continuum": true,
+      "power": 0.0000872820852,
+      "sourceId": "em9z1cz9",
+      "wavelength": 478.9,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#00dbff",
+      "continuum": true,
+      "power": 0.00010437974,
+      "sourceId": "em9z1cz9",
+      "wavelength": 481.4,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#00e5ff",
+      "continuum": true,
+      "power": 0.00012277648,
+      "sourceId": "em9z1cz9",
+      "wavelength": 483.8,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#00f0ff",
+      "continuum": true,
+      "power": 0.00014218209,
+      "sourceId": "em9z1cz9",
+      "wavelength": 486.3,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#00faff",
+      "continuum": true,
+      "power": 0.000161946932,
+      "sourceId": "em9z1cz9",
+      "wavelength": 488.7,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#00fff4",
+      "continuum": true,
+      "power": 0.000181487323,
+      "sourceId": "em9z1cz9",
+      "wavelength": 491.1,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#00ffda",
+      "continuum": true,
+      "power": 0.000200058357,
+      "sourceId": "em9z1cz9",
+      "wavelength": 493.6,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#00ffc0",
+      "continuum": true,
+      "power": 0.000217095926,
+      "sourceId": "em9z1cz9",
+      "wavelength": 496,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#00ffa4",
+      "continuum": true,
+      "power": 0.000231641472,
+      "sourceId": "em9z1cz9",
+      "wavelength": 498.5,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#00ff88",
+      "continuum": true,
+      "power": 0.000243175565,
+      "sourceId": "em9z1cz9",
+      "wavelength": 500.9,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#00ff6a",
+      "continuum": true,
+      "power": 0.000251427068,
+      "sourceId": "em9z1cz9",
+      "wavelength": 503.3,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#00ff49",
+      "continuum": true,
+      "power": 0.000255357978,
+      "sourceId": "em9z1cz9",
+      "wavelength": 505.8,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#00ff25",
+      "continuum": true,
+      "power": 0.000255357978,
+      "sourceId": "em9z1cz9",
+      "wavelength": 508.2,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#06ff00",
+      "continuum": true,
+      "power": 0.000251427068,
+      "sourceId": "em9z1cz9",
+      "wavelength": 510.7,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#15ff00",
+      "continuum": true,
+      "power": 0.000243175565,
+      "sourceId": "em9z1cz9",
+      "wavelength": 513.1,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#21ff00",
+      "continuum": true,
+      "power": 0.000231641472,
+      "sourceId": "em9z1cz9",
+      "wavelength": 515.5,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#2dff00",
+      "continuum": true,
+      "power": 0.000217095926,
+      "sourceId": "em9z1cz9",
+      "wavelength": 518,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#37ff00",
+      "continuum": true,
+      "power": 0.000200058357,
+      "sourceId": "em9z1cz9",
+      "wavelength": 520.4,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#42ff00",
+      "continuum": true,
+      "power": 0.000181487323,
+      "sourceId": "em9z1cz9",
+      "wavelength": 522.9,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#4cff00",
+      "continuum": true,
+      "power": 0.000161946932,
+      "sourceId": "em9z1cz9",
+      "wavelength": 525.3,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#55ff00",
+      "continuum": true,
+      "power": 0.00014218209,
+      "sourceId": "em9z1cz9",
+      "wavelength": 527.7,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#5eff00",
+      "continuum": true,
+      "power": 0.00012277648,
+      "sourceId": "em9z1cz9",
+      "wavelength": 530.2,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#67ff00",
+      "continuum": true,
+      "power": 0.00010437974,
+      "sourceId": "em9z1cz9",
+      "wavelength": 532.6,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#70ff00",
+      "continuum": true,
+      "power": 0.0000872820852,
+      "sourceId": "em9z1cz9",
+      "wavelength": 535.1,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#79ff00",
+      "continuum": true,
+      "power": 0.0000717077553,
+      "sourceId": "em9z1cz9",
+      "wavelength": 537.5,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#81ff00",
+      "continuum": true,
+      "power": 0.0000581274539,
+      "sourceId": "em9z1cz9",
+      "wavelength": 539.9,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#8aff00",
+      "continuum": true,
+      "power": 0.0000462689675,
+      "sourceId": "em9z1cz9",
+      "wavelength": 542.4,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#92ff00",
+      "continuum": true,
+      "power": 0.0000362044018,
+      "sourceId": "em9z1cz9",
+      "wavelength": 544.8,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#9aff00",
+      "continuum": true,
+      "power": 0.0000279656711,
+      "sourceId": "em9z1cz9",
+      "wavelength": 547.3,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#a2ff00",
+      "continuum": true,
+      "power": 0.0000211727177,
+      "sourceId": "em9z1cz9",
+      "wavelength": 549.7,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#aaff00",
+      "continuum": true,
+      "power": 0.0000157977594,
+      "sourceId": "em9z1cz9",
+      "wavelength": 552.1,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#b2ff00",
+      "continuum": true,
+      "power": 0.0000116214661,
+      "sourceId": "em9z1cz9",
+      "wavelength": 554.6,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#b9ff00",
+      "continuum": true,
+      "power": 0.00000835906229,
+      "sourceId": "em9z1cz9",
+      "wavelength": 557,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#c1ff00",
+      "continuum": true,
+      "power": 0.00000595719648,
+      "sourceId": "em9z1cz9",
+      "wavelength": 559.5,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#c9ff00",
+      "continuum": true,
+      "power": 0.00000417014942,
+      "sourceId": "em9z1cz9",
+      "wavelength": 561.9,
+      "widthNm": 2.43954134
+     },
+     {
+      "bandId": "em9z1cz9#0",
+      "color": "#d0ff00",
+      "continuum": true,
+      "power": 0.00000142263266,
+      "sourceId": "em9z1cz9",
+      "wavelength": 564.3,
+      "widthNm": 2.43954134
+     }
+    ],
+    "spotSpan": 14.5658728,
+    "wavelength": 507
+   }
+  },
+  "camera:eo4f3avh": {
+   "detector": {
+    "approximations": [],
+    "bandMax": 928.987494,
+    "bandMin": 911.012506,
+    "centroid": 1.32757569e-16,
+    "coherentPaths": 0,
+    "color": "#ff3030",
+    "convergence": {
+     "diverging": false,
+     "fullAngleDeg": 0.572954274,
+     "slopePerMm": -0.00719420039
+    },
+    "dark": false,
+    "darkOutput": null,
+    "depositedProfile": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0.313604444,
+     0.313604444,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "depositedSignal": 0.627208887,
+    "detectorType": "Camera sensor",
+    "gain": null,
+    "interference": {
+     "applied": false,
+     "coherentSources": 0,
+     "excludedHits": 0,
+     "fallbackReason": null,
+     "partial": false,
+     "pathCount": 0,
+     "phaseIssues": [],
+     "reason": "insufficient coherent overlap"
+    },
+    "normalizedStokes": {
+     "s1": 1,
+     "s2": 0,
+     "s3": 0
+    },
+    "outputSignal": 0.627208887,
+    "polarization": "Linear 0°",
+    "profile": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0.313604444,
+     0.313604444,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "profileColors": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "#ff3030",
+     "#ff3030",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "profileMode": "deposited",
+    "profileScale": "absolute",
+    "pulse": {
+     "arrivalSpreadPs": 0.339582678,
+     "branches": [
+      {
+       "gates": [],
+       "weight": 0.627208887
+      }
+     ],
+     "dispersionModel": "Gaussian GDD · transform-limited",
+     "earliestPathDelayNs": 7.09526068,
+     "envelope": null,
+     "fieldIssue": null,
+     "gddFs2": 2721.67767,
+     "gddRangeFs2": [
+      2721.67767,
+      2721.67767
+     ],
+     "groupDelayDifferenceFs": -106.77857,
+     "inputGddFs2": 0,
+     "mixed": false,
+     "phaseNs": 0,
+     "pulseShape": "gauss",
+     "pulseWidthFs": 180,
+     "repRateMHz": 80,
+     "sources": 1,
+     "stretchedPulseWidthFs": 184.817521,
+     "totalGddFs2": 2721.67767,
+     "trains": [
+      {
+       "centerWavelengthNm": 920,
+       "dispersionModel": "Gaussian GDD · transform-limited",
+       "envelope": null,
+       "fieldIssue": null,
+       "gates": [],
+       "gddFs2": 2721.67767,
+       "groupDelayDifferenceFs": -106.77857,
+       "inputGddFs2": 0,
+       "pathDelayNs": 7.09526068,
+       "phaseNs": 0,
+       "pulseShape": "gauss",
+       "pulseWidthFs": 180,
+       "repRateMHz": 80,
+       "stretchedPulseWidthFs": 184.817521,
+       "totalGddFs2": 2721.67767,
+       "transformLimitFs": 180
+      }
+     ],
+     "transformLimitFs": 180,
+     "transformLimited": true
+    },
+    "readoutKind": "camera",
+    "samples": 9,
+    "saturated": false,
+    "scope": {
+     "bandMax": "plane",
+     "bandMin": "plane",
+     "centroid": "plane",
+     "convergence": "plane",
+     "darkOutput": "plane",
+     "depositedProfile": "plane",
+     "depositedSignal": "plane",
+     "gain": "plane",
+     "interference": "plane",
+     "normalizedStokes": "plane",
+     "outputSignal": "plane",
+     "polarization": "plane",
+     "profile": "plane",
+     "pulse": "plane",
+     "saturated": "plane",
+     "signal": "plane",
+     "snr": "plane",
+     "sourceFractions": "plane",
+     "spectrum": "plane",
+     "spotSpan": "plane",
+     "wavelength": "plane"
+    },
+    "signal": 0.627208887,
+    "snr": null,
+    "sourceFractions": [
+     {
+      "fraction": 0.627208887,
+      "sourceId": "ejwmt7kk"
+     }
+    ],
+    "spectrum": [
+     {
+      "bandId": "ejwmt7kk#0",
+      "color": "#8b1a1a",
+      "continuum": true,
+      "power": 0.000177917678,
+      "sourceId": "ejwmt7kk",
+      "wavelength": 911.2,
+      "widthNm": 0.374987425
+     },
+     {
+      "bandId": "ejwmt7kk#0",
+      "color": "#8b1a1a",
+      "continuum": true,
+      "power": 0.000521528377,
+      "sourceId": "ejwmt7kk",
+      "wavelength": 911.6,
+      "widthNm": 0.374987425
+     },
+     {
+      "bandId": "ejwmt7kk#0",
+      "color": "#8b1a1a",
+      "continuum": true,
+      "power": 0.00074502055,
+      "sourceId": "ejwmt7kk",
+      "wavelength": 911.9,
+      "widthNm": 0.374987425
+     },
+     {
+      "bandId": "ejwmt7kk#0",
+      "color": "#8b1a1a",
+      "continuum": true,
+      "power": 0.00104540336,
+      "sourceId": "ejwmt7kk",
+      "wavelength": 912.3,
+      "widthNm": 0.374987425
+     },
+     {
+      "bandId": "ejwmt7kk#0",
+      "color": "#8b1a1a",
+      "continuum": true,
+      "power": 0.00145340701,
+      "sourceId": "ejwmt7kk",
+      "wavelength": 912.7,
+      "widthNm": 0.374987425
+     },
+     {
+      "bandId": "ejwmt7kk#0",
+      "color": "#8b1a1a",
+      "continuum": true,
+      "power": 0.00197570375,
+      "sourceId": "ejwmt7kk",
+      "wavelength": 913.1,
+      "widthNm": 0.374987425
+     },
+     {
+      "bandId": "ejwmt7kk#0",
+      "color": "#8b1a1a",
+      "continuum": true,
+      "power": 0.00264790826,
+      "sourceId": "ejwmt7kk",
+      "wavelength": 913.4,
+      "widthNm": 0.374987425
+     },
+     {
+      "bandId": "ejwmt7kk#0",
+      "color": "#8b1a1a",
+      "continuum": true,
+      "power": 0.00349745048,
+      "sourceId": "ejwmt7kk",
+      "wavelength": 913.8,
+      "widthNm": 0.374987425
+     },
+     {
+      "bandId": "ejwmt7kk#0",
+      "color": "#8b1a1a",
+      "continuum": true,
+      "power": 0.00452780489,
+      "sourceId": "ejwmt7kk",
+      "wavelength": 914.2,
+      "widthNm": 0.374987425
+     },
+     {
+      "bandId": "ejwmt7kk#0",
+      "color": "#8b1a1a",
+      "continuum": true,
+      "power": 0.00578650238,
+      "sourceId": "ejwmt7kk",
+      "wavelength": 914.6,
+      "widthNm": 0.374987425
+     },
+     {
+      "bandId": "ejwmt7kk#0",
+      "color": "#8b1a1a",
+      "continuum": true,
+      "power": 0.00726955168,
+      "sourceId": "ejwmt7kk",
+      "wavelength": 914.9,
+      "widthNm": 0.374987425
+     },
+     {
+      "bandId": "ejwmt7kk#0",
+      "color": "#8b1a1a",
+      "continuum": true,
+      "power": 0.00896793508,
+      "sourceId": "ejwmt7kk",
+      "wavelength": 915.3,
+      "widthNm": 0.374987425
+     },
+     {
+      "bandId": "ejwmt7kk#0",
+      "color": "#8b1a1a",
+      "continuum": true,
+      "power": 0.0109156962,
+      "sourceId": "ejwmt7kk",
+      "wavelength": 915.7,
+      "widthNm": 0.374987425
+     },
+     {
+      "bandId": "ejwmt7kk#0",
+      "color": "#8b1a1a",
+      "continuum": true,
+      "power": 0.0130539679,
+      "sourceId": "ejwmt7kk",
+      "wavelength": 916.1,
+      "widthNm": 0.374987425
+     },
+     {
+      "bandId": "ejwmt7kk#0",
+      "color": "#8b1a1a",
+      "continuum": true,
+      "power": 0.015354706,
+      "sourceId": "ejwmt7kk",
+      "wavelength": 916.4,
+      "widthNm": 0.374987425
+     },
+     {
+      "bandId": "ejwmt7kk#0",
+      "color": "#8b1a1a",
+      "continuum": true,
+      "power": 0.0177816158,
+      "sourceId": "ejwmt7kk",
+      "wavelength": 916.8,
+      "widthNm": 0.374987425
+     },
+     {
+      "bandId": "ejwmt7kk#0",
+      "color": "#8b1a1a",
+      "continuum": true,
+      "power": 0.0202534519,
+      "sourceId": "ejwmt7kk",
+      "wavelength": 917.2,
+      "widthNm": 0.374987425
+     },
+     {
+      "bandId": "ejwmt7kk#0",
+      "color": "#8b1a1a",
+      "continuum": true,
+      "power": 0.0226972177,
+      "sourceId": "ejwmt7kk",
+      "wavelength": 917.6,
+      "widthNm": 0.374987425
+     },
+     {
+      "bandId": "ejwmt7kk#0",
+      "color": "#8b1a1a",
+      "continuum": true,
+      "power": 0.0250197534,
+      "sourceId": "ejwmt7kk",
+      "wavelength": 917.9,
+      "widthNm": 0.374987425
+     },
+     {
+      "bandId": "ejwmt7kk#0",
+      "color": "#8b1a1a",
+      "continuum": true,
+      "power": 0.0271505106,
+      "sourceId": "ejwmt7kk",
+      "wavelength": 918.3,
+      "widthNm": 0.374987425
+     },
+     {
+      "bandId": "ejwmt7kk#0",
+      "color": "#8b1a1a",
+      "continuum": true,
+      "power": 0.0289696097,
+      "sourceId": "ejwmt7kk",
+      "wavelength": 918.7,
+      "widthNm": 0.374987425
+     },
+     {
+      "bandId": "ejwmt7kk#0",
+      "color": "#8b1a1a",
+      "continuum": true,
+      "power": 0.0304120896,
+      "sourceId": "ejwmt7kk",
+      "wavelength": 919.1,
+      "widthNm": 0.374987425
+     },
+     {
+      "bandId": "ejwmt7kk#0",
+      "color": "#8b1a1a",
+      "continuum": true,
+      "power": 0.0314440413,
+      "sourceId": "ejwmt7kk",
+      "wavelength": 919.4,
+      "widthNm": 0.374987425
+     },
+     {
+      "bandId": "ejwmt7kk#0",
+      "color": "#8b1a1a",
+      "continuum": true,
+      "power": 0.03193565,
+      "sourceId": "ejwmt7kk",
+      "wavelength": 919.8,
+      "widthNm": 0.374987425
+     },
+     {
+      "bandId": "ejwmt7kk#0",
+      "color": "#8b1a1a",
+      "continuum": true,
+      "power": 0.03193565,
+      "sourceId": "ejwmt7kk",
+      "wavelength": 920.2,
+      "widthNm": 0.374987425
+     },
+     {
+      "bandId": "ejwmt7kk#0",
+      "color": "#8b1a1a",
+      "continuum": true,
+      "power": 0.0314440413,
+      "sourceId": "ejwmt7kk",
+      "wavelength": 920.6,
+      "widthNm": 0.374987425
+     },
+     {
+      "bandId": "ejwmt7kk#0",
+      "color": "#8b1a1a",
+      "continuum": true,
+      "power": 0.0304120896,
+      "sourceId": "ejwmt7kk",
+      "wavelength": 920.9,
+      "widthNm": 0.374987425
+     },
+     {
+      "bandId": "ejwmt7kk#0",
+      "color": "#8b1a1a",
+      "continuum": true,
+      "power": 0.0289696097,
+      "sourceId": "ejwmt7kk",
+      "wavelength": 921.3,
+      "widthNm": 0.374987425
+     },
+     {
+      "bandId": "ejwmt7kk#0",
+      "color": "#8b1a1a",
+      "continuum": true,
+      "power": 0.0271505106,
+      "sourceId": "ejwmt7kk",
+      "wavelength": 921.7,
+      "widthNm": 0.374987425
+     },
+     {
+      "bandId": "ejwmt7kk#0",
+      "color": "#8b1a1a",
+      "continuum": true,
+      "power": 0.0250197534,
+      "sourceId": "ejwmt7kk",
+      "wavelength": 922.1,
+      "widthNm": 0.374987425
+     },
+     {
+      "bandId": "ejwmt7kk#0",
+      "color": "#8b1a1a",
+      "continuum": true,
+      "power": 0.0226972177,
+      "sourceId": "ejwmt7kk",
+      "wavelength": 922.4,
+      "widthNm": 0.374987425
+     },
+     {
+      "bandId": "ejwmt7kk#0",
+      "color": "#8b1a1a",
+      "continuum": true,
+      "power": 0.0202534519,
+      "sourceId": "ejwmt7kk",
+      "wavelength": 922.8,
+      "widthNm": 0.374987425
+     },
+     {
+      "bandId": "ejwmt7kk#0",
+      "color": "#8b1a1a",
+      "continuum": true,
+      "power": 0.0177816158,
+      "sourceId": "ejwmt7kk",
+      "wavelength": 923.2,
+      "widthNm": 0.374987425
+     },
+     {
+      "bandId": "ejwmt7kk#0",
+      "color": "#8b1a1a",
+      "continuum": true,
+      "power": 0.015354706,
+      "sourceId": "ejwmt7kk",
+      "wavelength": 923.6,
+      "widthNm": 0.374987425
+     },
+     {
+      "bandId": "ejwmt7kk#0",
+      "color": "#8b1a1a",
+      "continuum": true,
+      "power": 0.0130539679,
+      "sourceId": "ejwmt7kk",
+      "wavelength": 923.9,
+      "widthNm": 0.374987425
+     },
+     {
+      "bandId": "ejwmt7kk#0",
+      "color": "#8b1a1a",
+      "continuum": true,
+      "power": 0.0109156962,
+      "sourceId": "ejwmt7kk",
+      "wavelength": 924.3,
+      "widthNm": 0.374987425
+     },
+     {
+      "bandId": "ejwmt7kk#0",
+      "color": "#8b1a1a",
+      "continuum": true,
+      "power": 0.00896793508,
+      "sourceId": "ejwmt7kk",
+      "wavelength": 924.7,
+      "widthNm": 0.374987425
+     },
+     {
+      "bandId": "ejwmt7kk#0",
+      "color": "#8b1a1a",
+      "continuum": true,
+      "power": 0.00726955168,
+      "sourceId": "ejwmt7kk",
+      "wavelength": 925.1,
+      "widthNm": 0.374987425
+     },
+     {
+      "bandId": "ejwmt7kk#0",
+      "color": "#8b1a1a",
+      "continuum": true,
+      "power": 0.00578650238,
+      "sourceId": "ejwmt7kk",
+      "wavelength": 925.4,
+      "widthNm": 0.374987425
+     },
+     {
+      "bandId": "ejwmt7kk#0",
+      "color": "#8b1a1a",
+      "continuum": true,
+      "power": 0.00452780489,
+      "sourceId": "ejwmt7kk",
+      "wavelength": 925.8,
+      "widthNm": 0.374987425
+     },
+     {
+      "bandId": "ejwmt7kk#0",
+      "color": "#8b1a1a",
+      "continuum": true,
+      "power": 0.00349745048,
+      "sourceId": "ejwmt7kk",
+      "wavelength": 926.2,
+      "widthNm": 0.374987425
+     },
+     {
+      "bandId": "ejwmt7kk#0",
+      "color": "#8b1a1a",
+      "continuum": true,
+      "power": 0.00264790826,
+      "sourceId": "ejwmt7kk",
+      "wavelength": 926.6,
+      "widthNm": 0.374987425
+     },
+     {
+      "bandId": "ejwmt7kk#0",
+      "color": "#8b1a1a",
+      "continuum": true,
+      "power": 0.00197570375,
+      "sourceId": "ejwmt7kk",
+      "wavelength": 926.9,
+      "widthNm": 0.374987425
+     },
+     {
+      "bandId": "ejwmt7kk#0",
+      "color": "#8b1a1a",
+      "continuum": true,
+      "power": 0.00145340701,
+      "sourceId": "ejwmt7kk",
+      "wavelength": 927.3,
+      "widthNm": 0.374987425
+     },
+     {
+      "bandId": "ejwmt7kk#0",
+      "color": "#8b1a1a",
+      "continuum": true,
+      "power": 0.00104540336,
+      "sourceId": "ejwmt7kk",
+      "wavelength": 927.7,
+      "widthNm": 0.374987425
+     },
+     {
+      "bandId": "ejwmt7kk#0",
+      "color": "#8b1a1a",
+      "continuum": true,
+      "power": 0.00074502055,
+      "sourceId": "ejwmt7kk",
+      "wavelength": 928.1,
+      "widthNm": 0.374987425
+     },
+     {
+      "bandId": "ejwmt7kk#0",
+      "color": "#8b1a1a",
+      "continuum": true,
+      "power": 0.000521528377,
+      "sourceId": "ejwmt7kk",
+      "wavelength": 928.4,
+      "widthNm": 0.374987425
+     },
+     {
+      "bandId": "ejwmt7kk#0",
+      "color": "#8b1a1a",
+      "continuum": true,
+      "power": 0.000177917678,
+      "sourceId": "ejwmt7kk",
+      "wavelength": 928.8,
+      "widthNm": 0.374987425
+     }
+    ],
+    "spotSpan": 1.56375,
+    "wavelength": 920
+   }
+  }
+ },
+ "fibers": {}
+}

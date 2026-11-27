@@ -1,0 +1,159 @@
+// SPDX-FileCopyrightText: 2026 Luca Genchi and contributors
+// SPDX-License-Identifier: GPL-3.0-or-later
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+import {
+  C_MM_PER_NS, pointAtOpticalPath, pulseEnvelopeAtOpticalPath,
+  pulseArrivalsAtPath, pulseGateTransmission, pulseMarkers, pulseTransmissionAt,
+} from '../sketch/js/pulses.js';
+
+const track = {
+  pts: [{ x: 0, y: 0 }, { x: 100, y: 0 }, { x: 100, y: 100 }],
+  opls: [0, 100, 200],
+  pulse: { repRateMHz: 1000, pulseWidthFs: 100, phaseNs: 0 },
+};
+
+test('optical-path interpolation crosses polyline boundaries without invalid coordinates', () => {
+  assert.deepEqual(pointAtOpticalPath(track, 50), { x: 50, y: 0, angle: 0 });
+  assert.deepEqual(pointAtOpticalPath(track, 150), { x: 100, y: 50, angle: 90 });
+  assert.equal(pointAtOpticalPath(track, 250), null);
+});
+
+test('physical pulse markers use c times period and wrap deterministically', () => {
+  const longTrack = { ...track, pts: [{ x: 0, y: 0 }, { x: 700, y: 0 }], opls: [0, 700] };
+  const atZero = pulseMarkers(longTrack, 0, { mode: 'physical' });
+  assert.equal(atZero.length, 3);
+  assert.ok(Math.abs(atZero[1].opl - C_MM_PER_NS) < 1e-9);
+  const shifted = pulseMarkers(longTrack, 0.5, { mode: 'physical' });
+  assert.ok(Math.abs(shifted[0].opl - C_MM_PER_NS * 0.5) < 1e-9);
+  assert.ok(shifted.every(m => Number.isFinite(m.x) && Number.isFinite(m.y) && Number.isFinite(m.widthMm)));
+});
+
+test('local GDD stretches and then recompresses the visible Gaussian envelope', () => {
+  const dispersiveTrack = {
+    pts: [{ x: 0, y: 0 }, { x: 100, y: 0 }, { x: 200, y: 0 }, { x: 300, y: 0 }],
+    opls: [0, 100, 200, 300],
+    // No dispersion before the first optic; +1000 fs² between the two
+    // compensators; zero again after an equal negative correction.
+    gddTrace: [
+      { opl: 0, gdd: 0, linear: false },
+      { opl: 100, gdd: 1000, linear: false },
+      { opl: 200, gdd: 0, linear: false },
+    ],
+    pulse: {
+      repRateMHz: 1000, pulseWidthFs: 10, phaseNs: 0,
+      pulseShape: 'gauss', transformLimited: true,
+    },
+  };
+  const input = pulseEnvelopeAtOpticalPath(dispersiveTrack, 50);
+  const stretched = pulseEnvelopeAtOpticalPath(dispersiveTrack, 150);
+  const compressed = pulseEnvelopeAtOpticalPath(dispersiveTrack, 250);
+  assert.equal(input.pulseWidthFs, 10);
+  assert.ok(stretched.pulseWidthFs > 250);
+  assert.ok(stretched.stretchFactor > 25);
+  assert.equal(compressed.pulseWidthFs, 10);
+  assert.equal(compressed.visualStretch, 1);
+
+  // The drawn packet is a symbol, so its length is a square root of the real
+  // stretch and hard-capped: a genuine 4.9x case (100 mm of N-SF11 at 532 nm)
+  // used to draw a packet longer than half the rod producing it.
+  assert.equal(stretched.visualStretch, 3, 'extreme display length is bounded');
+  assert.ok(stretched.visualStretch < Math.sqrt(stretched.stretchFactor) + 1e-9,
+    'display growth must stay sublinear in the real stretch');
+  const midway = pulseEnvelopeAtOpticalPath({
+    ...dispersiveTrack,
+    gddTrace: [{ opl: 0, gdd: 0, linear: false }, { opl: 100, gdd: 175, linear: false }],
+  }, 150);
+  assert.ok(midway.stretchFactor > 4.5 && midway.stretchFactor < 5.5, `factor ${midway.stretchFactor}`);
+  assert.ok(midway.visualStretch > 2.1 && midway.visualStretch < 2.4,
+    `a ~5x stretch should draw about 2.2x longer, got ${midway.visualStretch}`);
+});
+
+test('schematic markers remain visible and bounded for extreme pulse settings', () => {
+  const extreme = { ...track, pulse: { repRateMHz: 0.001, pulseWidthFs: 1e9, phaseNs: -1e6 } };
+  const markers = pulseMarkers(extreme, 1e9, { mode: 'schematic' });
+  assert.ok(markers.length <= 80);
+  assert.ok(markers.every(m => Number.isFinite(m.x) && Number.isFinite(m.y)));
+});
+
+test('dense physical trains are sampled across the path instead of only at its far end', () => {
+  const dense = {
+    pts: [{ x: 0, y: 0 }, { x: 6000, y: 0 }],
+    opls: [0, 6000],
+    pulse: { repRateMHz: 1e6, pulseWidthFs: 1, phaseNs: 0 },
+  };
+  const markers = pulseMarkers(dense, 0, { mode: 'physical' });
+  assert.ok(markers.length > 60 && markers.length <= 80);
+  assert.ok(markers[0].opl < 100);
+  assert.ok(markers.at(-1).opl > 5000);
+});
+
+test('pulse gating respects aligned and opposed gate phases', () => {
+  const first = { opl: 0, frequencyMHz: 1, duty: 0.5, phaseNs: 0 };
+  const aligned = { repRateMHz: 80, phaseNs: 0, gates: [first, { ...first }] };
+  const opposed = { repRateMHz: 80, phaseNs: 0, gates: [first, { ...first, phaseNs: 500 }] };
+  assert.ok(Math.abs(pulseGateTransmission(aligned, 800) - 0.5) < 1e-9);
+  assert.equal(pulseGateTransmission(opposed, 800), 0);
+});
+
+test('sinusoidal AOM modulation grades pulse intensity instead of imposing a half-cycle blackout', () => {
+  const pulse = {
+    pulseWidthFs: 100,
+    gates: [{ opl: 0, frequencyMHz: 1, phaseNs: 0, shape: 'sine', depth: 1 }],
+  };
+  assert.ok(Math.abs(pulseTransmissionAt(pulse, 0) - 1) < 1e-12);
+  assert.ok(Math.abs(pulseTransmissionAt(pulse, 250) - 0.5) < 1e-12);
+  assert.ok(Math.abs(pulseTransmissionAt(pulse, 500)) < 1e-12);
+  assert.ok(pulseTransmissionAt(pulse, 375) > 0 && pulseTransmissionAt(pulse, 375) < 0.5);
+});
+
+test('gate averaging spans very slow allowed gate cycles', () => {
+  const slowGate = {
+    repRateMHz: 1e6,
+    phaseNs: 0,
+    gates: [{ opl: 0, frequencyMHz: 0.000001, duty: 0.5, phaseNs: 0 }],
+  };
+  assert.ok(Math.abs(pulseGateTransmission(slowGate) - 0.5) < 0.01);
+});
+
+test('gate averaging spans the beat period of nearly synchronized clocks', () => {
+  const nearSync = {
+    repRateMHz: 1,
+    phaseNs: 0,
+    gates: [{ opl: 0, frequencyMHz: 1.0001, duty: 0.5, phaseNs: 0 }],
+  };
+  assert.ok(Math.abs(pulseGateTransmission(nearSync) - 0.5) < 0.02);
+});
+
+test('finite pulse duration is clipped by a temporal gate', () => {
+  const gate = { opl: 0, frequencyMHz: 1, duty: 0.5, phaseNs: 0 };
+  const narrow = { repRateMHz: 1, pulseWidthFs: 100, phaseNs: 0, gates: [gate] };
+  const broad = { ...narrow, pulseWidthFs: 800e6 };
+  assert.equal(pulseGateTransmission(narrow), 1);
+  assert.ok(Math.abs(pulseGateTransmission(broad) - 0.5) < 0.03);
+});
+
+test('a train timed by its emission phase is drawn where a train timed by its path is, in both modes', () => {
+  // Two 1 kHz trains meeting on one line: A emitted at 0 after 392 mm of path,
+  // B emitted 162 mm / c later after only 230 mm -- they coincide (an OPA's
+  // seed and the light it amplified, timed by the pump's phase). Schematic
+  // mode used to shrink the phase by its time scale and draw them 22 mm apart.
+  const line = (opl0, phaseNs) => ({
+    pts: [{ x: 0, y: 0 }, { x: 1000, y: 0 }], opls: [opl0, opl0 + 1000],
+    pulse: { repRateMHz: 0.001, pulseWidthFs: 1000, phaseNs },
+  });
+  const a = line(392, 0), b = line(230, 162 / C_MM_PER_NS);
+  for (const mode of ['schematic', 'physical']) {
+    for (const t of [0.6, 123.4, 5e5]) {
+      const xa = pulseMarkers(a, t, { mode }).map(m => m.x), xb = pulseMarkers(b, t, { mode }).map(m => m.x);
+      assert.equal(xa.length, xb.length, `${mode} ${t}`);
+      xa.forEach((x, i) => assert.ok(Math.abs(x - xb[i]) < 1e-6, `${mode} at ${t} ns: ${x} vs ${xb[i]}`));
+    }
+    // The arrival events a detector preview deposits agree too.
+    const arrive = track => pulseArrivalsAtPath(track, 0, 3e6, track.opls[0] + 500, { mode }).map(e => e.timeNs);
+    const [ta, tb] = [arrive(a), arrive(b)];
+    assert.ok(ta.length > 0 && ta.length === tb.length);
+    ta.forEach((t, i) => assert.ok(Math.abs(t - tb[i]) < 1e-6, `${mode}: arrival ${t} vs ${tb[i]}`));
+  }
+});

@@ -1,0 +1,348 @@
+{
+ "app": "optics2d",
+ "version": 1,
+ "elements": [
+  {
+   "id": "eyhaorvm",
+   "type": "cwlaser",
+   "x": 123,
+   "y": 125,
+   "rot": 0,
+   "label": "",
+   "showLabel": false,
+   "params": {
+    "wavelength": 532,
+    "avgPowerW": 0.1,
+    "beamMode": "beam",
+    "beamWidth": 3,
+    "pol": 0,
+    "coherenceLengthMm": 0,
+    "autoColor": true,
+    "color": "#e02020",
+    "temporalMode": "cw"
+   }
+  },
+  {
+   "id": "ejsj1tiy",
+   "type": "bs",
+   "x": 250,
+   "y": 125,
+   "rot": 90,
+   "label": "",
+   "showLabel": false,
+   "params": {
+    "ratio": 0.5,
+    "size": 25.4
+   }
+  },
+  {
+   "id": "esfad98n",
+   "type": "bs",
+   "x": 400,
+   "y": 225,
+   "rot": 90,
+   "label": "",
+   "showLabel": false,
+   "params": {
+    "ratio": 0.5,
+    "size": 25.4
+   }
+  },
+  {
+   "id": "ep271h4j",
+   "type": "mirror",
+   "x": 400,
+   "y": 125,
+   "rot": 135,
+   "label": "",
+   "showLabel": false,
+   "params": {
+    "length": 25.4,
+    "refl": 100,
+    "showTransmitted": false
+   }
+  },
+  {
+   "id": "ece60der",
+   "type": "mirror",
+   "x": 250,
+   "y": 225,
+   "rot": 315,
+   "label": "",
+   "showLabel": false,
+   "params": {
+    "length": 25.4,
+    "refl": 100,
+    "showTransmitted": false
+   }
+  },
+  {
+   "id": "e7ze1i89",
+   "type": "camera",
+   "x": 400,
+   "y": 297,
+   "rot": 90,
+   "label": "",
+   "showLabel": false,
+   "params": {
+    "ch": 30,
+    "pixels": 24,
+    "interference": true,
+    "profileScale": "absolute"
+   }
+  },
+  {
+   "id": "ew068ipo",
+   "type": "camera",
+   "x": 472,
+   "y": 225,
+   "rot": 0,
+   "label": "",
+   "showLabel": false,
+   "params": {
+    "ch": 30,
+    "pixels": 24,
+    "interference": true,
+    "profileScale": "absolute"
+   }
+  },
+  {
+   "id": "ess6ss34",
+   "type": "display",
+   "x": 625,
+   "y": 175,
+   "rot": 0,
+   "label": "",
+   "showLabel": false,
+   "params": {
+    "sensorId": "ew068ipo",
+    "displayScale": 1,
+    "screenOn": true,
+    "displayView": "main"
+   }
+  },
+  {
+   "id": "epbs4mkx",
+   "type": "display",
+   "x": 625,
+   "y": 325,
+   "rot": 0,
+   "label": "",
+   "showLabel": false,
+   "params": {
+    "sensorId": "e7ze1i89",
+    "displayScale": 1,
+    "screenOn": true,
+    "displayView": "main"
+   }
+  },
+  {
+   "id": "eo6921s5",
+   "type": "delayline",
+   "x": 325,
+   "y": 125,
+   "rot": 0,
+   "label": "Variable delay line",
+   "showLabel": true,
+   "params": {
+    "moveMode": "linear",
+    "delayMm": 100,
+    "delayMinMm": 0,
+    "delayMaxMm": 0.001,
+    "freqHz": 0.1,
+    "aperture": 24
+   }
+  },
+  {
+   "id": "eygtrt50",
+   "type": "textlabel",
+   "x": 75,
+   "y": 50,
+   "rot": 0,
+   "label": "",
+   "showLabel": false,
+   "params": {
+    "text": "1) **Delay line** — lengthen one arm mechanically.\nHalf a wavelength (0.000266 mm at 532 nm) swaps the outputs; a full wavelength brings them back.\nSet Motion to Periodic sweep to walk through the fringes instead.",
+    "fontSize": 14,
+    "fill": "#333333"
+   }
+  },
+  {
+   "id": "e3smutex",
+   "type": "textlabel",
+   "x": 75,
+   "y": 0,
+   "rot": 0,
+   "label": "",
+   "showLabel": false,
+   "params": {
+    "text": "**Mach-Zehnder interferometer**",
+    "fontSize": 14,
+    "fill": "#333333"
+   }
+  },
+  {
+   "id": "ef4lptjw",
+   "type": "bs",
+   "x": 400,
+   "y": 600,
+   "rot": 90,
+   "label": "",
+   "showLabel": false,
+   "params": {
+    "ratio": 0.5,
+    "size": 25.4
+   }
+  },
+  {
+   "id": "eqw4447n",
+   "type": "mirror",
+   "x": 400,
+   "y": 500,
+   "rot": 135,
+   "label": "",
+   "showLabel": false,
+   "params": {
+    "length": 25.4,
+    "refl": 100,
+    "showTransmitted": false
+   }
+  },
+  {
+   "id": "e7qmcj09",
+   "type": "bs",
+   "x": 250,
+   "y": 500,
+   "rot": 90,
+   "label": "",
+   "showLabel": false,
+   "params": {
+    "ratio": 0.5,
+    "size": 25.4
+   }
+  },
+  {
+   "id": "eregq6k6",
+   "type": "mirror",
+   "x": 250,
+   "y": 600,
+   "rot": 315,
+   "label": "",
+   "showLabel": false,
+   "params": {
+    "length": 25.4,
+    "refl": 100,
+    "showTransmitted": false
+   }
+  },
+  {
+   "id": "e81mxedc",
+   "type": "cwlaser",
+   "x": 123,
+   "y": 500,
+   "rot": 0,
+   "label": "",
+   "showLabel": false,
+   "params": {
+    "wavelength": 532,
+    "avgPowerW": 0.1,
+    "beamMode": "beam",
+    "beamWidth": 3,
+    "pol": 0,
+    "coherenceLengthMm": 0,
+    "autoColor": true,
+    "color": "#e02020",
+    "temporalMode": "cw"
+   }
+  },
+  {
+   "id": "e52lzrk9",
+   "type": "camera",
+   "x": 472,
+   "y": 600,
+   "rot": 0,
+   "label": "",
+   "showLabel": false,
+   "params": {
+    "ch": 30,
+    "pixels": 24,
+    "interference": true,
+    "profileScale": "absolute"
+   }
+  },
+  {
+   "id": "e1xc5sub",
+   "type": "camera",
+   "x": 400,
+   "y": 672,
+   "rot": 90,
+   "label": "",
+   "showLabel": false,
+   "params": {
+    "ch": 30,
+    "pixels": 24,
+    "interference": true,
+    "profileScale": "absolute"
+   }
+  },
+  {
+   "id": "e44wlayl",
+   "type": "display",
+   "x": 630,
+   "y": 705,
+   "rot": 0,
+   "label": "",
+   "showLabel": false,
+   "params": {
+    "sensorId": "e1xc5sub",
+    "displayScale": 1,
+    "screenOn": true,
+    "displayView": "main"
+   }
+  },
+  {
+   "id": "esb2kzbw",
+   "type": "display",
+   "x": 630,
+   "y": 555,
+   "rot": 0,
+   "label": "",
+   "showLabel": false,
+   "params": {
+    "sensorId": "e52lzrk9",
+    "displayScale": 1,
+    "screenOn": true,
+    "displayView": "main"
+   }
+  },
+  {
+   "id": "evqqyary",
+   "type": "textlabel",
+   "x": 75,
+   "y": 450,
+   "rot": 0,
+   "label": "",
+   "showLabel": false,
+   "params": {
+    "text": "2) ** Phase object **: a half-wave bar across part of the beam. Now the arms differ in length at each height,\nso the output is a pattern rather than a level: phase contrast.",
+    "fontSize": 14,
+    "fill": "#333333"
+   }
+  },
+  {
+   "id": "eh0nouox",
+   "type": "phaseplate",
+   "x": 325,
+   "y": 500,
+   "rot": 0,
+   "label": "Phase object",
+   "showLabel": true,
+   "params": {
+    "profile": "bar",
+    "opdUm": 0.27,
+    "aperture": 7
+   }
+  }
+ ],
+ "beams": []
+}

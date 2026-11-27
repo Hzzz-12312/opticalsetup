@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<!-- SPDX-FileCopyrightText: 2026 Luca Genchi and contributors
+     SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mach–Zehnder interferometer — Examples | OpticalSetup</title>
+<meta name="description" content="Two beamsplitters, two fully separate arms, two output ports — shown three ways: a mechanical delay, a driven phase modulator, and a phase object that turns the layout into a phase-contrast imager.">
+<link rel="canonical" href="https://opticalsetup.com/example-setups/mach-zehnder-interferometer/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Mach–Zehnder interferometer — OpticalSetup Examples">
+<meta property="og:description" content="Two beamsplitters, two fully separate arms, two output ports — shown three ways: a mechanical delay, a driven phase modulator, and a phase object that turns the layout into a phase-contrast imager.">
+<meta property="og:url" content="https://opticalsetup.com/example-setups/mach-zehnder-interferometer/">
+<meta property="og:image" content="https://opticalsetup.com/assets/og-image.jpg">
+<link rel="icon" href="../../sketch/icons/icon.svg">
+<script>
+  (() => {
+    let savedTheme = null;
+    try { savedTheme = localStorage.getItem('opticalsetup-theme'); } catch (_) { /* storage may be unavailable */ }
+    const systemTheme = window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = savedTheme === 'dark' || savedTheme === 'light'
+      ? savedTheme
+      : systemTheme;
+  })();
+</script>
+<link rel="stylesheet" href="../../wiki/assets/wiki.css">
+<link rel="stylesheet" href="../../example-setups/assets/examples.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="brand" href="../../">
+  <svg class="brand-mark" viewBox="0 0 130 85" aria-hidden="true">
+    <g class="mark-accent" stroke-width="4" stroke-linecap="round">
+      <line x1="22" y1="45" x2="29" y2="45"/>
+      <line x1="20.8" y1="47.8" x2="25.8" y2="52.8"/>
+      <line x1="18" y1="49" x2="18" y2="56"/>
+      <line x1="15.2" y1="47.8" x2="10.2" y2="52.8"/>
+      <line x1="14" y1="45" x2="7" y2="45"/>
+      <line x1="15.2" y1="42.2" x2="10.2" y2="37.2"/>
+      <line x1="18" y1="41" x2="18" y2="34"/>
+      <line x1="20.8" y1="42.2" x2="25.8" y2="37.2"/>
+    </g>
+    <line class="mark-accent" x1="29" y1="45" x2="77" y2="45" stroke-width="4" stroke-linecap="round"/>
+    <polygon class="mark-ink" points="64,12 42,68 86,68" fill="none" stroke-width="4.5" stroke-linejoin="round"/>
+    <g class="mark-accent" stroke-width="2.4" stroke-linecap="round">
+      <line x1="77" y1="45" x2="108" y2="22"/>
+      <line x1="77" y1="45" x2="108" y2="34"/>
+      <line x1="77" y1="45" x2="108" y2="45"/>
+      <line x1="77" y1="45" x2="108" y2="56"/>
+      <line x1="77" y1="45" x2="108" y2="68"/>
+    </g>
+    <line class="mark-ink" x1="108" y1="14" x2="108" y2="76" stroke-width="4" stroke-linecap="round"/>
+    <g class="mark-ink" stroke-width="3" stroke-linecap="round">
+      <line x1="108" y1="22" x2="115" y2="22"/>
+      <line x1="108" y1="34" x2="115" y2="34"/>
+      <line x1="108" y1="45" x2="115" y2="45"/>
+      <line x1="108" y1="56" x2="115" y2="56"/>
+      <line x1="108" y1="68" x2="115" y2="68"/>
+    </g>
+  </svg><span class="brand-ink">Optical</span><span class="brand-accent">Setup</span></a>
+    <div class="header-actions">
+      <a class="plain" href="../../wiki/">Wiki</a>
+      <a class="plain" href="../../example-setups/">Examples</a>
+      <a class="plain" href="../../calculators/">Calculators</a>
+      <a class="plain" href="../../community/">Community</a>
+      <button type="button" id="btnAbout" class="plain" aria-haspopup="dialog" title="License, copyright and citation">About</button>
+      <button type="button" id="btnTheme" class="theme-toggle" aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="theme-icon theme-icon-moon" viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M15.7 12.7A6.5 6.5 0 0 1 7.3 4.3a6.5 6.5 0 1 0 8.4 8.4Z"/>
+        </svg>
+        <svg class="theme-icon theme-icon-sun" viewBox="0 0 20 20" aria-hidden="true">
+          <circle cx="10" cy="10" r="3.2"/>
+          <path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6 16 16M16 4l-1.4 1.4M5.4 14.6 4 16"/>
+        </svg>
+      </button>
+      <a class="btn" href="../../sketch/">Open the canvas</a>
+    </div>
+  </header>
+  <dialog id="aboutDialog" class="site-dialog" aria-labelledby="aboutTitle">
+    <div class="site-dialog-head">
+      <div><span class="eyebrow">Free software</span><h2 id="aboutTitle">About OpticalSetup</h2></div>
+      <button type="button" id="aboutClose" class="site-dialog-close" aria-label="Close about dialog">×</button>
+    </div>
+    <p class="about-text" id="aboutVersion" hidden></p>
+    <p class="about-text">Copyright © 2026 Luca Genchi and contributors.</p>
+    <p class="about-text">OpticalSetup is free software: you can redistribute it and/or modify it
+      under the terms of the GNU General Public License as published by the Free Software
+      Foundation, either version 3 of the License, or (at your option) any later version.</p>
+    <p class="about-text">It is distributed in the hope that it will be useful, but
+      <strong>without any warranty</strong>; without even the implied warranty of merchantability
+      or fitness for a particular purpose. See the GNU General Public License for more details.</p>
+    <p class="about-text">The numbers OpticalSetup reports come from models with stated limits; read
+      each component's page in the <a href="../../wiki/">wiki</a> before relying on one.</p>
+    <p class="about-text">If you use OpticalSetup in your research, teaching or publications,
+      please cite the software:</p>
+    <p class="about-text about-citation">Bertoncini, A., &amp; Genchi, L. (2026).
+      <cite>OpticalSetup - the optical workbench software</cite> [Computer software]. Zenodo.
+      <a href="https://doi.org/10.5281/zenodo.23191537" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.23191537</a></p>
+    <p class="about-links">
+      <a href="../../#cite">BibTeX and version DOIs</a>
+      <a href="../../license.html">License and notices</a>
+      <a href="https://github.com/LucaGenchi/opticalsetup" target="_blank" rel="noopener">Source code</a>
+    </p>
+  </dialog>
+  <script type="module" src="../../wiki/assets/site-header.js"></script>
+  <div class="wiki-shell" style="grid-template-columns: 1fr;">
+    <main class="wiki-article" style="max-width: 760px;">
+      <div class="crumb"><a href="../../example-setups/">Examples</a> / Interferometers / Mach–Zehnder interferometer</div>
+      <h1>Mach–Zehnder interferometer</h1>
+      <p class="tagline" style="margin-top: 10px;">Two beamsplitters, two fully separate arms, two output ports — shown three ways: a mechanical delay, a driven phase modulator, and a phase object that turns the layout into a phase-contrast imager.</p>
+
+      <a class="place-cta" href="../../sketch/?example=mach-zehnder-interferometer">Open in the canvas →</a>
+
+      <div class="embed-wrap">
+        <iframe class="embed-frame" src="../../sketch/?example=mach-zehnder-interferometer&amp;embed=1"
+          title="Mach–Zehnder interferometer — a live trace of this setup"
+          loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+      </div>
+      <p class="embed-caption">A live trace of the setup above, shown as a picture. Open it in the canvas to take it apart, retune it, and save or export it as your own.</p>
+
+
+      <h2 class="section-head real"><span class="sw"></span>Background</h2>
+
+      <p>Where a Michelson interferometer sends both arms back through the
+      same beamsplitter, a Mach–Zehnder interferometer uses two: the first
+      splits the beam onto two completely separate paths, each folded once by
+      a mirror, and the second recombines them into two spatially distinct
+      output ports. Because each arm is traversed only once — no
+      retroreflection — the two arms can be made physically very different in
+      length or content, which is exactly what makes the layout useful.
+      Ludwig Zehnder proposed it in 1891 and Ludwig Mach refined it in
+      1892<sup class="cite">[<a href="#ref-1">1</a>]</sup>.</p>
+      <p>Putting anything that shifts phase or path length in one arm — a
+      flame, a gas flow, a transparent sample, a voltage-driven phase
+      modulator — changes how the two arms recombine, so a Mach–Zehnder
+      interferometer converts an invisible phase difference into a visible
+      intensity difference between its two outputs. That principle shows up
+      at wildly different scales: wind-tunnel schlieren imaging of density
+      gradients, single-photon "quantum eraser" experiments in quantum optics,
+      and — as a microscopic waveguide pair on a chip — the Mach–Zehnder
+      modulator that encodes data onto light in most fiber-optic
+      telecommunications hardware<sup class="cite">[<a href="#ref-2">2</a>]</sup>.</p>
+
+      <h2 class="section-head sim"><span class="sw"></span>What this setup demonstrates</h2>
+      <div class="sim-block">
+
+      <p>One layout, two ways to put phase into an arm. Each row is the same
+      Mach–Zehnder diamond — a laser, two beamsplitters, a mirror folding each
+      of the two separate arms — recombining onto two cameras with their own
+      screens. Both arms are genuinely separate ray paths: move a mirror on
+      one and only that arm's traced path changes, exactly as on a bench.</p>
+      <p>The invariant to watch in both is that the ports are complementary.
+      Whatever leaves one arrives at the other, and they always sum to the
+      input — the light is redirected, never absorbed.</p>
+      <p><strong>Row 1, a delay line.</strong> Lengthen one arm mechanically.
+      Equal arms make one port bright and the other dark; half a wavelength
+      (0.000266&nbsp;mm at 532&nbsp;nm) swaps them, and a full wavelength brings
+      them back. It ships set to <em>Periodic sweep</em>, walking a micrometre
+      back and forth at 0.1&nbsp;Hz, so the two screens trade the light
+      continuously rather than sitting on one point of the fringe. That is the
+      interferometer as a ruler for optical path.</p>
+      <p><strong>Row 2, a phase object.</strong> A half-wave bar across part of
+      the beam. The arms now disagree by different amounts at different heights,
+      so the output is not a level but a <em>pattern</em>, and the split follows
+      how much of the beam the bar actually covers. That is phase contrast — and
+      the object absorbs nothing: put a detector after it on its own and the
+      reading is unchanged.</p>
+      <p>A third way to drive an arm is the
+      <a href="../../wiki/phasemodulator/">phase modulator</a>, which does the
+      same swap from a voltage and at megahertz rather than by moving a stage.
+      Its own page carries that setup.</p>
+      <p>Worth trying on both rows: give the laser a coherence length. It
+      defaults to zero, meaning idealised, and interferes at any arm mismatch.
+      Set a real value and sweep the delay further, and the fringes fade out
+      where the arms are mismatched by more than that distance.</p>
+        <div class="limitations"><span class="lbl">What you won't see</span><p>The tracer combines only phase-valid routes from this
+      sized monochromatic CW laser. Optical path, 100%-reflective flat-mirror phase,
+      and a unitary non-polarizing beamsplitter phase are represented. Compatible
+      fields are grouped at the second beamsplitter before the output beams are drawn;
+      a camera additionally integrates any remaining cross terms over its finite 1D
+      pixels.</p>
+      <p>Temporal coherence is modelled only as a visibility envelope in the arm
+      mismatch, set by the source's coherence length: the beam still carries a single
+      wavelength, so the linewidth that coherence length implies is reported but never
+      propagated, and spatial coherence is not modelled at all. This is not a general
+      wave-optics solver either — diffraction, vibration, surface figure, and 2D sensor
+      response are absent. Putting an optic whose carrier phase is not modeled in either
+      arm makes the tracer fall back to conservative deposited intensity instead of
+      inventing a fringe.</p></div>
+      </div>
+
+
+      <h2 class="section-head real"><span class="sw"></span>Related components</h2>
+      <div class="related-list">
+        <a href="../../wiki/bs/"><svg viewBox="-20.7 -20.7 41.4 41.4" aria-hidden="true"><rect x="-12.7" y="-12.7" width="25.4" height="25.4" fill="#c9e4f5" stroke="#4a90c4" stroke-width="1.5"/><line x1="-12.7" y1="12.7" x2="12.7" y2="-12.7" stroke="#4a90c4" stroke-width="1.5"/></svg>Beamsplitter</a><a href="../../wiki/mirror/"><svg viewBox="-21.7 -21.7 43.4 43.4" aria-hidden="true"><line x1="0" y1="-12.7" x2="0" y2="12.7" stroke="#444" stroke-width="3.5"/><line x1="-1.5" y1="-12.7" x2="-7.5" y2="-6.699999999999999" stroke="#888" stroke-width="1"/><line x1="-1.5" y1="-6.233333333333333" x2="-7.5" y2="-0.2333333333333334" stroke="#888" stroke-width="1"/><line x1="-1.5" y1="0.2333333333333325" x2="-7.5" y2="6.2333333333333325" stroke="#888" stroke-width="1"/><line x1="-1.5" y1="6.699999999999999" x2="-7.5" y2="12.7" stroke="#888" stroke-width="1"/></svg>Mirror</a><a href="../../wiki/camera/"><svg viewBox="-28 -28 56 56" aria-hidden="true"><rect x="-20" y="-15" width="40" height="30" rx="3" fill="#4b5563" stroke="#2b333d" stroke-width="1.5"/><text x="0" y="0"  text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="600" fill="#fff">CAM</text><rect x="-24" y="-7" width="5" height="14" fill="#333" stroke="#2b333d"/><circle cx="13" cy="-8" r="3.1" fill="#88919b" opacity="0.45" stroke="#fff" stroke-width="0.8"/></svg>Camera</a><a href="../../wiki/delayline/"><svg viewBox="-26 -26 52 52" aria-hidden="true"><rect x="-18" y="-15" width="36" height="30" rx="3" fill="#d8d1ec" stroke="#69588f" stroke-width="1.4"/><g  fill="none" stroke="#514171" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M -15,0 H -6 L 4,-7 H 11 L 4,0 L 11,7 H 4 L -6,0"/><path d="M -1,-10 V 10" stroke-dasharray="2 2" opacity="0.65"/></g><text x="0" y="13"  text-anchor="middle" dominant-baseline="central" font-size="7" font-weight="700" fill="#44365f">ΔL</text></svg>Mechanical delay line</a><a href="../../wiki/phaseplate/"><svg viewBox="-13 -13 26 26" aria-hidden="true"><rect x="-5" y="-6" width="10" height="12" rx="2" fill="#dbeafe" stroke="#5b7fb5" stroke-width="1.3" opacity="0.55"/><path d="M -4,-1 L 4,-1 L 4,1 L -4,1 Z" fill="#93b4de" stroke="#41618f" stroke-width="1.1" opacity="0.9"/><text x="0" y="4" text-anchor="middle" dominant-baseline="central" font-size="6.5" font-weight="700" fill="#33507a">φ</text></svg>Phase object</a><a href="../../wiki/cwlaser/"><svg viewBox="-58 -58 116 116" aria-hidden="true"><rect x="-46" y="-17" width="92" height="34" rx="4" fill="#3a3f46" stroke="#22252a" stroke-width="1.5"/><text x="0" y="0"  text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="700" letter-spacing="1.2" fill="#fff">CW LASER</text><rect x="46" y="-4.5" width="5" height="9" fill="#666" stroke="#444" stroke-width="1"/></svg>CW Laser</a>
+      </div>
+
+
+      <h2 class="section-head real"><span class="sw"></span>References</h2>
+      <ol class="reference-list">
+        <li id="ref-1"><a href="https://en.wikipedia.org/wiki/Mach%E2%80%93Zehnder_interferometer" target="_blank" rel="noopener">Wikipedia — Mach–Zehnder interferometer (history and applications)</a></li><li id="ref-2"><a href="https://www.rp-photonics.com/interferometers.html" target="_blank" rel="noopener">RP Photonics Encyclopedia — Interferometers (Mach–Zehnder section)</a></li><li id="ref-3"><a href="https://www.rp-photonics.com/coherence_length.html" target="_blank" rel="noopener">“Coherence Length,” RP Photonics Encyclopedia</a></li>
+      </ol>
+
+
+    </main>
+  </div>
+  <footer class="wiki-footer">Examples are written and maintained with the project. For setups shared by users, see the <a href="../../community/">community section</a>; for how each component works, see the <a href="../../wiki/">wiki</a>.</footer>
+</body>
+</html>

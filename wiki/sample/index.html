@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<!-- SPDX-FileCopyrightText: 2026 Luca Genchi and contributors
+     SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sample — Optics Encyclopedia | OpticalSetup</title>
+<meta name="description" content="Represents an illuminated specimen with configurable transmission and stacked signal channels, including two-beam signals that appear only while both pulses reach the spot together. Real-world physics and formulas, plus exactly how OpticalSetup models it.">
+<link rel="canonical" href="https://opticalsetup.com/wiki/sample/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Sample — OpticalSetup Encyclopedia">
+<meta property="og:description" content="Represents an illuminated specimen with configurable transmission and stacked signal channels, including two-beam signals that appear only while both pulses reach the spot together.">
+<meta property="og:url" content="https://opticalsetup.com/wiki/sample/">
+<meta property="og:image" content="https://opticalsetup.com/assets/og-image.jpg">
+<link rel="icon" href="../../sketch/icons/icon.svg">
+<script>
+  (() => {
+    let savedTheme = null;
+    try { savedTheme = localStorage.getItem('opticalsetup-theme'); } catch (_) { /* storage may be unavailable */ }
+    const systemTheme = window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = savedTheme === 'dark' || savedTheme === 'light'
+      ? savedTheme
+      : systemTheme;
+  })();
+</script>
+<link rel="stylesheet" href="../../wiki/assets/katex.min.css">
+<link rel="stylesheet" href="../../wiki/assets/wiki.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="brand" href="../../">
+  <svg class="brand-mark" viewBox="0 0 130 85" aria-hidden="true">
+    <g class="mark-accent" stroke-width="4" stroke-linecap="round">
+      <line x1="22" y1="45" x2="29" y2="45"/>
+      <line x1="20.8" y1="47.8" x2="25.8" y2="52.8"/>
+      <line x1="18" y1="49" x2="18" y2="56"/>
+      <line x1="15.2" y1="47.8" x2="10.2" y2="52.8"/>
+      <line x1="14" y1="45" x2="7" y2="45"/>
+      <line x1="15.2" y1="42.2" x2="10.2" y2="37.2"/>
+      <line x1="18" y1="41" x2="18" y2="34"/>
+      <line x1="20.8" y1="42.2" x2="25.8" y2="37.2"/>
+    </g>
+    <line class="mark-accent" x1="29" y1="45" x2="77" y2="45" stroke-width="4" stroke-linecap="round"/>
+    <polygon class="mark-ink" points="64,12 42,68 86,68" fill="none" stroke-width="4.5" stroke-linejoin="round"/>
+    <g class="mark-accent" stroke-width="2.4" stroke-linecap="round">
+      <line x1="77" y1="45" x2="108" y2="22"/>
+      <line x1="77" y1="45" x2="108" y2="34"/>
+      <line x1="77" y1="45" x2="108" y2="45"/>
+      <line x1="77" y1="45" x2="108" y2="56"/>
+      <line x1="77" y1="45" x2="108" y2="68"/>
+    </g>
+    <line class="mark-ink" x1="108" y1="14" x2="108" y2="76" stroke-width="4" stroke-linecap="round"/>
+    <g class="mark-ink" stroke-width="3" stroke-linecap="round">
+      <line x1="108" y1="22" x2="115" y2="22"/>
+      <line x1="108" y1="34" x2="115" y2="34"/>
+      <line x1="108" y1="45" x2="115" y2="45"/>
+      <line x1="108" y1="56" x2="115" y2="56"/>
+      <line x1="108" y1="68" x2="115" y2="68"/>
+    </g>
+  </svg><span class="brand-ink">Optical</span><span class="brand-accent">Setup</span></a>
+    <div class="header-actions">
+      <a class="plain" href="../../wiki/">Wiki</a>
+      <a class="plain" href="../../example-setups/">Examples</a>
+      <a class="plain" href="../../calculators/">Calculators</a>
+      <a class="plain" href="../../community/">Community</a>
+      <button type="button" id="btnAbout" class="plain" aria-haspopup="dialog" title="License, copyright and citation">About</button>
+      <button type="button" id="btnTheme" class="theme-toggle" aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="theme-icon theme-icon-moon" viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M15.7 12.7A6.5 6.5 0 0 1 7.3 4.3a6.5 6.5 0 1 0 8.4 8.4Z"/>
+        </svg>
+        <svg class="theme-icon theme-icon-sun" viewBox="0 0 20 20" aria-hidden="true">
+          <circle cx="10" cy="10" r="3.2"/>
+          <path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6 16 16M16 4l-1.4 1.4M5.4 14.6 4 16"/>
+        </svg>
+      </button>
+      <a class="btn" href="../../sketch/">Open the canvas</a>
+    </div>
+  </header>
+  <dialog id="aboutDialog" class="site-dialog" aria-labelledby="aboutTitle">
+    <div class="site-dialog-head">
+      <div><span class="eyebrow">Free software</span><h2 id="aboutTitle">About OpticalSetup</h2></div>
+      <button type="button" id="aboutClose" class="site-dialog-close" aria-label="Close about dialog">×</button>
+    </div>
+    <p class="about-text" id="aboutVersion" hidden></p>
+    <p class="about-text">Copyright © 2026 Luca Genchi and contributors.</p>
+    <p class="about-text">OpticalSetup is free software: you can redistribute it and/or modify it
+      under the terms of the GNU General Public License as published by the Free Software
+      Foundation, either version 3 of the License, or (at your option) any later version.</p>
+    <p class="about-text">It is distributed in the hope that it will be useful, but
+      <strong>without any warranty</strong>; without even the implied warranty of merchantability
+      or fitness for a particular purpose. See the GNU General Public License for more details.</p>
+    <p class="about-text">The numbers OpticalSetup reports come from models with stated limits; read
+      each component's page in the <a href="../../wiki/">wiki</a> before relying on one.</p>
+    <p class="about-text">If you use OpticalSetup in your research, teaching or publications,
+      please cite the software:</p>
+    <p class="about-text about-citation">Bertoncini, A., &amp; Genchi, L. (2026).
+      <cite>OpticalSetup - the optical workbench software</cite> [Computer software]. Zenodo.
+      <a href="https://doi.org/10.5281/zenodo.23191537" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.23191537</a></p>
+    <p class="about-links">
+      <a href="../../#cite">BibTeX and version DOIs</a>
+      <a href="../../license.html">License and notices</a>
+      <a href="https://github.com/LucaGenchi/opticalsetup" target="_blank" rel="noopener">Source code</a>
+    </p>
+  </dialog>
+  <script type="module" src="../../wiki/assets/site-header.js"></script>
+  <div class="wiki-shell">
+
+    <nav class="wiki-nav" aria-label="Component wiki index">
+      <h2>Components</h2>
+
+        <div class="cat">
+          <div class="cat-name">Annotations</div>
+          <ul><li><a href="../../wiki/figureframe/" class="">Figure frame</a></li><li><a href="../../wiki/probe/" class="">Beam probe</a></li><li><a href="../../wiki/highlight/" class="">Highlight</a></li><li><a href="../../wiki/zoom/" class="">Zoom</a></li><li><a href="../../wiki/ruler/" class="">Ruler</a></li><li><a href="../../wiki/goniometer/" class="">Goniometer</a></li><li><a href="../../wiki/textlabel/" class="">Text label</a></li></ul>
+        </div>
+        <div class="cat">
+          <div class="cat-name">Sources</div>
+          <ul><li><a href="../../wiki/cwlaser/" class="">CW Laser</a></li><li><a href="../../wiki/pulsedlaser/" class="">Pulsed Laser</a></li><li><a href="../../wiki/sclaser/" class="">Supercontinuum laser</a></li><li><a href="../../wiki/ledsource/" class="">LED</a></li><li><a href="../../wiki/pointsource/" class="">Point source</a></li><li><a href="../../wiki/objarrow/" class="">Object</a></li></ul>
+        </div>
+        <div class="cat">
+          <div class="cat-name">Mirrors</div>
+          <ul><li><a href="../../wiki/mirror/" class="">Mirror</a></li><li><a href="../../wiki/dmirror/" class="">D-shaped mirror</a></li><li><a href="../../wiki/cmirrorx/" class="">Convex mirror</a></li><li><a href="../../wiki/cmirror/" class="">Concave mirror</a></li><li><a href="../../wiki/oap/" class="">Parabolic mirror</a></li><li><a href="../../wiki/conicmirror/" class="">Conic mirror</a></li><li><a href="../../wiki/galvo/" class="">Galvo mirror</a></li><li><a href="../../wiki/polygonscanner/" class="">Polygon scanner</a></li><li><a href="../../wiki/retroreflector/" class="">Retroreflector</a></li></ul>
+        </div>
+        <div class="cat">
+          <div class="cat-name">Lenses</div>
+          <div class="cat-sub">Ideal lenses</div><ul><li><a href="../../wiki/lens/" class="">Thin convex lens</a></li><li><a href="../../wiki/lensc/" class="">Thin concave lens</a></li><li><a href="../../wiki/telescope/" class="">Conjugated thin lens pair</a></li><li><a href="../../wiki/objective/" class="">Objective</a></li></ul><div class="cat-sub">Real lenses</div><ul><li><a href="../../wiki/thicklens/" class="">Thick spherical lens</a></li><li><a href="../../wiki/lensgroup/" class="">Lens group</a></li><li><a href="../../wiki/asphericlens/" class="">Aspheric lens</a></li></ul><div class="cat-sub">Metalenses</div><ul><li><a href="../../wiki/metalens/" class="">Metalens</a></li></ul>
+        </div>
+        <div class="cat">
+          <div class="cat-name">Fibers</div>
+          <ul><li><a href="../../wiki/fiber/" class="">Optical fiber</a></li><li><a href="../../wiki/barefiber/" class="">Bare fiber</a></li></ul>
+        </div>
+        <div class="cat">
+          <div class="cat-name">Filters &amp; Splitters</div>
+          <ul><li><a href="../../wiki/bs/" class="">Beamsplitter</a></li><li><a href="../../wiki/filter/" class="">Filter</a></li><li><a href="../../wiki/dichroic/" class="">Dichroic mirror</a></li><li><a href="../../wiki/etalon/" class="">Etalon (Fabry–Pérot)</a></li><li><a href="../../wiki/vipa/" class="">VIPA (Virtually Imaged Phased Array)</a></li></ul>
+        </div>
+        <div class="cat">
+          <div class="cat-name">Dispersive elements</div>
+          <ul><li><a href="../../wiki/freeglass/" class="">Freeform glass</a></li><li><a href="../../wiki/grating/" class="">Diffraction grating</a></li><li><a href="../../wiki/prism/" class="">Prism</a></li><li><a href="../../wiki/diffuser/" class="">Diffuser</a></li><li><a href="../../wiki/glassrod/" class="">Glass rod</a></li></ul>
+        </div>
+        <div class="cat">
+          <div class="cat-name">Polarization</div>
+          <ul><li><a href="../../wiki/polarizer/" class="">Polarizer</a></li><li><a href="../../wiki/hwp/" class="">Half-wave plate</a></li><li><a href="../../wiki/qwp/" class="">Quarter-wave plate</a></li><li><a href="../../wiki/pbs/" class="">Polarizing beamsplitter</a></li><li><a href="../../wiki/isolator/" class="">Optical isolator</a></li></ul>
+        </div>
+        <div class="cat">
+          <div class="cat-name">Beam Block</div>
+          <ul><li><a href="../../wiki/slit/" class="">Slit</a></li><li><a href="../../wiki/beamdump/" class="">Beam dump</a></li><li><a href="../../wiki/blocker/" class="">Invisible blocker</a></li></ul>
+        </div>
+        <div class="cat">
+          <div class="cat-name">Wavefront Shaping</div>
+          <ul><li><a href="../../wiki/slm/" class="">Spatial light modulator</a></li><li><a href="../../wiki/metasurface/" class="">Metasurface</a></li><li><a href="../../wiki/dmd/" class="">Digital micromirror device</a></li><li><a href="../../wiki/dm/" class="">Deformable mirror</a></li></ul>
+        </div>
+        <div class="cat">
+          <div class="cat-name">Detectors</div>
+          <ul><li><a href="../../wiki/detector/" class="">Photodetector</a></li><li><a href="../../wiki/camera/" class="">Camera</a></li><li><a href="../../wiki/pmt/" class="">Photomultiplier (PMT)</a></li><li><a href="../../wiki/powermeter/" class="">Power meter</a></li><li><a href="../../wiki/wavefrontdetector/" class="">Wavefront detector</a></li><li><a href="../../wiki/polarimeter/" class="">Polarimeter</a></li><li><a href="../../wiki/spectrometer/" class="">Spectrometer</a></li><li><a href="../../wiki/autocorrelator/" class="">Autocorrelator</a></li><li><a href="../../wiki/generaldetector/" class="">General detector</a></li><li><a href="../../wiki/display/" class="">Detector screen</a></li><li><a href="../../wiki/eye/" class="">Human eye</a></li></ul>
+        </div>
+        <div class="cat">
+          <div class="cat-name">Modulators</div>
+          <ul><li><a href="../../wiki/chopper/" class="">Chopper</a></li></ul><div class="cat-sub">Acousto-optic</div><ul><li><a href="../../wiki/aom/" class="">Acousto-optic modulator (AOM)</a></li><li><a href="../../wiki/aod/" class="">Acousto-optic deflector (AOD)</a></li><li><a href="../../wiki/aotf/" class="">Acousto-optic tunable filter</a></li></ul><div class="cat-sub">Electro-optic</div><ul><li><a href="../../wiki/eom/" class="">Electro-optic modulator (EOM)</a></li><li><a href="../../wiki/phasemodulator/" class="">Phase modulator</a></li></ul>
+        </div>
+        <div class="cat">
+          <div class="cat-name">Pulse Timing</div>
+          <ul><li><a href="../../wiki/delayline/" class="">Mechanical delay line</a></li><li><a href="../../wiki/pulsecompressor/" class="">Pulse Compressor</a></li></ul>
+        </div>
+        <div class="cat">
+          <div class="cat-name">Nonlinear Optics</div>
+          <ul><li><a href="../../wiki/crystal/" class="">Crystal</a></li><li><a href="../../wiki/opo/" class="">OPO</a></li><li><a href="../../wiki/opa/" class="">OPA</a></li></ul>
+        </div>
+        <div class="cat">
+          <div class="cat-name">Specimens</div>
+          <ul><li><a href="../../wiki/sample/" class="current">Sample</a></li><li><a href="../../wiki/stage/" class="">Sample on piezo stage</a></li><li><a href="../../wiki/phaseplate/" class="">Phase object</a></li></ul>
+        </div>
+        <div class="cat">
+          <div class="cat-name">Custom</div>
+          <ul><li><a href="../../wiki/box/" class="">Custom box</a></li></ul>
+        </div>
+        <div class="cat">
+          <div class="cat-name">Lab elements</div>
+          <ul><li><a href="../../wiki/gascell/" class="">Gas cell</a></li><li><a href="../../wiki/window/" class="">Optical window</a></li></ul>
+        </div>
+    </nav>
+    <main class="wiki-article">
+      <div class="crumb"><a href="../../wiki/">Wiki</a> / <a href="../../wiki/#specimens">Specimens</a> / Sample</div>
+      <div class="article-head">
+        <div class="article-icon"><svg viewBox="-34 -34 68 68" aria-hidden="true"><rect x="-25.00" y="-2.50" width="50.00" height="1.50" fill="#c9e4f5" fill-opacity="0.45" stroke="none"/><rect x="-25.00" y="1.00" width="50.00" height="1.50" fill="#c9e4f5" fill-opacity="0.45" stroke="none"/><rect x="-25.00" y="-1.00" width="50.00" height="2.00" fill="#69737e" fill-opacity="0.3" stroke="none"/></svg></div>
+        <div>
+          <h1>Sample</h1>
+        </div>
+      </div>
+      <p class="tagline">Represents an illuminated specimen with configurable transmission and stacked signal channels, including two-beam signals that appear only while both pulses reach the spot together.</p>
+      <a class="place-cta" href="../../sketch/?demo=sample">Open in the canvas →</a>
+
+      <div class="embed-wrap">
+        <iframe class="embed-frame" src="../../sketch/?demo=sample&amp;embed=1"
+          title="Sample — a live trace of the scene described below"
+          loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+      </div>
+      <p class="embed-caption">A live trace, not a picture of one — but this preview is not interactive. Open it in the canvas to move things, change parameters, and save or export your own version.</p>
+
+
+      <h2 class="section-head real"><span class="sw"></span>In the real world</h2>
+      <p>A specimen can transmit or absorb excitation light and generate an optical signal. Fluorescence and coherent nonlinear signals arise through different processes; nonlinear microscopy includes two-photon fluorescence, second-harmonic generation, and coherent anti-Stokes Raman scattering<sup class="cite">[<a href="#ref-1">1</a>]</sup>.</p>
+
+      <h2 class="section-head sim"><span class="sw"></span>In OpticalSetup</h2>
+      <div class="sim-block">
+        <p>Orient the sample across the beam: at zero rotation its long axis is horizontal, so a horizontal incoming beam needs a 90° sample rotation. Choose the specimen mode, excitation transmission, and desired channels. The model supports stacked fluorescence, Raman, phase contrast, two- and three-photon fluorescence, second-order (χ⁽²⁾), THG, CARS and stimulated Raman signals.</p><p><strong>Fluorescence sampling.</strong> A fluorescence or spontaneous Raman channel emits one angular fan per arriving excitation branch, driven by the combined power of the sampling rays that actually reach the specimen. The surviving ray nearest the beam centre places that fan; clipping an edge ray no longer switches off the entire signal. <em>Emission rays</em> sets 12–48 angular samples over 360° (per spectral line for Raman). Each fan divides its power among those rays, so increasing the count refines collection angles without multiplying emitted power. Sampling remains denser along the excitation axis, and finite collection readings may change as the angular grid is refined.</p><p><strong>Linear versus nonlinear signals.</strong> In a microscope that focuses the excitation tightly, linear fluorescence and spontaneous Raman come from the whole illuminated cone, so out-of-focus planes contribute too; a confocal pinhole is what rejects them. Two-photon and three-photon fluorescence, harmonics, CARS and stimulated Raman scale with a power of the intensity, so in that geometry their generation is concentrated near the focal region — the optical sectioning of nonlinear microscopy. Nonlinear generation does not itself require a focus: an intense unfocused beam also drives it. The specimen's active layer shows the difference, as below.</p><p><strong>Sample layout.</strong> A specimen is built like a real sample: glass and an <em>active</em> layer, the only part that generates light. A <em>sandwich</em> has the active layer between two glasses (the default: 1.5 mm glass, 2 mm sample, 1.5 mm glass); a <em>sample on a slide</em> has it on the top or bottom face of one glass; a <em>cuvette</em> has glass all round and its whole inside active. The piezo stage takes slides and sandwiches. The glass is drawn but passive: it neither emits nor refracts, and no refraction is modelled at any face. A scene saved before layouts, when a specimen was a thin sheet emitting where the beam crossed its mid-line, opens as a sandwich of the same total thickness — a third glass on each side and a third active, 2 / 2 / 2 mm for the old 6 mm — with its fluorescence and Raman efficiencies converted to per-millimetre values that give the same signal over that layer.</p><p>Each ray's straight path through the active layer emits from spots along it. Fluorescence and spontaneous Raman come evenly from the whole path and grow with it: the efficiency is per millimetre, and a path of L mm converts 1 − (1 − efficiency)<sup>L</sup> of the excitation, as a uniform dye absorbs. A nonlinear signal follows the beam's focus. Through a thin slice the beam's power is fixed while its area grows as w², so a signal that goes as the n-th power of the intensity comes from that slice as w<sup>−2(n−1)</sup>: for a Gaussian focus, (1 + (z/z<sub>R</sub>)²)<sup>−(n−1)</sup> relative to the focus, with z the distance from it and z<sub>R</sub> = λ/(π NA²) the Rayleigh range. Only where the intensity is at least 1/1000 of the focus's — within about ±31.6 z<sub>R</sub> — is anything generated, and the layer gives the share of the whole focal signal that lies inside it: all of it, at the channel's efficiency, when the focal region is inside a thicker layer; less when the layer is thinner than the focal region; a little when the focus sits just outside the layer, within about 31.6 z<sub>R</sub> of it, and nothing when it is further away, in the glass or beyond. The signal therefore fades in and out continuously as a focus is moved across the layer's edge. Two-photon fluorescence, the χ⁽²⁾ channel and stimulated Raman count as second order; three-photon fluorescence, THG and CARS as third.</p><p>So a focused beam generates its two- and three-photon fluorescence essentially at the focus — the optical sectioning of multiphoton microscopy — while fluorescence glows along the whole path through the active layer. A beam with no focus — collimated or wide-field, or speckle from a diffuser — generates nonlinear signals evenly along the active layer, at the channel's efficiency, as an unfocused beam of high enough peak power does. The focus is found from where the beam's sampling rays cross the specimen, as an ideal Gaussian focus in air whose NA is the convergence of those rays. When a beam focuses inside the active layer, the specimen's <em>Focus inside</em> readout gives its wavelength, how far into the layer it lies and its Rayleigh range, one line per beam; otherwise the readout is not shown. The harmonics, CARS and sum frequency leave forward and backward from the point on each ray's path nearest the focus, or from the faces without a focus, and are timed from where they leave. Fluorescence and Raman are incoherent light: they are never drawn as speckle, even when a diffuser speckles the beam that drives them.</p><p><strong>Photocurable resin</strong> also offers an opt-in <em>Two-photon fluorescence</em> channel. Existing resins stay non-emitting until enabled; signal settings and the 2PP voxel preview remain independent.</p><p>The <strong>χ⁽²⁾ channel</strong> covers both second-order processes at once, as one susceptibility does: each beam's second harmonic, and the sum frequency of any two different colours on the spot. There is no separate sum-frequency channel; a scene saved with one is read as this channel, and a scene that carried both keeps its second-harmonic channel — the surviving one covers both processes, so the retired entry's own settings go with it rather than the specimen emitting each signal twice.</p><p><strong>Two-beam signals need the pulses together.</strong> Sum frequency, CARS and stimulated Raman only happen while both pulses are at the spot, so the model gates them on the Gaussian overlap of the two arrivals and drops them below 2 % of the peak — the second harmonic of each beam, which needs one beam only, is unaffected. Arrival is each beam's own optical path plus its emission offset, judged beam to beam, so a millimetre of unmatched arm is 3.3 ps and enough to switch a picosecond CARS signal off; the workbench says so rather than leaving an empty detector to interpret. Trains at one repetition rate are mixed, and so are trains at f and f/n (below); other pairs of rates are reported as not modelled. <em>Needs pulse overlap</em> switches the requirement off per channel for a schematic that is about the signal rather than the timing.</p><p><strong>Trains at f and f/n.</strong> A beam at f/n — pulse-picked from the other, or a laser locked to it at a whole fraction of its rate, for any n up to a million (80 MHz beside 80 Hz) — meets one pulse in n of the faster beam, and always the same one: each of its pulses meets the nearest pulse of the faster train, and the delay is read at that coincidence. The signal is then a train at the slower rate, as long as the product of the two intensities it goes as (for CARS, I<sub>p</sub>²I<sub>S</sub>). Against the same two beams at the faster rate with the same average powers, only one fast pulse in n takes part, but each slow pulse carries n times the energy, and a signal that goes as the k-th power of the slower beam's intensity changes by n<sup>k−1</sup>: CARS with the Stokes at f/n keeps its level, CARS with the pump at f/n gains n, and sum frequency keeps its level. The signals stay bounded proxies, never more than the driving beam brings. For stimulated Raman the slower train is the modulation: the faster beam's pulses that meet a slow one gain or lose (by n times the transfer, again from the slower pulses' energy, capped at half the beam), the others are untouched, so the faster beam carries a square modulation at f/n with full depth, read with a lock-in at f/n — no EOM or AOM is needed. The slower beam meets a pulse of the faster one every time, so it changes steadily, with nothing to lock in on. A modulator on top of the slower train, or more than one beam at another rate, is reported as not modelled. The parametric amplifier still needs its pump and seed at one rate.</p><p>The gate counts the photons each beam gives. Sum frequency and stimulated Raman take one from each, so two pulses of duration τ<sub>1</sub> and τ<sub>2</sub> arriving Δt apart keep exp(−4 ln2 Δt²/(τ<sub>1</sub>² + τ<sub>2</sub>²)) of the signal. CARS takes pump and probe from the shorter-wavelength beam: in the instantaneous, non-resonant limit it goes as I<sub>p</sub>²I<sub>s</sub>, the squared pump envelope is shorter by √2, and the gate is exp(−4 ln2 Δt²/(τ<sub>p</sub>²/2 + τ<sub>s</sub>²)) — narrower, so a CARS signal fades with a smaller mismatch than a stimulated Raman one. A resonant vibration's own dynamics, which let a delayed probe still read out a coherence the pump and Stokes left behind, are not modelled. Each beam's own path is grouped across the sampling rays that draw it, so the spread of arrival times across a focused cone is not treated as a timing spread — two beams on different paths, however, stay separate, and a colour arriving on two arms pairs with whichever arm meets the pulse.</p><p><strong>Coherent Raman excitation.</strong> A specimen with a CARS or stimulated Raman channel reads which vibration its two beams address, and how finely, from the beams as they reach it: the shortest colour on the spot is the pump and the longest the Stokes, each with its wavelength, bandwidth and duration after the dispersion of every glass on the way. Colours closer than 1 nm count as one, and a colour arriving on several paths is read from its strongest arrival. The Raman shift between the two carriers is 10<sup>7</sup>(1/λ<sub>p</sub> − 1/λ<sub>S</sub>) cm⁻¹. Chirped pulses address another one when they arrive apart: each colour comes at its own time, so a delay pairs different colours, which is how spectral focusing scans a spectrum. The readout gives the vibration actually probed, the centre of the excitation spectrum of the two Gaussian pulses with their chirps and the delay between them at the specimen; for strongly and equally chirped pulses this is the carriers' shift moved by Δt/(2πc·GDD), Eq. (6) of Mohseni, Polzer and Hellerer. Transform-limited pulses bring all their colours at once and do not scan. When a pulse's spectral phase is not known here, the readout gives the carriers' shift and says that the delay's effect is not computed. The spectral resolution is Eq. (5) of the same paper, 2√2 ln2/(πc) · √(1/τ<sub>p</sub>² + 1/τ<sub>S</sub>²) for Gaussian pulses of intensity FWHM τ, the formula the <a href="../../calculators/coherent-raman/">Coherent Raman scattering</a> calculator uses. It holds for transform-limited pulses and for equally chirped ones, as in spectral focusing, and the readout says which applies. When the two pulses are chirped differently by enough to matter, the value is a floor: a chirp mismatch only broadens the excitation, by an amount this model does not compute. Eq. (5) and the delay's shift are written for Gaussian pulses. A pulse that is not one — a spectrum a filter or an amplifier's gain reshaped, a sech² pulse, or an envelope computed numerically — is treated as a Gaussian in time of its own duration (for a reshaped spectrum, the duration its surviving band has with the chirp the source gave it and the dispersion of the path). The readout marks that value as an estimate (≈) and explains it in a pop-up: the true excitation profile can differ by tens of percent, wider for a flat-topped band and about 12 % narrower for two sech² pulses. A continuous-wave beam gives the shift but no resolution, and a pulse whose duration cannot be stated here (one whose rays reach the specimen through paths of different dispersion, say) is named rather than guessed. The readout describes the excitation only: Raman linewidths, the non-resonant background and the signal level are not modelled.</p><p>The example produces a fluorescent signal under 488 nm illumination. Adjust its emission and transmission, then use a filter and detector to distinguish emitted light from the excitation. Parametric channels use a forward lobe with an optional weaker backward contribution.</p>
+        <div class="limitations"><span class="lbl">Simplified vs. reality</span><p>Signals are bounded qualitative proxies, not measured cross-sections or calibrated conversion efficiencies. The two-photon label sets the photon-energy/wavelength rule; beyond where a layered specimen's signal comes from, the model does not calculate a focal intensity response, fluorescence lifetime, bleaching, or polymerization kinetics. Each channel is bounded by its own authored efficiency, not by a shared energy budget: signals never deplete the excitation, so stacking channels — or adding a second colour, which adds a mixed pair — adds drawn signal power rather than dividing it. The sum frequency of a pair scales with the shorter beam's intensity alone, not with the product of the two. Stimulated Raman transfer is a normalised display of the modulation, not a Raman gain or loss law: whatever contrast the modulated beam has is stretched to the channel's full authored excursion — a loss on the shorter-wavelength pump, a gain on the longer-wavelength Stokes — timed to the photons of that beam that actually reach the spot, and a steady beam transfers nothing. It covers one unmodulated beam receiving the modulation of one other beam through one modulator; with both beams modulated, more than one modulated partner, or a modulated beam behind several modulators, no transfer is drawn and the specimen's timing readout says why. Sum frequency is gated on arrival time alone — no phase matching, polarization condition or focusing overlap is checked — and the pulses' own path spread across a focused cone is not treated as a timing spread. The model does not reconstruct a three-dimensional specimen or predict photochemistry, bleaching, or a diffraction-limited point-spread function.</p><p>The layered specimen is a qualitative model of where signals come from. Its focus is an ideal Gaussian in air: aberrations, the immersion or specimen index, refraction at the glass, scattering, absorption of the excitation along the path, a vectorial high-NA focus and the Gouy phase of coherent signals are not included. The 1/1000 intensity limit is an illustrative choice; a real two-photon microscope's sectioning (about 2–3 µm at NA 1.0 and 920 nm) is set by the detected signal, not by a cutoff. A tighter focus changes where the nonlinear signal comes from and what share a thin layer holds, not the full focal signal, which the efficiency sets. A two-beam signal follows the focus of the beam that drives it. The spots along the path sample it about every 0.5 mm, further apart on a path long enough to need more than sixteen; when the beam's focus lies on the path, one spot sits exactly at the focus — the point a confocal pinhole images. The glow drawn from each spot is in proportion to its strength.</p></div>
+      </div>
+
+
+      <h2 class="section-head real"><span class="sw"></span>Related components</h2>
+      <div class="related-list">
+        <a href="../../wiki/stage/"><svg viewBox="-46 -46 92 92" aria-hidden="true"><path d="M -37,-8 L -37,6 L -15,6" fill="none" stroke="#4d565f" stroke-width="4"/><path d="M 37,-8 L 37,6 L 15,6" fill="none" stroke="#4d565f" stroke-width="4"/><rect x="-25.00" y="-2.50" width="50.00" height="1.50" fill="#c9e4f5" fill-opacity="0.45" stroke="none"/><rect x="-25.00" y="1.00" width="50.00" height="1.50" fill="#c9e4f5" fill-opacity="0.45" stroke="none"/><rect x="-25.00" y="-1.00" width="50.00" height="2.00" fill="#69737e" fill-opacity="0.3" stroke="none"/></svg>Sample on piezo stage</a><a href="../../wiki/crystal/"><svg viewBox="-24 -24 48 48" aria-hidden="true"><path d="M -12,-11 L 16,-11 L 12,11 L -16,11 Z" fill="#e4d5f2" stroke="#8a5fb0" stroke-width="1.5"/></svg>Crystal</a><a href="../../wiki/objective/"><svg viewBox="-29 -26.5 53 53" aria-hidden="true"><path d="M 16,-5.5 L 7,-12.5 L -21,-12.5 L -21,12.5 L 7,12.5 L 16,5.5 Z" fill="#8d98a5" stroke="none"/><path d="M 7,-12.5 L -21,-12.5 L -21,12.5 L 7,12.5" fill="none" stroke="#4d565f" stroke-width="1.5" stroke-linejoin="round"/><line x1="7" y1="-12.5" x2="7" y2="12.5" stroke="#4d565f" stroke-width="1"/><rect x="-21" y="-12.5" width="2.4" height="8.50" fill="#2f3e4d"/><rect x="-21" y="4.00" width="2.4" height="8.50" fill="#2f3e4d"/></svg>Objective</a><a href="../../wiki/filter/"><svg viewBox="-21.7 -21.7 43.4 43.4" aria-hidden="true"><rect x="-2.5" y="-12.7" width="5" height="25.4" fill="#bfe3c9" stroke="#557" stroke-width="1.5"/></svg>Filter</a><a href="../../wiki/pmt/"><svg viewBox="-33 -33 66 66" aria-hidden="true"><rect x="-25" y="-13" width="50" height="26" rx="13" fill="#4b5563" stroke="#2b333d" stroke-width="1.5"/><rect x="-27" y="-9" width="4" height="18" fill="#93c5fd" stroke="#2b333d" stroke-width="1"/><text x="2" y="0"  text-anchor="middle" dominant-baseline="central" font-size="10" font-weight="600" fill="#fff">PMT</text><circle cx="16" cy="-7" r="3.1" fill="#88919b" opacity="0.45" stroke="#fff" stroke-width="0.8"/></svg>Photomultiplier (PMT)</a>
+      </div>
+
+
+      <h2 class="section-head real"><span class="sw"></span>References</h2>
+      <ol class="reference-list">
+        <li id="ref-1"><a href="https://sites.bu.edu/biomicroscopy/research/nonlinear/" target="_blank" rel="noopener">Boston University Biomicroscopy Lab — Nonlinear microscopy</a></li>
+      </ol>
+
+
+    </main>
+  </div>
+  <footer class="wiki-footer">Every "In OpticalSetup" section above says exactly what the model computes and where it stops. Selected quantitative models are checked against independent reference implementations; see <a href="https://github.com/LucaGenchi/opticalsetup/blob/main/docs/validation.md" target="_blank" rel="noopener">the validation table</a>.</footer>
+</body>
+</html>

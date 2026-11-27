@@ -1,0 +1,432 @@
+{
+  "app": "optics2d",
+  "version": 1,
+  "elements": [
+    {
+      "id": "t1",
+      "type": "textlabel",
+      "x": 42,
+      "y": 52,
+      "rot": 0,
+      "params": {
+        "text": "Axial colour: one glass against two",
+        "fontSize": 18,
+        "fill": "#8a8f98"
+      }
+    },
+    {
+      "id": "t2",
+      "type": "textlabel",
+      "x": 42,
+      "y": 82,
+      "rot": 0,
+      "params": {
+        "text": "Same f = 40 mm, same 1-inch aperture, same 20 mm white beam. Only the prescription differs.",
+        "fontSize": 12,
+        "fill": "#7c828c"
+      }
+    },
+    {
+      "id": "s1",
+      "type": "textlabel",
+      "x": 42,
+      "y": 150,
+      "rot": 0,
+      "params": {
+        "text": "UNCORRECTED N-BK7 SINGLET",
+        "fontSize": 13,
+        "fill": "#c2410c"
+      }
+    },
+    {
+      "id": "s2",
+      "type": "textlabel",
+      "x": 42,
+      "y": 170,
+      "rot": 0,
+      "params": {
+        "text": "400 nm focuses 1.39 mm short of 750 nm",
+        "fontSize": 11,
+        "fill": "#c2410c"
+      }
+    },
+    {
+      "id": "singlet-source",
+      "type": "sclaser",
+      "x": 82,
+      "y": 250,
+      "rot": 0,
+      "label": "400–750 nm · ⌀20 mm",
+      "showLabel": true,
+      "labelPos": "t",
+      "params": {
+        "scMin": 400,
+        "scMax": 750,
+        "avgPowerW": 1,
+        "beamMode": "beam",
+        "beamWidth": 20,
+        "showPulse": false,
+        "autoColor": false,
+        "color": "#cbd8ea"
+      }
+    },
+    {
+      "id": "singlet-lens",
+      "type": "lensgroup",
+      "x": 320,
+      "y": 250,
+      "rot": 0,
+      "label": "uncorrected singlet · f 40 mm",
+      "showLabel": true,
+      "labelPos": "b",
+      "params": {
+        "preset": "custom",
+        "rows": [
+          {
+            "r": 39.933,
+            "thickness": 8,
+            "glass": "nbk7"
+          },
+          {
+            "r": -39.933,
+            "thickness": 4,
+            "glass": "air"
+          }
+        ],
+        "dia": 25.4,
+        "transEff": 100
+      }
+    },
+    {
+      "id": "singlet-screen",
+      "type": "box",
+      "x": 361,
+      "y": 250,
+      "rot": 0,
+      "params": {
+        "w": 4,
+        "h": 60,
+        "behavior": "block",
+        "fill": "#dbe3ec"
+      }
+    },
+    {
+      "id": "s3",
+      "type": "textlabel",
+      "x": 378,
+      "y": 232,
+      "rot": 0,
+      "params": {
+        "text": "0.39 mm of colour",
+        "fontSize": 11,
+        "fill": "#c2410c"
+      }
+    },
+    {
+      "id": "a1",
+      "type": "textlabel",
+      "x": 42,
+      "y": 420,
+      "rot": 0,
+      "params": {
+        "text": "N-BK7 + N-SF11 CEMENTED ACHROMAT",
+        "fontSize": 13,
+        "fill": "#1361fa"
+      }
+    },
+    {
+      "id": "a2",
+      "type": "textlabel",
+      "x": 42,
+      "y": 440,
+      "rot": 0,
+      "params": {
+        "text": "F and C brought back together — 0.15 mm residual across the same span",
+        "fontSize": 11,
+        "fill": "#1361fa"
+      }
+    },
+    {
+      "id": "achromat-source",
+      "type": "sclaser",
+      "x": 82,
+      "y": 520,
+      "rot": 0,
+      "label": "400–750 nm · ⌀20 mm",
+      "showLabel": true,
+      "labelPos": "t",
+      "params": {
+        "scMin": 400,
+        "scMax": 750,
+        "avgPowerW": 1,
+        "beamMode": "beam",
+        "beamWidth": 20,
+        "showPulse": false,
+        "autoColor": false,
+        "color": "#cbd8ea"
+      }
+    },
+    {
+      "id": "achromat-lens",
+      "type": "lensgroup",
+      "x": 320,
+      "y": 520,
+      "rot": 0,
+      "label": "cemented achromat · f 40 mm",
+      "showLabel": true,
+      "labelPos": "b",
+      "params": {
+        "preset": "custom",
+        "rows": [
+          {
+            "r": 34.9,
+            "thickness": 8,
+            "glass": "nbk7"
+          },
+          {
+            "r": -17.25,
+            "thickness": 4,
+            "glass": "nsf11"
+          },
+          {
+            "r": -29.477,
+            "thickness": 4,
+            "glass": "air"
+          }
+        ],
+        "dia": 25.4,
+        "transEff": 100
+      }
+    },
+    {
+      "id": "achromat-screen",
+      "type": "box",
+      "x": 363,
+      "y": 520,
+      "rot": 0,
+      "params": {
+        "w": 4,
+        "h": 60,
+        "behavior": "block",
+        "fill": "#dbe3ec"
+      }
+    },
+    {
+      "id": "a3",
+      "type": "textlabel",
+      "x": 380,
+      "y": 502,
+      "rot": 0,
+      "params": {
+        "text": "0.04 mm — 10× tighter",
+        "fontSize": 11,
+        "fill": "#1361fa"
+      }
+    },
+    {
+      "id": "f0",
+      "type": "textlabel",
+      "x": 470,
+      "y": 150,
+      "rot": 0,
+      "params": {
+        "text": "WHY ONE GLASS CANNOT DO IT",
+        "fontSize": 12,
+        "fill": "#8a8f98"
+      }
+    },
+    {
+      "id": "f1",
+      "type": "textlabel",
+      "x": 470,
+      "y": 176,
+      "rot": 0,
+      "params": {
+        "text": "A glass has one dispersion curve. A singlet's power is",
+        "fontSize": 11,
+        "fill": "#7c828c"
+      }
+    },
+    {
+      "id": "f2",
+      "type": "textlabel",
+      "x": 470,
+      "y": 198,
+      "rot": 0,
+      "params": {
+        "text": "(n−1) times its curvature, and n rises toward the blue,",
+        "fontSize": 11,
+        "fill": "#7c828c"
+      }
+    },
+    {
+      "id": "f3",
+      "type": "textlabel",
+      "x": 470,
+      "y": 220,
+      "rot": 0,
+      "params": {
+        "text": "so blue light is bent harder and focuses short. Nothing",
+        "fontSize": 11,
+        "fill": "#7c828c"
+      }
+    },
+    {
+      "id": "f4",
+      "type": "textlabel",
+      "x": 470,
+      "y": 242,
+      "rot": 0,
+      "params": {
+        "text": "about the shape can undo it: bending the lens changes",
+        "fontSize": 11,
+        "fill": "#7c828c"
+      }
+    },
+    {
+      "id": "f5",
+      "type": "textlabel",
+      "x": 470,
+      "y": 264,
+      "rot": 0,
+      "params": {
+        "text": "spherical aberration, not colour.",
+        "fontSize": 11,
+        "fill": "#7c828c"
+      }
+    },
+    {
+      "id": "f6",
+      "type": "textlabel",
+      "x": 470,
+      "y": 306,
+      "rot": 0,
+      "params": {
+        "text": "WHAT THE PAIR DOES",
+        "fontSize": 12,
+        "fill": "#8a8f98"
+      }
+    },
+    {
+      "id": "f7",
+      "type": "textlabel",
+      "x": 470,
+      "y": 332,
+      "rot": 0,
+      "params": {
+        "text": "The achromat adds a negative flint of much stronger",
+        "fontSize": 11,
+        "fill": "#7c828c"
+      }
+    },
+    {
+      "id": "f8",
+      "type": "textlabel",
+      "x": 470,
+      "y": 354,
+      "rot": 0,
+      "params": {
+        "text": "dispersion behind the positive crown. Choose the two",
+        "fontSize": 11,
+        "fill": "#7c828c"
+      }
+    },
+    {
+      "id": "f9",
+      "type": "textlabel",
+      "x": 470,
+      "y": 376,
+      "rot": 0,
+      "params": {
+        "text": "powers so φ₁/V₁ + φ₂/V₂ = 0 and the colour errors",
+        "fontSize": 11,
+        "fill": "#7c828c"
+      }
+    },
+    {
+      "id": "fa",
+      "type": "textlabel",
+      "x": 470,
+      "y": 398,
+      "rot": 0,
+      "params": {
+        "text": "cancel while the powers still add to f = 40 mm. V is the",
+        "fontSize": 11,
+        "fill": "#7c828c"
+      }
+    },
+    {
+      "id": "fb",
+      "type": "textlabel",
+      "x": 470,
+      "y": 420,
+      "rot": 0,
+      "params": {
+        "text": "Abbe number: 64 for N-BK7, 26 for N-SF11.",
+        "fontSize": 11,
+        "fill": "#7c828c"
+      }
+    },
+    {
+      "id": "fc",
+      "type": "textlabel",
+      "x": 470,
+      "y": 462,
+      "rot": 0,
+      "params": {
+        "text": "The residual bow is secondary spectrum — two glasses",
+        "fontSize": 11,
+        "fill": "#6d737c"
+      }
+    },
+    {
+      "id": "fd",
+      "type": "textlabel",
+      "x": 470,
+      "y": 484,
+      "rot": 0,
+      "params": {
+        "text": "can null two wavelengths, not the whole band. Killing",
+        "fontSize": 11,
+        "fill": "#6d737c"
+      }
+    },
+    {
+      "id": "fe",
+      "type": "textlabel",
+      "x": 470,
+      "y": 506,
+      "rot": 0,
+      "params": {
+        "text": "that needs a third glass: an apochromat.",
+        "fontSize": 11,
+        "fill": "#6d737c"
+      }
+    },
+    {
+      "id": "ff",
+      "type": "textlabel",
+      "x": 470,
+      "y": 548,
+      "rot": 0,
+      "params": {
+        "text": "Select either group to read its surface table and its",
+        "fontSize": 11,
+        "fill": "#6d737c"
+      }
+    },
+    {
+      "id": "fg",
+      "type": "textlabel",
+      "x": 470,
+      "y": 570,
+      "rot": 0,
+      "params": {
+        "text": "axial-colour figure in the inspector.",
+        "fontSize": 11,
+        "fill": "#6d737c"
+      }
+    }
+  ],
+  "beams": []
+}
