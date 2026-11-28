@@ -89,7 +89,7 @@ export function matchQuality(term, entries) {
     if (compact === term) return MATCH.whole;
     if (words.includes(term)) best = Math.max(best, MATCH.exact);
     else if (words.some(word => word.startsWith(term)) || compact.startsWith(term)) best = Math.max(best, MATCH.prefix);
-    else if (term.length >= INSIDE_MIN && compact.includes(term)) best = Math.max(best, MATCH.inside);
+    else if ((term.length >= INSIDE_MIN || /\p{Script=Han}/u.test(term)) && compact.includes(term)) best = Math.max(best, MATCH.inside);
     else if (term.length >= FUZZY_MIN && words.some(word => withinOneEdit(term, word))) best = Math.max(best, MATCH.fuzzy);
   }
   return best;

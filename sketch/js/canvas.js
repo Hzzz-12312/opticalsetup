@@ -3,6 +3,7 @@
 // SVG canvas: rendering + pointer interactions (select, move, rotate, pan, zoom,
 // element placement, manual beam drawing/editing).
 
+import { canvasElementView, localize, localizeInstrument } from './i18n/workbench.js';
 import { state, changed, pushUndo, findSelected } from './state.js';
 import {
   registry, getSize, boxAnchor, getVisualBounds, getDirectManipulation, createElement, labelSVG,
@@ -904,14 +905,14 @@ function renderElements() {
         nonScalingStroke: true, background: 'var(--canvas-bg)',
         pulses: `<g data-zoom-pulses="${esc(el.id)}" pointer-events="none"></g>`,
       })
-      : def.svg(el, elements);
+      : localizeInstrument(def.svg(canvasElementView(el), elements), el.type);
     s += `<g data-element-id="${esc(el.id)}" transform="translate(${el.x} ${el.y}) rotate(${el.rot || 0})" vector-effect="non-scaling-stroke">${body}</g>`;
     s += labelSVG(el);
   }
   // placement ghost
   if (placing && placing.pos) {
     const el = placing.el;
-    s += `<g transform="translate(${placing.pos.x} ${placing.pos.y}) rotate(${el.rot || 0})" opacity="0.5" vector-effect="non-scaling-stroke">${registry[el.type].svg(el, elements)}</g>`;
+    s += `<g transform="translate(${placing.pos.x} ${placing.pos.y}) rotate(${el.rot || 0})" opacity="0.5" vector-effect="non-scaling-stroke">${localizeInstrument(registry[el.type].svg(el, elements), el.type)}</g>`;
   }
   elementLayer.innerHTML = s;
   renderZoomPulses();
@@ -1016,9 +1017,9 @@ function renderOverlay() {
     // handle and steal its clicks — and above that it lands under the mobile
     // canvas toolbar. Text labels carry no element label, so below is clear.
     const textEditControl = sel.type === 'textlabel' && !state.embedMode && textEditor?.el !== sel
-      ? `<g data-text-edit="${esc(sel.id)}" role="button" aria-label="Edit text on canvas" transform="translate(${off.x - hw} ${off.y + hh + 8 / z})">` +
+      ? `<g data-text-edit="${esc(sel.id)}" role="button" aria-label="${localize('Edit text on canvas')}" transform="translate(${off.x - hw} ${off.y + hh + 8 / z})">` +
         `<rect x="0" y="0" width="66" height="20" rx="6" transform="scale(${1 / z})" transform-origin="0 0" fill="#2f6fed" stroke="#ffffff" stroke-width="1"/>` +
-        `<text x="33" y="13.6" transform="scale(${1 / z})" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">Edit text</text></g>`
+        `<text x="33" y="13.6" transform="scale(${1 / z})" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">${localize('Edit text')}</text></g>`
       : '';
     s += `<g transform="translate(${sel.x} ${sel.y}) rotate(${sel.rot || 0})">` +
       `<rect x="${off.x - hw}" y="${off.y - hh}" width="${2 * hw}" height="${2 * hh}" fill="none" stroke="#2f6fed" stroke-width="${1.2 / z}" stroke-dasharray="${4 / z} ${3 / z}"/>` +

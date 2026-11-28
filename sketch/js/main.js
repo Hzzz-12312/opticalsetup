@@ -34,6 +34,8 @@ import { APP_RELEASE, archivedRelease, releasePath } from './release.js';
 import { qrSVG } from './qr.js';
 import { buildExampleProposalIssueURL } from './proposal.js';
 import { recommendedTimeScale, nextAutoScale, TIME_SCALES, elementDriveHz } from './timescale.js';
+import { initLocale, onLocaleChange } from './i18n.js';
+import { bindWorkbenchCopy, localize } from './i18n/workbench.js';
 import { initTheme } from './theme.js';
 import { componentSearchDocument, prepareSearchDocument, rankSearch } from './search.js';
 
@@ -1002,7 +1004,9 @@ function buildPalette() {
       const doc = tool
         ? { id: tool, label: shown.label, aliases: DRAWING_TOOL_ALIASES[tool] || [], group: category, description: shown.description, extra: shown.status }
         : { ...componentSearchDocument(item.dataset.type, registry[item.dataset.type], shown), label: shown.label };
-      documents.set(item, prepareSearchDocument({ ...doc, item }));
+      const englishName = FIBER_TOOLS.find(entry => entry.tool === tool)?.label || registry[item.dataset.type]?.label || shown.label;
+      const aliases = [...(doc.aliases || []), englishName, localize(englishName, 'zh'), localize(category, 'zh')];
+      documents.set(item, prepareSearchDocument({ ...doc, aliases, item }));
     }
     return documents.get(item);
   };
@@ -1297,7 +1301,7 @@ async function loadExample(index) {
   if (index === '') return;
   const ex = examples[+index];
   if (!ex) return;
-  if (hasScene() && !confirm(`Load example “${ex.name}”? This replaces the current sketch (Undo brings it back).`)) return;
+  if (hasScene() && !confirm(localize(`Load example “${ex.name}”? This replaces the current sketch (Undo brings it back).`))) return;
   try {
     const res = await fetch(ex.path);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -1308,7 +1312,7 @@ async function loadExample(index) {
     renderSelection();
     zoomFit();
   } catch (err) {
-    alert('Could not load example: ' + err.message);
+    alert(localize('Could not load example: ' + err.message));
   }
 }
 
@@ -1351,7 +1355,7 @@ async function loadCommunity(index) {
   if (index === '') return;
   const entry = community[+index];
   if (!entry) return;
-  if (hasScene() && !confirm(`Load “${entry.name}” from the community? This replaces the current sketch (Undo brings it back).`)) return;
+  if (hasScene() && !confirm(localize(`Load “${entry.name}” from the community? This replaces the current sketch (Undo brings it back).`))) return;
   try {
     const res = await fetch(entry.path);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -1363,7 +1367,7 @@ async function loadCommunity(index) {
     renderSelection();
     zoomFit();
   } catch (err) {
-    alert('Could not load this community setup: ' + err.message);
+    alert(localize('Could not load this community setup: ' + err.message));
   }
 }
 
@@ -1623,7 +1627,7 @@ function bindToolbar() {
   });
   $('btnNew').addEventListener('click', () => {
     if (!hasScene()) { cancelTool(); return; }
-    if (!confirm('Clear the current sketch? (Undo brings it back.)')) return;
+    if (!confirm(localize('Clear the current sketch? (Undo brings it back.)'))) return;
     pushUndo();
     cancelTool();
     state.elements = []; state.beams = []; state.selection = null;
@@ -1635,13 +1639,13 @@ function bindToolbar() {
     if (!f) return;
     try {
       const scene = parseSketch(await f.text(), registry);
-      if (hasScene() && !confirm(`Open “${f.name}”? This replaces the current sketch (Undo brings it back).`)) return;
+      if (hasScene() && !confirm(localize(`Open “${f.name}”? This replaces the current sketch (Undo brings it back).`))) return;
       pushUndo();
       cancelTool();
       replaceScene(scene);
       renderInspector(); zoomFit();
     } catch (err) {
-      alert('Could not open file: ' + err.message);
+      alert(localize('Could not open file: ' + err.message));
     } finally {
       e.target.value = '';
     }
@@ -1652,8 +1656,8 @@ function bindToolbar() {
     if (typeof text === 'string') download('optical-setup-recovery.json', text, 'application/json');
   });
   $('btnReplaceRecovery').addEventListener('click', () => {
-    if (!confirm('Replace the unreadable saved setup with the current canvas? Download the saved data first if you need to keep a copy.')) return;
-    if (!replaceRecoveredAutosave()) alert('The current canvas could not be saved. The previous saved data is still protected.');
+    if (!confirm(localize('Replace the unreadable saved setup with the current canvas? Download the saved data first if you need to keep a copy.'))) return;
+    if (!replaceRecoveredAutosave()) alert(localize('The current canvas could not be saved. The previous saved data is still protected.'));
     renderAutosaveRecovery();
   });
   $('btnShare').addEventListener('click', async () => {
@@ -1712,7 +1716,7 @@ function bindToolbar() {
         setTimeout(() => { button.textContent = 'Share'; }, 1600);
       }
     } catch (err) {
-      alert('Could not create share link: ' + err.message);
+      alert(localize('Could not create share link: ' + err.message));
     } finally {
       button.disabled = false;
     }
@@ -1900,9 +1904,9 @@ function preserveWorkbenchInUndo() {
   if (!loadAutosave(registry)) return true;
   if (!state.elements.length && !state.beams.length) return true;
   const count = state.elements.length;
-  const ok = confirm(
+  const ok = confirm(localize(
     `Opening this setup will replace the ${count} item${count === 1 ? '' : 's'} on your canvas.\n\n`
-    + 'Undo brings your current setup back if you change your mind.\n\nOpen it?');
+    + 'Undo brings your current setup back if you change your mind.\n\nOpen it?'));
   if (!ok) return false;
   pushUndo();
   state.elements.length = 0;
@@ -1969,8 +1973,11 @@ window.addEventListener('DOMContentLoaded', async () => {
     const brand = document.querySelector('.brand');
     if (brand) brand.removeAttribute('href');
   }
+  initLocale($('btnLang'));
+  bindWorkbenchCopy(document);
   initTheme($('btnTheme'));
   initCanvas($('canvas'), $('status'));
+  onLocaleChange(renderAll);
   initInspector($('inspectorContent'));
   if (!isEmbed) buildPalette();
   syncToolMode();
@@ -2062,7 +2069,7 @@ window.addEventListener('DOMContentLoaded', async () => {
       const sharedText = await sharedSceneFromURL();
       if (sharedText) sharedScene = parseSketch(sharedText, registry);
     } catch (err) {
-      alert('Could not open shared sketch: ' + err.message);
+      alert(localize('Could not open shared sketch: ' + err.message));
     }
 
     if (sharedScene) {

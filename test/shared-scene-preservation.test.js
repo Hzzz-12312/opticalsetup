@@ -3,6 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
+import { localize } from '../sketch/js/i18n/workbench.js';
 import { readFileSync } from 'node:fs';
 import { createElement, registry } from '../sketch/js/elements.js';
 import { state, replaceScene, loadAutosave, pushUndo, undo, canUndo, serialize, parseSketch } from '../sketch/js/state.js';
@@ -26,7 +27,7 @@ for (const accept of [true, false]) test(`incoming shared setup ${accept ? 'can 
   // A fresh page starts empty, but has the previous workbench on disk.
   state.elements = []; state.beams = [];
   let confirmations = 0, retired = 0;
-  const context = vm.createContext({ state, registry, loadAutosave, pushUndo, replaceScene,
+  const context = vm.createContext({ localize, state, registry, loadAutosave, pushUndo, replaceScene,
     confirm() { confirmations++; return accept; }, clearSharedSceneURL() { retired++; }, zoomFit() {},
   });
   vm.runInContext(loading, context);
@@ -60,7 +61,7 @@ test('reloading after Share reopens the visitor\'s own scene without asking', as
   const saved = storage.get('optics2d-autosave-v1');
   state.elements = []; state.beams = [];
   let confirmations = 0, fitted = 0;
-  const context = vm.createContext({ state, registry, loadAutosave, pushUndo, replaceScene,
+  const context = vm.createContext({ localize, state, registry, loadAutosave, pushUndo, replaceScene,
     confirm() { confirmations++; return true; }, clearSharedSceneURL() {}, zoomFit() { fitted++; },
   });
   vm.runInContext(loading, context);

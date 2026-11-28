@@ -1086,3 +1086,5 @@ body.embed-mode #canvas [data-text-link="true"] {
   cursor: default !important;
 }
 body.embed-mode .brand { cursor: default; }
+
+.lang-toggle { min-width: 36px; width: auto; white-space: nowrap; }

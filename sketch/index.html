@@ -34,10 +34,28 @@
       : systemTheme;
   })();
 </script>
+<script>
+  (() => {
+    // The language button is wired by script, but the document language has to
+    // be right before first paint: the browser picks a font for it and a screen
+    // reader picks a voice. Same storage-guarded pattern as the theme above.
+    const supported = value => {
+      const tag = String(value || '').toLowerCase();
+      if (tag === 'zh' || tag.startsWith('zh-')) return 'zh';
+      if (tag === 'en' || tag.startsWith('en-')) return 'en';
+      return null;
+    };
+    let savedLocale = null;
+    try { savedLocale = localStorage.getItem('opticalsetup-locale'); } catch (_) { /* storage may be unavailable */ }
+    const locale = supported(savedLocale) || 'zh';
+    document.documentElement.lang = locale === 'zh' ? 'zh-CN' : 'en';
+    document.documentElement.dataset.locale = locale;
+  })();
+</script>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header id="toolbar" role="toolbar" aria-label="Sketch tools">
+  <header id="toolbar" role="toolbar" aria-label="Sketch tools" data-i18n-aria-label="shell.toolbar.label">
     <div class="brandblock">
       <a class="brand" href="/">
         <svg class="brand-mark" viewBox="0 0 130 85" aria-hidden="true">
@@ -72,26 +90,26 @@
         <span class="brand-word"><span class="brand-ink">Optical</span><span class="brand-accent">Setup</span></span>
       </a>
     </div>
-    <div class="toolgroup file-group" aria-label="File actions">
-      <button type="button" id="btnNew" title="New sketch">New</button>
-      <button type="button" id="btnOpen" title="Open .json sketch">Open</button>
-      <button type="button" id="btnSave" title="Save sketch as .json">Save</button>
-      <button type="button" id="btnShare" title="Copy a self-contained link to this sketch">Share</button>
-      <button type="button" id="btnPropose" title="Propose this setup for the Community section">Propose</button>
+    <div class="toolgroup file-group" aria-label="File actions" data-i18n-aria-label="shell.group.file">
+      <button type="button" id="btnNew" title="New sketch" data-i18n="shell.file.new" data-i18n-title="shell.file.newTitle">New</button>
+      <button type="button" id="btnOpen" title="Open .json sketch" data-i18n="shell.file.open" data-i18n-title="shell.file.openTitle">Open</button>
+      <button type="button" id="btnSave" title="Save sketch as .json" data-i18n="shell.file.save" data-i18n-title="shell.file.saveTitle">Save</button>
+      <button type="button" id="btnShare" title="Copy a self-contained link to this sketch" data-i18n="shell.file.share" data-i18n-title="shell.file.shareTitle">Share</button>
+      <button type="button" id="btnPropose" title="Propose this setup for the Community section" data-i18n="shell.file.propose" data-i18n-title="shell.file.proposeTitle">Propose</button>
     </div>
-    <div class="toolgroup history-group" aria-label="History">
-      <button type="button" id="btnUndo" title="Undo (⌘Z)" aria-label="Undo">↩︎</button>
-      <button type="button" id="btnRedo" title="Redo (⇧⌘Z)" aria-label="Redo">↪︎</button>
+    <div class="toolgroup history-group" aria-label="History" data-i18n-aria-label="shell.group.history">
+      <button type="button" id="btnUndo" title="Undo (⌘Z)" aria-label="Undo" data-i18n-title="shell.history.undoTitle" data-i18n-aria-label="shell.history.undo">↩︎</button>
+      <button type="button" id="btnRedo" title="Redo (⇧⌘Z)" aria-label="Redo" data-i18n-title="shell.history.redoTitle" data-i18n-aria-label="shell.history.redo">↪︎</button>
     </div>
     <span class="spacer"></span>
-    <nav class="toolgroup nav-group" aria-label="Browse OpticalSetup">
-      <a class="toolbar-link" href="/wiki/" target="_blank" rel="noopener" title="Every component, with the physics behind it (opens in a new tab)">Wiki</a>
-      <a class="toolbar-link" href="/example-setups/" target="_blank" rel="noopener" title="Worked example setups, each with an explanation (opens in a new tab)">Examples</a>
-      <a class="toolbar-link toolbar-link-wide" href="/calculators/" target="_blank" rel="noopener" title="Calculators: the physics models behind the app, with formulas and graphs (opens in a new tab)">Calculators</a>
-      <a class="toolbar-link" href="/community/" target="_blank" rel="noopener" title="Setups shared by the community (opens in a new tab)">Community</a>
-      <button type="button" id="btnAbout" class="toolbar-link" title="License, copyright and warranty">About</button>
+    <nav class="toolgroup nav-group" aria-label="Browse OpticalSetup" data-i18n-aria-label="shell.group.nav">
+      <a class="toolbar-link" href="/wiki/" target="_blank" rel="noopener" title="Every component, with the physics behind it (opens in a new tab)" data-i18n="shell.nav.wiki" data-i18n-title="shell.nav.wikiTitle">Wiki</a>
+      <a class="toolbar-link" href="/example-setups/" target="_blank" rel="noopener" title="Worked example setups, each with an explanation (opens in a new tab)" data-i18n="shell.nav.examples" data-i18n-title="shell.nav.examplesTitle">Examples</a>
+      <a class="toolbar-link toolbar-link-wide" href="/calculators/" target="_blank" rel="noopener" title="Calculators: the physics models behind the app, with formulas and graphs (opens in a new tab)" data-i18n="shell.nav.calculators" data-i18n-title="shell.nav.calculatorsTitle">Calculators</a>
+      <a class="toolbar-link" href="/community/" target="_blank" rel="noopener" title="Setups shared by the community (opens in a new tab)" data-i18n="shell.nav.community" data-i18n-title="shell.nav.communityTitle">Community</a>
+      <button type="button" id="btnAbout" class="toolbar-link" title="License, copyright and warranty" data-i18n="shell.nav.about" data-i18n-title="shell.nav.aboutTitle">About</button>
     </nav>
-    <div class="toolgroup theme-group" aria-label="Appearance">
+    <div class="toolgroup theme-group" aria-label="Appearance" data-i18n-aria-label="shell.group.appearance">
       <button type="button" id="btnTheme" class="theme-toggle" aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode">
         <svg class="theme-icon theme-icon-moon" viewBox="0 0 20 20" aria-hidden="true">
           <path d="M15.7 12.7A6.5 6.5 0 0 1 7.3 4.3a6.5 6.5 0 1 0 8.4 8.4Z"/>
@@ -102,10 +120,13 @@
         </svg>
       </button>
     </div>
-    <div class="toolgroup export-group" aria-label="Export actions">
-      <button type="button" id="btnSVG" class="primary" title="Export vector SVG">Export SVG</button>
-      <button type="button" id="btnPNG" title="Export PNG (3×)">PNG</button>
-      <button type="button" id="btnGIF" title="Export the animated setup as a looping GIF">GIF</button>
+    <div class="toolgroup lang-group" aria-label="Language">
+      <button type="button" id="btnLang" class="theme-toggle lang-toggle" aria-pressed="false" aria-label="Switch to Chinese" title="Switch to Chinese"><span data-lang-target>中文</span></button>
+    </div>
+    <div class="toolgroup export-group" aria-label="Export actions" data-i18n-aria-label="shell.group.export">
+      <button type="button" id="btnSVG" class="primary" title="Export vector SVG" data-i18n="shell.export.svg" data-i18n-title="shell.export.svgTitle">Export SVG</button>
+      <button type="button" id="btnPNG" title="Export PNG (3×)" data-i18n="shell.export.png" data-i18n-title="shell.export.pngTitle">PNG</button>
+      <button type="button" id="btnGIF" title="Export the animated setup as a looping GIF" data-i18n="shell.export.gif" data-i18n-title="shell.export.gifTitle">GIF</button>
     </div>
     <div class="mobile-toolbar-actions">
       <button type="button" id="btnMobileMenu" class="mobile-icon-button" aria-label="Open sketch menu" aria-haspopup="dialog">•••</button>
