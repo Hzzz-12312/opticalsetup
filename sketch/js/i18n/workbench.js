@@ -76,6 +76,11 @@ const patterns = [
   [/^Load “(.+)” from the community\? This replaces the current sketch \(Undo brings it back\)\.$/, '加载社区光路“$1”？当前光路将被替换，可通过撤销恢复。'],
   [/^Opening this setup will replace the (\d+) items? on your canvas\..*Open it\?$/, '打开后将替换画布上的 $1 个元件，可撤销恢复。继续打开？'],
   [/^Could not (load example|load this community setup|open file|create share link|open shared sketch): (.+)$/, (_, action, detail) => ({'load example':'示例加载失败','load this community setup':'社区光路加载失败','open file':'文件打开失败','create share link':'分享链接创建失败','open shared sketch':'分享光路打开失败'}[action] + '：' + chinese(detail))],
+  [/^Saved to (.+)$/, '已保存到 $1'],
+  [/^Could not save: (.+)$/, (_, detail) => '保存失败：' + chinese(detail)],
+  [/^Downloaded (.+)\.$/, '已下载 $1。'],
+  [/^The browser did not allow writing this file\.$/, '浏览器没有允许写入这个文件'],
+  [/^The local file service is not answering\..*$/, '本地文件服务没有响应，请关闭启动器窗口后重新双击「启动光学工作台.cmd」。'],
 ];
 
 function chinese(key) {

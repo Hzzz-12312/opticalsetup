@@ -36,6 +36,7 @@ import { buildExampleProposalIssueURL } from './proposal.js';
 import { recommendedTimeScale, nextAutoScale, TIME_SCALES, elementDriveHz } from './timescale.js';
 import { initLocale, onLocaleChange } from './i18n.js';
 import { bindWorkbenchCopy, localize } from './i18n/workbench.js';
+import { createFileSession, requestWritePermission, writeFile } from './file-session.js';
 import { initTheme } from './theme.js';
 import { componentSearchDocument, prepareSearchDocument, rankSearch } from './search.js';
 
@@ -1248,9 +1249,122 @@ function nudgeSelected(dx, dy) {
   renderInspector();
 }
 
+// ---------- the open document ----------
+// Save rewrites the file this sketch came from: the binding is made once, by
+// the browser's own save dialog, and every later Save -- including one after a
+// reload -- writes through it instead of producing another copy. The binding
+// sits beside the undo history, not inside it: undoing an edit must not change
+// which file Save writes.
+let currentFile = { handle: null, token: null, name: '' };
+const fileSession = createFileSession();
+const desktopFiles = location.origin === 'http://127.0.0.1:5183';
+const sketchFileTypes = [{ description: 'OpticalSetup JSON', accept: { 'application/json': ['.json'] } }];
+
+function fileName() {
+  return currentFile.name || 'optical-setup.json';
+}
+
+function bindFile(next) {
+  currentFile = { handle: null, token: null, name: '', ...next };
+}
+
+function unbindFile() {
+  currentFile = { handle: null, token: null, name: '' };
+  fileSession.forget();
+}
+
+async function desktopFileAction(action, data = {}) {
+  const options = {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+  };
+  // A dialog left open on the desktop must not hold the Save button disabled
+  // for the rest of the session: give up and say so instead.
+  if (typeof AbortSignal.timeout === 'function') options.signal = AbortSignal.timeout(5 * 60 * 1000);
+  const response = await fetch('/desktop-files/' + action, options);
+  if (!response.headers.get('content-type')?.includes('application/json')) {
+    throw new Error(localize('The local file service is not answering. Close the launcher window and start 启动光学工作台.cmd again.'));
+  }
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error || response.statusText);
+  return result;
+}
+
+async function openFile(f, handle, token) {
+  const scene = parseSketch(await f.text(), registry);
+  if (hasScene() && !confirm(localize(`Open “${f.name}”? This replaces the current sketch (Undo brings it back).`))) return;
+  pushUndo();
+  cancelTool();
+  bindFile({ handle: handle || null, token: token || null, name: f.name });
+  if (handle) fileSession.remember(handle);
+  replaceScene(scene);
+  renderInspector(); zoomFit();
+}
+
+// Save to the bound file. Only an unbound sketch asks where it goes, and it
+// asks with the browser's own dialog -- part of this window, so it can neither
+// hide behind the browser nor leave the local file service waiting on it.
+async function saveSketch() {
+  const file = currentFile;
+  const text = serialize();
+  if (file.handle) {
+    if (!await requestWritePermission(file.handle)) {
+      throw new Error(localize('The browser did not allow writing this file.'));
+    }
+    await writeFile(file.handle, text);
+    if (currentFile === file) file.name = file.name || file.handle.name;
+    showToast(localize('Saved to ' + file.name));
+    return;
+  }
+  if (file.token && desktopFiles) {
+    // Already bound through the launcher: rewrite that file, no dialog.
+    const result = await desktopFileAction('save', { token: file.token, scene: text });
+    if (result.cancelled) return;
+    if (currentFile === file) Object.assign(file, { token: result.token, name: result.name });
+    showToast(localize('Saved to ' + result.name));
+    return;
+  }
+  if (typeof window.showSaveFilePicker === 'function') {
+    let handle = null;
+    try {
+      handle = await window.showSaveFilePicker({ suggestedName: fileName(), types: sketchFileTypes });
+    } catch (err) {
+      // The API exists but is refused in this context (a framed page, a
+      // policy); the launcher can still save when it is serving the page.
+      if (err.name !== 'SecurityError') throw err;
+    }
+    if (handle) {
+      await writeFile(handle, text);
+      if (file !== currentFile) return;
+      bindFile({ handle, name: handle.name });
+      fileSession.remember(handle);
+      showToast(localize('Saved to ' + handle.name));
+      return;
+    }
+  }
+  if (desktopFiles) {
+    // Browsers without the File System Access API get the launcher's own
+    // dialog; it is only ever offered here, where nothing else can be done.
+    const result = await desktopFileAction('save', { scene: text });
+    if (result.cancelled) return;
+    if (file !== currentFile) return;
+    bindFile({ token: result.token, name: result.name });
+    showToast(localize('Saved to ' + result.name));
+    return;
+  }
+  download('optical-setup.json', text, 'application/json');
+  showToast(localize('Downloaded optical-setup.json.'));
+}
+
 // ---------- keyboard ----------
 function bindKeys() {
   window.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's' && !e.shiftKey && !state.embedMode) {
+      e.preventDefault();
+      if (!e.repeat) $('btnSave').click();
+      return;
+    }
     const tag = (e.target.tagName || '').toLowerCase();
     if (tag === 'input' || tag === 'select' || tag === 'textarea') return;
     const meta = e.metaKey || e.ctrlKey;
@@ -1308,6 +1422,7 @@ async function loadExample(index) {
     const scene = parseSketch(await res.text(), registry);
     pushUndo();
     cancelTool();
+    unbindFile();
     replaceScene(scene);
     renderSelection();
     zoomFit();
@@ -1363,6 +1478,7 @@ async function loadCommunity(index) {
     const scene = parseSketch(JSON.stringify(data.scene), registry);
     pushUndo();
     cancelTool();
+    unbindFile();
     replaceScene(scene);
     renderSelection();
     zoomFit();
@@ -1626,31 +1742,59 @@ function bindToolbar() {
     }
   });
   $('btnNew').addEventListener('click', () => {
-    if (!hasScene()) { cancelTool(); return; }
+    if (!hasScene()) { unbindFile(); cancelTool(); return; }
     if (!confirm(localize('Clear the current sketch? (Undo brings it back.)'))) return;
     pushUndo();
     cancelTool();
+    // A new sketch is not the file that was open: Save must ask where it goes
+    // instead of overwriting that file.
+    unbindFile();
     state.elements = []; state.beams = []; state.selection = null;
     changed(); renderInspector();
   });
-  $('btnOpen').addEventListener('click', () => $('fileInput').click());
+  $('btnOpen').addEventListener('click', async () => {
+    // Prefer the browser's own picker everywhere: its dialog belongs to this
+    // window, so it cannot hide behind the workbench, and the handle it
+    // returns is exactly what Save then writes through.
+    if (typeof window.showOpenFilePicker === 'function') {
+      try {
+        const [handle] = await window.showOpenFilePicker({ types: sketchFileTypes });
+        await openFile(await handle.getFile(), handle);
+        return;
+      } catch (err) {
+        if (err.name === 'AbortError') return;
+        if (err.name !== 'SecurityError') { alert(localize('Could not open file: ' + err.message)); return; }
+        // A context that exposes the API but refuses it falls through to the
+        // launcher's dialog.
+      }
+    }
+    if (desktopFiles) {
+      try {
+        const result = await desktopFileAction('open');
+        if (!result.cancelled) await openFile({ name: result.name, text: () => result.scene }, null, result.token);
+      } catch (err) { alert(localize('Could not open file: ' + err.message)); }
+      return;
+    }
+    $('fileInput').click();
+  });
   $('fileInput').addEventListener('change', async e => {
     const f = e.target.files[0];
     if (!f) return;
-    try {
-      const scene = parseSketch(await f.text(), registry);
-      if (hasScene() && !confirm(localize(`Open “${f.name}”? This replaces the current sketch (Undo brings it back).`))) return;
-      pushUndo();
-      cancelTool();
-      replaceScene(scene);
-      renderInspector(); zoomFit();
-    } catch (err) {
-      alert(localize('Could not open file: ' + err.message));
-    } finally {
-      e.target.value = '';
-    }
+    try { await openFile(f, null); }
+    catch (err) { alert(localize('Could not open file: ' + err.message)); }
+    finally { e.target.value = ''; }
   });
-  $('btnSave').addEventListener('click', () => download('optical-setup.json', serialize(), 'application/json'));
+  $('btnSave').addEventListener('click', async () => {
+    const button = $('btnSave');
+    if (button.disabled) return;
+    button.disabled = true;
+    try {
+      await saveSketch();
+    } catch (err) {
+      // Cancelling the save dialog is not a failure; everything else is.
+      if (err.name !== 'AbortError') alert(localize('Could not save: ' + err.message));
+    } finally { button.disabled = false; }
+  });
   $('btnDownloadRecovery').addEventListener('click', () => {
     const text = state.autosaveRecovery?.text;
     if (typeof text === 'string') download('optical-setup-recovery.json', text, 'application/json');
@@ -1935,6 +2079,9 @@ function openSharedScene(scene) {
   }
   // preserveWorkbenchInUndo() saved the old bench before clearing it.
   // Keep that history when the incoming scene writes its first autosave.
+  // A shared link is not the visitor's file: drop the binding so Save cannot
+  // overwrite their document with someone else's scene.
+  unbindFile();
   replaceScene(scene);
   zoomFit();
 }
@@ -2005,6 +2152,10 @@ window.addEventListener('DOMContentLoaded', async () => {
   // preserveWorkbenchInUndo() has already loaded back into state, and the
   // linked scene is simply not loaded.
   const loadLinked = !hasLinkedScene || isEmbed || preserveWorkbenchInUndo();
+  // Whether the canvas is the visitor's own autosaved workbench, and so the
+  // one whose file Save must rewrite. A declined link keeps that workbench;
+  // every other way in replaces it.
+  let restoredAutosave = false;
 
   if (isTypeDemo && loadLinked) {
     // The showcased component plus a source, so its optical function is
@@ -2101,6 +2252,8 @@ window.addEventListener('DOMContentLoaded', async () => {
         mk('pulsedlaser', 98, 200, 0, { wavelength: 920 }),
         mk('sclaser', 98, 250, 0, {}),
       );
+    } else {
+      restoredAutosave = true;
     }
   }
   renderAll();
@@ -2116,6 +2269,20 @@ window.addEventListener('DOMContentLoaded', async () => {
 
   renderAutosaveRecovery();
   renderRelease();
+
+  // The autosave is this workbench's own scene, so the file it was saved into
+  // is the file Save must rewrite -- also after a reload. Any other way in
+  // (a link, an example, a community setup) is not that file, and the binding
+  // is dropped so a later Save cannot overwrite the visitor's document with
+  // that scene.
+  if (!isEmbed) {
+    if (restoredAutosave || (hasLinkedScene && !loadLinked)) {
+      const handle = await fileSession.restore();
+      if (handle) bindFile({ handle, name: handle.name });
+    } else {
+      unbindFile();
+    }
+  }
 
   if (hasLinkedScene && loadLinked) {
     zoomFit();
