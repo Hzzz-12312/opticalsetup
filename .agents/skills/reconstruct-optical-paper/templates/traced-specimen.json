@@ -1,0 +1,70 @@
+{
+  "app": "optics2d",
+  "version": 1,
+  "elements": [
+    {
+      "id": "laser",
+      "type": "cwlaser",
+      "x": -220,
+      "y": 0,
+      "rot": 0,
+      "label": "785 nm",
+      "showLabel": true,
+      "params": {
+        "wavelength": 785,
+        "avgPowerW": 0.05,
+        "beamMode": "beam",
+        "beamWidth": 2
+      }
+    },
+    {
+      "id": "L1",
+      "type": "lens",
+      "x": -120,
+      "y": 0,
+      "rot": 0,
+      "label": "L1 准直",
+      "showLabel": true,
+      "params": { "f": 60, "dia": 25 }
+    },
+    {
+      "id": "S",
+      "type": "sample",
+      "x": 0,
+      "y": 0,
+      "rot": 90,
+      "label": "样品",
+      "showLabel": true,
+      "params": {
+        "aperture": 30,
+        "sampleLayout": "sandwich",
+        "specimenType": "linear",
+        "transmitExc": true,
+        "channels": [
+          { "kind": "raman", "material": "lipid", "eff": 0.5, "nrays": 48 }
+        ]
+      }
+    },
+    {
+      "id": "L2",
+      "type": "lens",
+      "x": 30,
+      "y": 0,
+      "rot": 0,
+      "label": "L2 收集",
+      "showLabel": true,
+      "params": { "f": 30, "dia": 25 }
+    },
+    {
+      "id": "spec",
+      "type": "spectrometer",
+      "x": 100,
+      "y": 0,
+      "rot": 0,
+      "label": "光谱仪",
+      "showLabel": true,
+      "params": {}
+    }
+  ],
+  "beams": []
+}
