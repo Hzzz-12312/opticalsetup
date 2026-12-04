@@ -1,0 +1,4 @@
+interface:
+  display_name: "文献光路评估与重建"
+  short_description: "阅读论文图文评估光路，确认后生成可导入工作台的光路与来源记录"
+  default_prompt: "用 $reconstruct-optical-paper 评估这篇论文里值得重建的光路。"
