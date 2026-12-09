@@ -14,7 +14,7 @@
 // it relaxes the light checks but still rejects invented types, hand-drawn
 // light and a box standing in for a specimen.
 
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -33,11 +33,25 @@ function parseArgs(argv) {
 
 // The workbench root is the directory holding sketch/js/state.js. Look from the
 // caller's directory first, then from this script (the skill lives inside the
-// repository it validates).
+// repository it validates). A workspace often holds the workbench one level
+// down, so each directory's immediate children are checked too.
+function childDirs(directory) {
+  try {
+    return readdirSync(directory, { withFileTypes: true })
+      .filter(entry => entry.isDirectory() && !entry.name.startsWith('.'))
+      .map(entry => join(directory, entry.name))
+      .slice(0, 50);
+  } catch (_) {
+    return [];
+  }
+}
+
 function findRepo(start) {
   let directory = resolve(start);
   for (let i = 0; i < 10; i += 1) {
-    if (existsSync(join(directory, 'sketch/js/state.js'))) return directory;
+    for (const candidate of [directory, ...childDirs(directory)]) {
+      if (existsSync(join(candidate, 'sketch/js/state.js'))) return candidate;
+    }
     const parent = dirname(directory);
     if (parent === directory) break;
     directory = parent;

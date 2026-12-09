@@ -11,7 +11,7 @@
 // The catalogue is read from the same modules the app boots: elements.js plus
 // the detector, etalon and VIPA registries added by main.js.
 
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -28,10 +28,25 @@ function parseArgs(argv) {
   return options;
 }
 
+// A workspace often holds the workbench one level down, so each directory's
+// immediate children are checked before walking to the parent.
+function childDirs(directory) {
+  try {
+    return readdirSync(directory, { withFileTypes: true })
+      .filter(entry => entry.isDirectory() && !entry.name.startsWith('.'))
+      .map(entry => join(directory, entry.name))
+      .slice(0, 50);
+  } catch (_) {
+    return [];
+  }
+}
+
 function findRepo(start) {
   let directory = resolve(start);
   for (let i = 0; i < 10; i += 1) {
-    if (existsSync(join(directory, 'sketch/js/state.js'))) return directory;
+    for (const candidate of [directory, ...childDirs(directory)]) {
+      if (existsSync(join(candidate, 'sketch/js/state.js'))) return candidate;
+    }
     const parent = dirname(directory);
     if (parent === directory) break;
     directory = parent;
